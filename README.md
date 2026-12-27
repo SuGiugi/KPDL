@@ -1,0 +1,37 @@
+# KPDL · Ôn thi Khai phá dữ liệu
+
+[Mở trang luyện thi](https://sugiugi.github.io/KPDL/) · [Đọc sổ tay kiến thức](https://sugiugi.github.io/KPDL/#study)
+
+Web ôn tập tiếng Việt chạy trên trình duyệt điện thoại và máy tính. Có thể tải mã nguồn, giải nén và mở trực tiếp `index.html`. Trang dùng phông chữ và thư viện toán đi kèm, không cần cài đặt hay kết nối máy chủ để làm bài từ bản tải về.
+
+## Luyện thi
+
+- Bài thi thử kéo dài 70 phút. Mỗi câu có bốn phương án. Chọn đúng toàn bộ đáp án của một câu để được 0,2 điểm. Đây là quy ước chấm của trang luyện thi.
+- Đồng hồ chạy cả khi rời trang. Khi đóng trình duyệt quá hạn, trang chấm theo thời điểm hết giờ ngay khi mở lại. Bài đang làm và 60 kết quả gần nhất lưu riêng trên từng trình duyệt, không đồng bộ qua tài khoản.
+- Có thể dùng phím A–D để chọn hoặc bỏ chọn, phím mũi tên trái và phải để chuyển câu. Xem lời giải sau khi nộp, luyện lại câu sai hoặc bỏ trống.
+- Đề mẫu gồm 20 câu theo tài liệu của lớp. Một số cách diễn đạt và ký hiệu được làm rõ, đặc biệt câu 18 về thứ tự giảm dần của support khi dựng FP-Tree. Đáp án và lời giải tự biên soạn để tham khảo.
+- Ngân hàng còn có 100 câu biên soạn thêm. Thi thử và luyện theo chủ đề rút ngẫu nhiên trong từng nhóm. Hai câu L05 dạng 3-choice của đề mẫu chỉ xuất hiện trong phần đề mẫu và khi ôn lại các câu này.
+
+| Chương | 1-choice | 2-choice | 3-choice | Tổng |
+| --- | ---: | ---: | ---: | ---: |
+| L01 Giới thiệu | 1 | 1 | 0 | 2 |
+| L02 Tìm hiểu dữ liệu | 2 | 2 | 1 | 5 |
+| L03 Tiền xử lý | 2 | 2 | 1 | 5 |
+| L04 Phân lớp | 4 | 4 | 3 | 11 |
+| L05 Khoảng cách và độ tương tự | 1 | 1 | 0 | 2 |
+| L06 Phân cụm | 4 | 3 | 2 | 9 |
+| L07 Khai phá mẫu kết hợp | 2 | 2 | 2 | 6 |
+| L08 Hệ gợi ý | 4 | 3 | 3 | 10 |
+| **Tổng** | **20** | **18** | **12** | **50** |
+
+## Sổ tay
+
+Sổ tay tổng hợp nội dung chuyên môn của tám bộ slide môn Data Analysis and Mining của thầy Phan Xuân Hiếu. Có 61 mục kèm ví dụ, chỉ dẫn trang slide, 8 minh họa tương tác, tìm kiếm tiếng Việt không dấu và nút in. Các bản PDF gốc không nằm trong kho này.
+
+## Mã nguồn
+
+- `app.js` quản lý giao diện, tạo đề, đồng hồ và chấm bài.
+- `questions.js` lưu ngân hàng câu hỏi. Mỗi dòng có mã chương ghép với đáp án, câu hỏi, bốn phương án và lời giải, phân cách bằng dấu gạch đứng. Giữ thứ tự ID hiện tại để kết quả đã lưu vẫn trỏ đúng câu.
+- `notes.js` lưu từng mục gồm trang slide, tiêu đề, ý chính, lý thuyết, công thức và ví dụ.
+- `labs.js` chứa minh họa tương tác. `landscape.js` vẽ phong cảnh bằng Canvas.
+- Be Vietnam Pro được phân phối theo [SIL Open Font License](fonts/LICENSE). KaTeX theo [MIT](math/LICENSE).
