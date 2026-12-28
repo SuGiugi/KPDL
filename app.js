@@ -155,10 +155,12 @@ function test(){
   if(!s)return go('home')
   const p=review?idx:s.pos,id=s.ids[p],q=bank[id],picked=chosen(s,id),k=q.answer.length
   const show=review||s.checked[id],flag=s.marked[id],last=p===s.ids.length-1
+  const terms=findTerms([q.stem,...q.items,show?q.why:''].join(' '))
+  const expanded=!!$('.question[data-id="'+id+'"] .termBox[open]')
   main.innerHTML=`
   <div class="row pagehead"><a class="text" href="${review?'#result/'+s.finished:'#home'}">${icon('left')} ${review?'Kết quả':'Luyện thi'}</a><b>${s.title}</b>${review?'<b>'+score(s)+'/10</b>':s.end?'<div class="timer">'+icon('clock')+'<span data-time></span></div>':'<small>Không giới hạn thời gian</small>'}</div>
   <div class="workspace">
-  <section class="card question">
+  <section class="card question" data-id="${id}">
   <div class="row"><span class="tag">${code(q.topic)} · ${titles[q.topic]}</span>${review?'':`<button class="text ${flag?'warn':''}" data-do="flag" aria-pressed="${!!flag}">${icon('flag',17)}${flag?'Đã đánh dấu':'Đánh dấu'}</button>`}</div>
   <div class="qcount">Câu ${p+1} / ${s.ids.length}<span>${k}-choice · Chọn ${k} đáp án</span></div>
   <h2>${q.stem}</h2>
@@ -167,6 +169,7 @@ function test(){
     return `<button data-pick="${a}" class="option ${yes?'chosen':''} ${show?(right?'good':yes?'bad':''):''}" aria-pressed="${yes}" ${show?'disabled':''}><b>${a}</b><span>${opt}</span>${show&&right?icon('check'):show&&yes?icon('close'):''}</button>`
   }).join('')}
   ${show?`<div class="solution"><b>${correct(s,id)?'Chính xác':picked?'Chưa chính xác':'Bỏ trống'} · Đáp án ${q.answer.split('').join(', ')}</b><small>Bạn chọn ${picked.split('').join(', ')||'—'}</small><p>${q.why}</p><a class="text" href="#study/${q.topic}">Ôn lại ${code(q.topic)} ${icon('right',16)}</a></div>`:''}
+  ${termBox(terms,expanded)}
   <div class="row controls"><button class="btn alt" data-at="${p-1}" ${!p?'disabled':''}>${icon('left',18)} Trước</button>
   ${!show&&!s.end?`<button class="text" data-do="check" ${picked.length!==k?'disabled':''}>Kiểm tra</button>`:''}
   ${last?`<button class="btn" data-do="${review?'result':'submit'}">${review?'Kết quả':'Nộp bài'}</button>`:`<button class="btn" data-at="${p+1}">Tiếp ${icon('right',18)}</button>`}</div>
@@ -211,22 +214,35 @@ function result(s){
   if(wrong.length)$('[data-do="retry"]').onclick=()=>start('retry',wrong)
 }
 function clean(s){
-  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
+  return s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
 }
 function contents(i){
   return `<details class="toc"><summary>Mục lục chương · ${notes[i].length} mục</summary>
   ${notes[i].map(([pages,title],j)=>`<button data-jump="${j}">${j+1}. ${title}${plots[i+':'+pages]?'<small>Tương tác</small>':''}</button>`).join('')}</details>`
 }
 function study(i){
-  if(!titles[i])i=0
-  main.innerHTML=`<div class="row pagehead"><h1>Sổ tay kiến thức</h1>${label('print','In hoặc lưu PDF chương này')}</div>
-  <div class="reading"><aside class="card chapters"><label class="search">${icon('search',18)}<input type="search" placeholder="Tìm trong 8 chủ đề" aria-label="Tìm trong 8 chủ đề"></label><div class="chapterLinks">${titles.map((t,j)=>`<a href="#study/${j}" class="${i===j?'selected':''}">${code(j)} <b>${t}</b></a>`).join('')}</div></aside>
+  const dictionary=i==='glossary'
+  if(!dictionary&&!titles[i])i=0
+  const placeholder=dictionary?'Tìm từ viết tắt hoặc nghĩa':'Tìm trong 8 chủ đề'
+  main.innerHTML=`<div class="row pagehead"><h1>Sổ tay kiến thức</h1>${label('print','In hoặc lưu PDF')}</div>
+  <div class="reading"><aside class="card chapters"><label class="search">${icon('search',18)}<input type="search" placeholder="${placeholder}" aria-label="${placeholder}"></label>
+  <a class="glossLink ${dictionary?'selected':''}" href="#study/glossary">${icon('book',17)} <b>Bảng từ viết tắt</b></a>
+  <div class="chapterLinks">${titles.map((t,j)=>`<a href="#study/${j}" class="${i===j?'selected':''}">${code(j)} <b>${t}</b></a>`).join('')}</div></aside>
   <section class="card content"></section></div>`
   function show(){
     const term=clean($('.search input').value.trim())
-    const groups=term?notes.flatMap((chapter,j)=>chapter.filter(part=>clean([titles[j],english[j],...part].join(' ')).includes(term)).map(part=>[j,part])):notes[i].map(part=>[i,part])
-    $('.content').innerHTML=(term?`<h2>Tìm thấy ${groups.length} mục</h2>`:`<div class="row"><small>${code(i)} · ${english[i]}</small><button class="text" data-start="${i}">Luyện ${counts[i]} câu ${icon('right',16)}</button></div><h1>${titles[i]}</h1>${contents(i)}`)+groups.map(([j,[pages,title,tip,body,formula,example]])=>`
+    if(dictionary){
+      const compact=s=>clean(s).replace(/[\s-]/g,'')
+      const keys=termNames.filter(key=>clean(termText(key)).includes(term)||compact(key).includes(compact(term)))
+        .sort((a,b)=>Number(compact(b)===compact(term))-Number(compact(a)===compact(term))||a.localeCompare(b,'en'))
+      $('.content').innerHTML=`<h1>Bảng từ viết tắt</h1><p class="muted" role="status">${keys.length?'Hiển thị '+keys.length+' mục':'Không tìm thấy từ phù hợp.'}</p>${termList(keys)}`
+      return
+    }
+    const groups=notes.flatMap((chapter,j)=>!term&&i!==j?[]:chapter.map(part=>[j,part,articleTerms(j,part)]))
+      .filter(([j,part,keys])=>!term||clean([titles[j],english[j],...part,...keys.map(termText)].join(' ')).includes(term))
+    $('.content').innerHTML=(term?`<h2>Tìm thấy ${groups.length} mục</h2>`:`<div class="row"><small>${code(i)} · ${english[i]}</small><button class="text" data-start="${i}">Luyện ${counts[i]} câu ${icon('right',16)}</button></div><h1>${titles[i]}</h1>${contents(i)}`)+groups.map(([j,[pages,title,tip,body,formula,example],keys])=>`
     <article><small><a href="#study/${j}">${code(j)}</a> · Slide ${pages}</small><h2>${title}</h2><mark>${tip}</mark>
+    ${termBox(keys,true)}
     ${body.split('~').map(t=>'<p>'+t+'</p>').join('')}
     ${formula?formula.split('~').map(f=>'<div class="formula">'+katex.renderToString(f,{displayMode:true,throwOnError:false})+'</div>').join(''):''}
     <div class="worked"><b>Ví dụ có lời giải</b>${example.split('~').map(s=>'<p>'+s+'</p>').join('')}</div>${lab(j,pages)}</article>`).join('')+
@@ -234,7 +250,7 @@ function study(i){
   }
   $('.search input').oninput=show
   show()
-  $('.selected').parentElement.scrollLeft=$('.selected').offsetLeft-28
+  if(!dictionary)$('.chapterLinks').scrollLeft=$('.chapterLinks .selected').offsetLeft-28
 }
 function render(){
   const [route,a,b]=location.hash.slice(1).split('/')
@@ -245,7 +261,7 @@ function render(){
   modal.close()
   const s=past.find(x=>x.finished===+a)
   if(route==='test')test()
-  else if(route==='study')study(+a)
+  else if(route==='study')study(a==='glossary'?a:+a)
   else if(route==='history')historyPage()
   else if(route==='result')result(s)
   else if(route==='review'&&s){

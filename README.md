@@ -26,6 +26,8 @@ Web ôn tập tiếng Việt chạy trên trình duyệt điện thoại và má
 
 ## Sổ tay
 
+[Bảng từ viết tắt](https://sugiugi.github.io/KPDL/#study/glossary) hỗ trợ tìm theo chữ viết tắt, tên đầy đủ và nghĩa tiếng Việt. Mỗi mục trong sổ tay hiển thị các thuật ngữ liên quan. Khi luyện thi, mở phần **Từ viết tắt** dưới các phương án để tra cứu.
+
 Sổ tay tổng hợp nội dung chuyên môn của tám bộ slide môn Data Analysis and Mining của thầy Phan Xuân Hiếu. Có 61 mục kèm ví dụ, chỉ dẫn trang slide, 8 minh họa tương tác, tìm kiếm tiếng Việt không dấu và nút in. Các bản PDF gốc không nằm trong kho này.
 
 ## Mã nguồn
@@ -33,5 +35,6 @@ Sổ tay tổng hợp nội dung chuyên môn của tám bộ slide môn Data An
 - `app.js` quản lý giao diện, tạo đề, đồng hồ và chấm bài.
 - `questions.js` lưu ngân hàng câu hỏi. Mỗi dòng có mã chương ghép với đáp án, câu hỏi, bốn phương án và lời giải, phân cách bằng dấu gạch đứng. Giữ thứ tự ID hiện tại để kết quả đã lưu vẫn trỏ đúng câu.
 - `notes.js` lưu từng mục gồm trang slide, tiêu đề, ý chính, lý thuyết, công thức và ví dụ.
+- `glossary.js` lưu tên đầy đủ và nghĩa theo ngữ cảnh của các từ viết tắt.
 - `labs.js` chứa minh họa tương tác. `landscape.js` vẽ phong cảnh bằng Canvas.
 - Be Vietnam Pro được phân phối theo [SIL Open Font License](fonts/LICENSE). KaTeX theo [MIT](math/LICENSE).
