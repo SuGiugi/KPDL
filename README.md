@@ -10,7 +10,8 @@ Web ôn tập tiếng Việt chạy trên trình duyệt điện thoại và má
 - Đồng hồ chạy cả khi rời trang. Khi đóng trình duyệt quá hạn, trang chấm theo thời điểm hết giờ ngay khi mở lại. Bài đang làm và 60 kết quả gần nhất lưu riêng trên từng trình duyệt, không đồng bộ qua tài khoản.
 - Có thể dùng phím A–D để chọn hoặc bỏ chọn, phím mũi tên trái và phải để chuyển câu. Xem lời giải sau khi nộp, luyện lại câu sai hoặc bỏ trống.
 - Đề mẫu gồm 20 câu theo tài liệu của lớp. Một số cách diễn đạt và ký hiệu được làm rõ, đặc biệt câu 18 về thứ tự giảm dần của support khi dựng FP-Tree. Đáp án và lời giải tự biên soạn để tham khảo.
-- Ngân hàng còn có 100 câu biên soạn thêm. Thi thử và luyện theo chủ đề rút ngẫu nhiên trong từng nhóm. Hai câu L05 dạng 3-choice của đề mẫu chỉ xuất hiện trong phần đề mẫu và khi ôn lại các câu này.
+- Ngân hàng có 220 câu gồm 20 câu mẫu và 200 câu biên soạn thêm. Thi thử và luyện theo chủ đề rút ngẫu nhiên trong từng nhóm. Hai câu L05 dạng 3-choice của đề mẫu chỉ xuất hiện trong phần đề mẫu và khi ôn lại các câu này.
+- [Hai đề thi bổ sung](https://sugiugi.github.io/KPDL/#extra) gồm 100 câu mới trong ngân hàng. Đề 01 và Đề 02 không trùng câu với nhau. Mỗi đề gồm 50 câu cố định, thời gian 70 phút và có phân bố như sau.
 
 | Chương | 1-choice | 2-choice | 3-choice | Tổng |
 | --- | ---: | ---: | ---: | ---: |

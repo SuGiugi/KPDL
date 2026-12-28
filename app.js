@@ -65,6 +65,11 @@ function go(hash){
   else location.hash=hash
 }
 const badge=i=>`<span class="badge b${i}">${icon(topicIcon[i],22)}</span>`
+// Mỗi đề cố định dùng một dải ID riêng để luôn mở lại đúng câu đã lưu.
+const extraExams=[
+  {mode:'extra1',name:'Đề 01',first:120},
+  {mode:'extra2',name:'Đề 02',first:170}
+]
 function home(){
   const continuing=active?.mode==='exam'
   main.innerHTML=`<section class="hero">
@@ -88,6 +93,11 @@ function home(){
     <div class="legend">${[20,18,12].map((n,i)=>`<div><i class="dot d${i}"></i>${i+1}-choice <b>${n} câu</b></div>`).join('')}</div></div>
     <div class="footnote">${icon('check',17)}Mỗi câu đúng được <b>0,2 điểm</b></div>
     </section>
+    <section class="card extra" id="extra">
+      <h2>Đề thi bổ sung</h2>
+      <p class="muted">100 câu mới · 50 câu mỗi đề · 70 phút</p>
+      <div class="row">${extraExams.map(({mode,name})=>`<button class="btn alt" data-start="${mode}">${name} ${icon('right',16)}</button>`).join('')}</div>
+    </section>
     <a class="card promo" href="#study"><img src="./books.svg" alt=""><h2>Sổ tay kiến thức</h2><p>Tóm tắt lý thuyết, công thức<br>và ví dụ cho 8 chủ đề.</p><b class="text">Ôn tập ngay ${icon('right',18)}</b></a>
     </aside></div>`
   landscape($('canvas'))
@@ -107,14 +117,17 @@ function shuffle(arr){
   return a
 }
 function draw(mode){
+  const fixed=extraExams.find(e=>e.mode===mode)
+  if(fixed)return bank.slice(fixed.first,fixed.first+sum(counts)).map(q=>q.id)
   if(mode==='sample')return bank.slice(0,20).map(q=>q.id)
   return quotas.flatMap((quota,i)=>mode==='exam'||Number(mode)===i?
     shuffle(quota.flatMap((n,j)=>shuffle(bank.filter(q=>q.topic===i&&q.answer.length===j+1)).slice(0,n).map(q=>q.id))):[])
 }
 function start(mode,retry){
   if(active?.mode===mode&&!retry)return go('test')
-  const exam=mode==='exam',sample=mode==='sample'
-  const title=retry?'Luyện lại câu sai':exam?'Thi thử cuối kỳ':sample?'Luyện đề mẫu':code(+mode)+' · '+titles[mode]
+  const fixed=extraExams.find(e=>e.mode===mode)
+  const exam=mode==='exam'||!!fixed,sample=mode==='sample'
+  const title=retry?'Luyện lại câu sai':fixed?'Thi thử bổ sung · '+fixed.name:exam?'Thi thử cuối kỳ':sample?'Luyện đề mẫu':code(+mode)+' · '+titles[mode]
   const ids=retry||draw(mode)
   const desc=exam?'Đề gồm 50 câu trong 70 phút. Đồng hồ vẫn chạy khi bạn rời trang. Hết giờ, bài được tự động chấm.':sample?'20 câu theo thứ tự trong PDF, không giới hạn thời gian. Câu 18 được làm rõ theo thứ tự support giảm dần.':ids.length+' câu luyện tập, không giới hạn thời gian. Bạn có thể kiểm tra lời giải sau mỗi câu.'
   ask(title,`<p>${desc}</p><p>Chọn đúng và đủ số phương án ghi trên từng câu để được tính điểm. ${exam?'Mỗi câu đúng được 0,2 điểm.':'Điểm luyện tập quy đổi về thang 10.'}</p>${active?'<p class="warn">Bắt đầu lượt mới sẽ thay thế bài đang làm.</p>':''}`,active?'Thay bài và bắt đầu':'Bắt đầu',()=>{
@@ -267,7 +280,8 @@ function render(){
   else if(route==='review'&&s){
     review=s;idx=s.ids[+b]!=null?+b:0;test()
   }else home()
-  window.scrollTo(0,0)
+  if(route==='extra')$('#extra').scrollIntoView({block:'center'})
+  else window.scrollTo(0,0)
   tick()
 }
 document.addEventListener('click',async e=>{

@@ -34,6 +34,7 @@ FN|False Negative|Âm tính giả. Mẫu dương bị dự đoán âm.
 TPR|True Positive Rate|Tỷ lệ dương tính thật, còn gọi là recall hoặc độ nhạy.
 FPR|False Positive Rate|Tỷ lệ dương tính giả trong số các mẫu âm thực tế.
 F₁|F1-score|Điểm F với β = 1, bằng trung bình điều hòa của precision và recall.
+F₂|F2-score|Điểm F với β = 2, ưu tiên recall hơn precision.
 Fβ|F-beta score|Điểm F có tham số β điều chỉnh mức ưu tiên cho recall.
 ROC|Receiver Operating Characteristic|Đường cong biểu diễn TPR theo FPR khi thay đổi ngưỡng.
 AUC|Area Under the Curve|Diện tích dưới đường cong. Trong phần ROC, đây là diện tích dưới đường ROC.
