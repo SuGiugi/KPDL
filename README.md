@@ -28,7 +28,9 @@ Web ôn tập tiếng Việt chạy trên trình duyệt điện thoại và má
 
 ## Sổ tay
 
-[Hình minh họa](https://sugiugi.github.io/KPDL/#study/figures) tập hợp 36 sơ đồ và biểu đồ trong 8 chương. Chọn hình để phóng to, dùng các nút trên hình để đổi bước nếu có, rồi chọn **Đọc bài** để xem phần lý thuyết tương ứng. Khi in, hình giữ bước đang hiển thị.
+Mỗi mục trong 8 chương có một bài toán với đề bài, lời giải từng bước và kết luận. Có thể bấm **Lời giải từng bước** để ẩn đáp án khi tự làm, rồi bấm lại để đối chiếu. Bản in luôn có lời giải đầy đủ. Các ví dụ ban đầu nằm trong phần **Ví dụ ngắn**.
+
+Sổ tay giữ 9 hình trong bài đọc. Thư viện [Hình minh họa](https://sugiugi.github.io/KPDL/#study/figures) lưu đủ 36 sơ đồ và biểu đồ trong 8 chương. Chọn hình để phóng to, dùng các nút trên hình để đổi bước nếu có, rồi chọn **Đọc bài** để xem phần lý thuyết tương ứng. Khi in, hình giữ bước đang hiển thị.
 
 [Bảng từ viết tắt](https://sugiugi.github.io/KPDL/#study/glossary) hỗ trợ tìm theo chữ viết tắt, tên đầy đủ và nghĩa tiếng Việt. Mỗi mục trong sổ tay hiển thị các thuật ngữ liên quan. Khi luyện thi, mở phần **Từ viết tắt** dưới các phương án để tra cứu.
 
@@ -40,6 +42,7 @@ Sổ tay tổng hợp nội dung chuyên môn của tám bộ slide môn Data An
 - `questions.js` lưu ngân hàng câu hỏi. Mỗi dòng có mã chương ghép với đáp án, câu hỏi, bốn phương án và lời giải, phân cách bằng dấu gạch đứng. Giữ thứ tự ID hiện tại để kết quả đã lưu vẫn trỏ đúng câu.
 - `solutions.js` lưu các bước giải theo số thứ tự gốc trong ngân hàng, tính từ 1. Mỗi dấu `|` mở đầu một bước, cặp `~` đánh dấu biểu thức KaTeX. Câu chưa có các bước riêng dùng lời giải ngắn trong `questions.js`.
 - `notes.js` lưu từng mục gồm trang slide, tiêu đề, ý chính, lý thuyết, công thức và ví dụ.
+- `examples.js` lưu 61 bài toán theo khóa chương và trang slide. Mỗi dòng có khóa, tiêu đề, đề bài, các bước giải và kết luận, ngăn cách bằng dấu `|`.
 - `glossary.js` lưu tên đầy đủ và nghĩa theo ngữ cảnh của các từ viết tắt.
 - `figures.js` vẽ hình SVG theo dữ liệu và ví dụ của từng mục.
 - `labs.js` chứa minh họa tương tác. `landscape.js` vẽ phong cảnh bằng Canvas.

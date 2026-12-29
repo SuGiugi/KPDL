@@ -155,7 +155,23 @@ article h2{margin:8px 0 14px}
 mark{background:linear-gradient(transparent 45%,#f9d25170 45%);color:inherit;font-weight:600;line-height:1.8}
 .formula{overflow-x:auto;padding:0 8px;color:var(--accent);font-size:16px}
 .katex-display{width:fit-content;min-width:100%}
-.worked p{margin:7px 0 0;font-size:15px}
+.brief{margin:14px 0;font-size:15px}
+.brief summary{color:var(--accent);cursor:pointer;font-weight:600}
+.worked{margin:14px 0 4px;padding:22px 24px;border:1px solid var(--line)}
+.worked>b{font-size:13px}
+.worked h3{font-size:19px;line-height:1.45;margin:4px 0 10px}
+.worked p{font-size:15px;margin:0}
+.solveToggle{display:flex;align-items:center;justify-content:space-between;width:100%;font-weight:600;border-top:1px solid var(--line);margin-top:16px;padding:14px 0 2px;color:var(--accent)}
+.solveToggle[aria-expanded=true] svg{transform:rotate(90deg)}
+@media screen{.solveToggle[aria-expanded=false]+.reasoning{display:none}}
+.worked .conclusion{border-left:3px solid var(--accent);padding:12px 16px;background:var(--card);border-radius:0 9px 9px 0}
+.problem strong{display:block;font-size:14px;margin-bottom:3px}
+.conclusion strong{display:block;color:var(--accent)}
+@media(max-width:600px){
+  .worked{padding:15px}
+  .worked h3{font-size:17px}
+  .worked .conclusion{padding:10px 12px}
+}
 @media(max-width:1100px){
 .dashboard{grid-template-columns:1.65fr 1fr}
 .wrap{width:93%}
@@ -275,7 +291,10 @@ header,.pagehead,.card.chapters,.content .row,#toast{display:none}
 body,.dark{background:white;color:black;--bg:#eee;--card:white;--ink:black;--muted:#444;--accent:#075640;color-scheme:light}
 .reading,.card,.wrap{display:block;width:100%;border:0;box-shadow:none;padding:0}
 .formula{overflow:visible;font-size:12px}
-.formula,.worked{break-inside:avoid}
+.formula,.worked li,.conclusion{break-inside:avoid}
+.worked h3,.worked .problem,.solveToggle,.worked .steps,.worked li:last-child{break-after:avoid}
+.worked p{font-size:10pt;line-height:1.55}
+.solveToggle svg,.brief:not([open]){display:none}
 h2,article small{break-after:avoid}
 }
 .toc,.lab{border:1px solid var(--line);border-radius:13px;font-size:14px;padding:16px 18px;margin:20px 0}

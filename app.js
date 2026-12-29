@@ -164,13 +164,14 @@ function submit(){
   const n=active.ids.length-done(active)
   ask('Nộp bài?',`<p>Đã trả lời đủ ${done(active)}/${active.ids.length} câu. ${n?'Còn '+n+' câu chưa chọn đủ phương án. Các câu này sẽ không được tính điểm.':'Bạn có thể xem điểm và lời giải sau khi nộp.'}</p>`,'Nộp bài',()=>finish())
 }
-function workedSolution(steps){
-  const format=step=>step.split('~').map((part,i)=>i%2
+function inlineMath(text){
+  return text.split('~').map((part,i)=>i%2
     ? katex.renderToString(part,{throwOnError:false})
     : part.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
   ).join('')
-  return `<h3>Lời giải từng bước</h3>
-    <ol class="steps">${steps.map((step,i)=>`<li><b>Bước ${i+1}</b><p>${format(step)}</p></li>`).join('')}</ol>`
+}
+function stepList(steps){
+  return `<ol class="steps">${steps.map((step,i)=>`<li><b>Bước ${i+1}</b><p>${inlineMath(step)}</p></li>`).join('')}</ol>`
 }
 function test(){
   const s=review||active
@@ -195,7 +196,7 @@ function test(){
   ${show?`<div class="solution">
     <b>${correct(s,id)?'Chính xác':picked?'Chưa chính xác':'Bỏ trống'} · Đáp án ${q.answer.split('').join(', ')}</b>
     <small>Bạn chọn ${picked.split('').join(', ')||'—'}</small>
-    ${steps?workedSolution(steps):`<p>${q.why}</p>`}
+    ${steps?'<h3>Lời giải từng bước</h3>'+stepList(steps):`<p>${q.why}</p>`}
     <a class="text" href="#study/${q.topic}">Ôn lại ${code(q.topic)} ${icon('right',16)}</a>
   </div>`:''}
   ${termBox(terms,expanded)}
@@ -245,10 +246,26 @@ function result(s){
 function clean(s){
   return s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
 }
+// Giữ hình cần đọc trục, cây hoặc các bước biến đổi. Thư viện vẫn hiển thị toàn bộ.
+const inlineFigures=new Set([
+  '1:60–75, 100','1:78–85, 98, 101–103','2:62–75','3:25–51','3:124–131',
+  '5:38–51','5:53–66','6:50–66','7:67–81'
+])
+function workedExample({title,problem,steps,answer}){
+  return `<section class="worked">
+    <b>Ví dụ có lời giải</b>
+    <h3>${title}</h3>
+    <p class="problem"><strong>Đề bài</strong>${inlineMath(problem)}</p>
+    <button class="solveToggle" aria-expanded="true" data-do="explain">Lời giải từng bước ${icon('chev',18)}</button>
+    <div class="reasoning">${stepList(steps)}
+      <p class="conclusion"><strong>Kết luận</strong> ${inlineMath(answer)}</p>
+    </div>
+  </section>`
+}
 function contents(i){
   const links=notes[i].map(([pages,title],j)=>{
     const key=i+':'+pages
-    const diagram=diagrams.all.get(key)
+    const diagram=inlineFigures.has(key)?diagrams.all.get(key):null
     const badge=plots[key]||diagram?.steps.length?'Tương tác':diagram?'Có hình':''
     return `<button data-jump="${j}">${j+1}. ${title}${badge?'<small>'+badge+'</small>':''}</button>`
   })
@@ -286,19 +303,23 @@ function study(i,section){
         results.map((items,j)=>items.length?`<section class="figGroup"><h2>${code(j)} · ${titles[j]}</h2>${items.join('')}</section>`:'').join('')
       return
     }
-    const groups=notes.flatMap((chapter,j)=>!term&&i!==j?[]:chapter.map(part=>[j,part,articleTerms(j,part)]))
-      .filter(([j,part,keys])=>{
-        if(!term)return true
-        const diagram=diagrams.all.get(j+':'+part[0])
-        return clean([titles[j],english[j],...part,...keys.map(termText),diagram?.title,diagram?.description].join(' ')).includes(term)
-      })
-    $('.content').innerHTML=(term?`<h2>Tìm thấy ${groups.length} mục</h2>`:`<div class="row"><small>${code(i)} · ${english[i]}</small><button class="text" data-start="${i}">Luyện ${counts[i]} câu ${icon('right',16)}</button></div><h1>${titles[i]}</h1>${contents(i)}`)+groups.map(([j,[pages,title,tip,body,formula,example],keys])=>`
+    const groups=notes.flatMap((chapter,j)=>!term&&i!==j?[]:chapter.map(part=>{
+      const key=j+':'+part[0],exercise=examples.get(key)
+      const text=exercise?[exercise.title,exercise.problem,...exercise.steps,exercise.answer].join(' ').replace(/~[^~]+~/g,' '):''
+      return {j,part,key,exercise,text,keys:articleTerms(j,part,text)}
+    })).filter(({j,part,key,text,keys})=>{
+      if(!term)return true
+      const diagram=inlineFigures.has(key)?diagrams.all.get(key):null
+      return clean([titles[j],english[j],...part,text,...keys.map(termText),diagram?.title,diagram?.description].join(' ')).includes(term)
+    })
+    $('.content').innerHTML=(term?`<h2>Tìm thấy ${groups.length} mục</h2>`:`<div class="row"><small>${code(i)} · ${english[i]}</small><button class="text" data-start="${i}">Luyện ${counts[i]} câu ${icon('right',16)}</button></div><h1>${titles[i]}</h1>${contents(i)}`)+groups.map(({j,part:[pages,title,tip,body,formula,example],key,keys,exercise})=>`
     <article><small><a href="#study/${j}">${code(j)}</a> · Slide ${pages}</small><h2>${title}</h2><mark>${tip}</mark>
-    ${diagrams.figure(j+':'+pages)}
+    ${inlineFigures.has(key)?diagrams.figure(key):''}
     ${termBox(keys,true)}
     ${body.split('~').map(t=>'<p>'+t+'</p>').join('')}
     ${formula?formula.split('~').map(f=>'<div class="formula">'+katex.renderToString(f,{displayMode:true,throwOnError:false})+'</div>').join(''):''}
-    <div class="worked"><b>Ví dụ có lời giải</b>${example.split('~').map(s=>'<p>'+s+'</p>').join('')}</div>${lab(j,pages)}</article>`).join('')+
+    <details class="brief" ${term||!exercise?'open':''}><summary>Ví dụ ngắn</summary>${example.split('~').map(s=>'<p>'+s+'</p>').join('')}</details>
+    ${exercise?workedExample(exercise):''}${lab(j,pages)}</article>`).join('')+
     (term?'':`<div class="row"><button class="btn" data-start="${i}">Luyện chủ đề</button><a class="text" href="#study/${(i+1)%8}">Sang ${code((i+1)%8)} ${icon('right',17)}</a></div>`)
   }
   $('.search input').oninput=show
@@ -345,6 +366,7 @@ document.addEventListener('click',async e=>{
     active.pos=+d.at;persist();test();window.scrollTo(0,0)
   }
   if(act==='matrix')matrix()
+  if(act==='explain')btn.setAttribute('aria-expanded',String(btn.getAttribute('aria-expanded')!=='true'))
   if(act==='close')modal.close()
   if(act==='print')window.print()
   if(act==='clear')ask('Xóa lịch sử?','<p>Xóa tất cả kết quả đã nộp trên trình duyệt này. Thao tác này không thể hoàn tác.</p>','Xóa',()=>{past=[];save('history',past);render()})

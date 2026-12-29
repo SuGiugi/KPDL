@@ -94,8 +94,8 @@ const extraTerms={
   '7:115–132':['MF'],
   '7:143–159':['CB','TF','DF','IDF']
 }
-function articleTerms(i,[pages,title,tip,body,,example]){
-  return [...new Set([...findTerms([title,tip,body,example].join(' ')),...(extraTerms[i+':'+pages]||[])])]
+function articleTerms(i,[pages,title,tip,body,,example],exercise){
+  return [...new Set([...findTerms([title,tip,body,example,exercise].join(' ')),...(extraTerms[i+':'+pages]||[])])]
 }
 function termText(key){
   const {name,meaning}=glossary.get(key)
