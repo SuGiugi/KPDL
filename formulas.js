@@ -58,29 +58,90 @@ const guides=new Map(String.raw`
   return [key,{context,items,question,answer}]
 }))
 
+// Mỗi dòng giải nghĩa các khối công thức của một mục theo thứ tự trong notes.js.
+const formulaMeanings=new Map(`
+1:50–58|Trung bình cho biết mức đại diện khi mỗi quan sát đóng góp như nhau. Với trung bình có trọng số, quan sát có trọng số lớn ảnh hưởng nhiều hơn.|Midrange là điểm giữa giá trị nhỏ nhất và lớn nhất nên rất nhạy với các giá trị cực đoan.
+1:60–75, 100|IQR đo độ trải rộng của 50% dữ liệu ở giữa. Các điểm ngoài hai ngưỡng L và U cần được kiểm tra vì có thể là ngoại lệ.|Phương sai tổng thể đo độ lệch bình phương trung bình quanh giá trị trung bình. Giá trị càng lớn, dữ liệu càng phân tán.|Phương sai mẫu dùng mẫu số n − 1 để ước lượng phương sai tổng thể. Lấy căn giúp đọc độ phân tán theo đơn vị gốc.
+1:78–85, 98, 101–103|Dấu của hiệp phương sai cho biết hai biến có xu hướng tăng cùng chiều hay ngược chiều. Pearson chuẩn hóa mức liên hệ tuyến tính về khoảng từ −1 đến 1.|Trị tuyệt đối của r càng gần 1 thì liên hệ tuyến tính càng mạnh. Ma trận S tập hợp phương sai trên đường chéo và hiệp phương sai giữa các cặp biến ở ngoài đường chéo.
+1:87–88|Spearman đo mức độ hai biến cùng tăng hoặc biến này tăng khi biến kia giảm dựa trên thứ hạng.|Khi không có đồng hạng, tổng bình phương chênh lệch hạng càng lớn thì hệ số Spearman càng thấp.
+1:90–96, 104|Tần số kỳ vọng cho biết số quan sát dự kiến ở mỗi ô nếu hai biến độc lập. Giá trị χ² càng lớn thì bảng quan sát càng lệch khỏi giả thuyết đó.|Bậc tự do cho biết còn bao nhiêu ô có thể thay đổi độc lập khi tổng hàng và tổng cột đã cố định. Dùng số này để tra ngưỡng kiểm định.
+2:38–51, 60|Chia khoảng dữ liệu thành k phần rộng bằng nhau. Mỗi mốc tiếp theo cách mốc trước một khoảng w.|Các mốc liên tiếp có cùng tỷ số, phù hợp khi giá trị dương trải qua nhiều bậc độ lớn.|TF-IDF cho điểm cao với từ xuất hiện nhiều trong tài liệu đang xét nhưng hiếm trong toàn bộ kho tài liệu.
+2:52–59|Đưa giá trị về thang mới từ a đến b mà vẫn giữ vị trí tương đối của nó giữa hai cực trị.|Điểm z cho biết giá trị cao hay thấp hơn trung bình bao nhiêu độ lệch chuẩn. Chuẩn hóa thập phân đưa độ lớn của mọi giá trị xuống dưới 1.
+2:62–75|Các vectơ riêng của ma trận hiệp phương sai xác định hướng của các thành phần chính. Trị riêng cho biết phương sai theo từng hướng.|Z là tọa độ dữ liệu trên k trục đã chọn. EVR cho biết tỷ lệ phương sai ban đầu còn được giữ lại.
+2:77–100|Lấy mẫu phân tầng phân bổ số mẫu theo quy mô từng tầng. Lấy mẫu hệ thống chọn các vị trí cách nhau k phần tử từ điểm bắt đầu r.
+3:4–23|Bayes cho biết xác suất một mẫu thuộc lớp c sau khi quan sát dữ kiện x. Trong bài lọc thư, ta cần biết thư có khả năng là thư rác đến mức nào khi thấy một từ cụ thể.
+3:25–51|Entropy đo độ lẫn lộn của các nhãn. Nút thuần có entropy bằng 0. Trọng số mỗi nhánh là tỷ lệ mẫu đi vào nhánh đó.|Information gain đo số bit bất định giảm được sau khi tách. ID3 ưu tiên thuộc tính có mức giảm lớn nhất.
+3:52–61|SplitInfo đo mức phân tán của mẫu giữa các nhánh. Gain ratio dùng mức này để điều chỉnh lợi thế của thuộc tính tạo nhiều nhánh.|Gini là xác suất hai lần lấy mẫu độc lập theo phân bố nhãn cho hai nhãn khác nhau. Độ giảm Gini càng lớn thì phép tách càng cải thiện độ thuần.
+3:63–80|Độ phủ cho biết luật áp dụng được cho bao nhiêu phần trăm dữ liệu. Độ chính xác cho biết trong số đó có bao nhiêu phần trăm được dự đoán đúng.
+3:82–85|Mỗi láng giềng bỏ phiếu cho lớp của mình theo trọng số. Lớp có tổng trọng số cao nhất là dự đoán cho điểm mới.
+3:87–96|Hàm sigmoid chuyển điểm tuyến tính z thành xác suất của lớp dương. Khi z bằng 0, xác suất là 50%.|Log-likelihood đo mức mô hình ủng hộ các nhãn thực tế. Trên cùng tập dữ liệu, giá trị càng cao thì mô hình càng khớp nhãn.|Mỗi lần cập nhật điều chỉnh hệ số theo sai lệch dự đoán, đồng thời kéo hệ số về 0 để hạn chế quá khớp.
+3:97–105|Softmax biến các điểm số thành xác suất có tổng bằng 1. Log-likelihood cộng log xác suất mà mô hình gán cho các lớp đúng.|Gradient cho biết nên điều chỉnh trọng số của lớp c theo hướng nào để tăng log-likelihood.
+3:107–123|Accuracy là tỷ lệ dự đoán đúng trên toàn bộ mẫu. Error là phần còn lại bị dự đoán sai.|Precision trả lời “Trong số dự đoán dương, bao nhiêu là đúng?”. Recall trả lời “Trong số mẫu dương thật, tìm được bao nhiêu?”.|F₁ cân bằng precision và recall. Khi β lớn hơn 1, điểm số ưu tiên recall hơn. Khi β nhỏ hơn 1, điểm số ưu tiên precision hơn.|Macro cho mỗi lớp trọng số ngang nhau. Micro gộp số đếm trước khi tính nên các lớp có nhiều dự đoán dương ảnh hưởng lớn hơn.
+3:124–131|FPR cho biết tỷ lệ mẫu âm thật bị báo nhầm là dương ở ngưỡng đang xét.|Diện tích dưới đường ROC đo khả năng xếp mẫu dương cao hơn mẫu âm qua nhiều ngưỡng. Mức 0,5 tương ứng với xếp hạng ngẫu nhiên về trung bình.
+3:132–140|Khi lấy n lần có hoàn lại từ n mẫu, với n lớn, mỗi mẫu có khoảng 36,8% khả năng không xuất hiện trong tập vừa rút.
+3:141–151|Kiểm định McNemar so sánh hai hướng bất đồng để xem một mô hình có thường đúng khi mô hình kia sai hơn chiều ngược lại hay không.|Thống kê t ghép cặp đo chênh lệch trung bình giữa hai mô hình theo đơn vị sai số chuẩn. Trị tuyệt đối càng lớn thì chênh lệch càng nổi bật so với biến động giữa các cặp.
+3:152–156|Trong mỗi lần chia đôi dữ liệu, hai lượt đổi vai trò tập học và tập thử cho biết mức chênh lệch trung bình và độ dao động của nó.|Kiểm định 5×2 dùng biến động từ cả năm lần chia để đánh giá chênh lệch quan sát ở lượt đầu tiên.
+4:4–11|Minkowski đo độ xa dựa trên độ lệch từng tọa độ. Hamming đếm số vị trí khác nhau.|Cosine đo độ giống về hướng. Hai vectơ cùng hướng có độ tương đồng 1 và khoảng cách cosine bằng 0.
+4:13–16|Phân kỳ KL đo mức thông tin mất thêm khi dùng Q để mô tả dữ liệu từ P. M là phân phối trộn đều hai phân phối.|Biểu thức đầu so cả hai phân phối với phân phối chung. Biểu thức sau lấy trung bình độ lệch trực tiếp theo hai chiều. Cả hai đều đối xứng.
+4:18–24|Khoảng cách định danh là tỷ lệ thuộc tính khác nhau. Với thuộc tính có thứ tự, hạng được đưa về thang từ 0 đến 1.|Khoảng cách hỗn hợp lấy trung bình các độ lệch thành phần có thể so sánh được giữa hai đối tượng.
+4:26–30|Khoảng cách Jaccard đo tỷ lệ phần tử chỉ thuộc một trong hai tập trên toàn bộ hợp của chúng.|Mỗi ô cho biết số lần chèn, xóa hoặc thay ký tự ít nhất để biến tiền tố này thành tiền tố kia.
+5:4–19, 21–31|Entropy cho biết dữ liệu phân bố đều đến đâu giữa các ô. Giá trị chuẩn hóa gần 1 khi các ô có tỷ lệ gần bằng nhau và gần 0 khi dữ liệu tập trung vào một ô.
+5:32–36|So sánh khoảng cách từ một điểm dữ liệu đến láng giềng gần nhất với khoảng cách từ một điểm ngẫu nhiên đến dữ liệu.|Theo quy ước này, Hopkins gần 1 gợi ý dữ liệu có cụm, gần 0,5 gợi ý phân bố ngẫu nhiên và gần 0 gợi ý các điểm cách đều.
+5:38–51|Average linkage đo độ xa giữa hai cụm bằng khoảng cách trung bình của mọi cặp điểm thuộc hai cụm khác nhau.|Sau khi gộp hai cụm, khoảng cách đến cụm thứ ba là trung bình có trọng số theo số điểm của hai cụm cũ.|Bán kính đo khoảng cách xa nhất từ tâm đến một điểm. Đường kính đo khoảng cách lớn nhất giữa hai điểm trong cụm.
+5:53–66|Tổng bình phương khoảng cách đến tâm đo độ chặt của các cụm. Với cùng dữ liệu và số cụm, giá trị nhỏ hơn nghĩa là các điểm gần tâm hơn theo tiêu chí này.|K-means luân phiên gán mỗi điểm cho tâm gần nhất và dời tâm đến trung bình của các điểm vừa nhận.
+5:67–71|K-medoids chọn các điểm đại diện có thật trong dữ liệu sao cho tổng khoảng cách từ mỗi điểm đến đại diện gần nhất là nhỏ nhất.|K-medians giảm tổng khoảng cách Manhattan trong cụm bằng cách chọn trung vị theo từng tọa độ.
+5:73–85|Mật độ tại một điểm là tổng đóng góp của các thành phần Gaussian, mỗi thành phần được cân theo tỷ lệ xuất hiện của nó.|Log-likelihood đo mức phù hợp của toàn mô hình. Giá trị γ cho biết xác suất điểm i thuộc thành phần j sau khi quan sát điểm đó.
+5:86–102|Mật độ chuẩn đa biến cho biết dữ liệu tập trung đến mức nào quanh một vị trí, có xét độ phân tán và tương quan giữa các chiều.|Mỗi điểm đóng góp theo xác suất thuộc cụm. Tổng các đóng góp xác định quy mô hiệu dụng, tỷ trọng và tâm mới của cụm.|Ma trận hiệp phương sai cập nhật cho biết cụm trải rộng bao nhiêu theo từng chiều và các chiều biến thiên cùng nhau ra sao.
+5:104–112|Lân cận của x gồm tất cả điểm cách x không quá bán kính đã chọn, kể cả chính x.|Điểm lõi nằm trong vùng đủ đông để DBSCAN có thể mở rộng cụm từ đó.
+5:114–132|So sánh khoảng cách trung bình từ một điểm đến các điểm cùng cụm với khoảng cách trung bình đến cụm khác gần nhất.|Silhouette gần 1 cho thấy điểm hợp với cụm hiện tại, gần 0 cho thấy điểm ở ranh giới, còn giá trị âm gợi ý nên xem lại cách gán cụm.
+6:3–23|Số đếm cho biết có bao nhiêu giao dịch chứa đủ X. Support biểu diễn con số đó dưới dạng tỷ lệ trên toàn bộ giao dịch.|Support đo tỷ lệ giỏ có cả X và Y. Confidence đo tỷ lệ có Y trong riêng các giỏ đã có X.
+6:25–41|Thêm mục vào một tập chỉ có thể giữ nguyên hoặc giảm support. Vì thế có thể loại mọi tập chứa một tập chưa đạt số giao dịch tối thiểu.
+6:43–48|Confidence cho biết trong các giỏ chứa vế trái, bao nhiêu phần trăm chứa thêm toàn bộ phần còn lại của tập F.|Công thức đầu đếm cách chia một tập cố định thành hai vế khác rỗng. Công thức sau đếm mọi luật có hai vế rời nhau từ d mục.
+6:68–85|Lift cho biết hai mục xuất hiện cùng nhau gấp bao nhiêu lần mức kỳ vọng nếu độc lập. Leverage đo chênh lệch tuyệt đối so với mức đó.|Jaccard đo mức trùng nhau giữa hai nhóm giao dịch. Conviction so sánh tỷ lệ vi phạm luật nếu độc lập với tỷ lệ vi phạm quan sát được.
+7:4–30|Danh sách gợi ý gồm k mục có điểm dự đoán cao nhất trong số các mục người dùng chưa tương tác.
+7:32–41|Mật độ là tỷ lệ ô đã có đánh giá. Độ thưa là tỷ lệ ô còn trống trong ma trận người dùng và sản phẩm.
+7:42–54|Lấy điểm trừ mức chấm trung bình giúp nhận ra người dùng thích một mục hơn hay kém mức thường lệ. Tập J chứa các mục cả hai cùng chấm.|Hai người càng hay thích và không thích cùng các mục thì độ tương đồng càng cao. Trọng số giảm khi họ có quá ít mục chung.|Dự đoán bắt đầu từ mức chấm trung bình của người cần gợi ý rồi điều chỉnh theo độ lệch điểm của những người tương tự.|Chuẩn hóa theo độ lệch chuẩn giúp so sánh người chấm điểm rất sát nhau với người thường dùng cả thang điểm.
+7:55–65|Độ tương đồng cao khi những người cùng đánh giá hai mục có xu hướng chấm cả hai cao hơn hoặc thấp hơn mức thường lệ của họ.|Ước lượng điểm cho mục mới từ điểm người dùng từng chấm cho các mục liên quan, với trọng số theo độ tương đồng.
+7:67–81|Phân rã ma trận đánh giá thành các thành phần rồi giữ d thành phần có giá trị kỳ dị lớn nhất để xấp xỉ dữ liệu.|Mỗi người dùng và mỗi mục được biểu diễn bằng d tọa độ, nên hai ma trận có cùng số cột.|Phép chiếu chuyển hồ sơ đánh giá của người dùng hoặc mục sang hệ tọa độ rút gọn.|Tổng bình phương các giá trị kỳ dị bị bỏ cho biết sai số bình phương khi tái tạo toàn bộ ma trận.
+7:83–91|Điểm Katz cộng đóng góp của các đường đi cho phép lặp đỉnh. Hệ số β điều khiển mức ảnh hưởng của độ dài đường đi.|Giới hạn của β bảo đảm chuỗi Katz hội tụ. Chuẩn hóa trọng số cạnh đi ra cho biết xác suất chuyển từ nút i sang nút j.
+7:93–113|Điểm của mỗi mức đánh giá kết hợp tần suất ban đầu của mức đó với bằng chứng từ các mục người dùng đã chấm.|MAP chọn mức điểm có xác suất cao nhất. Kỳ vọng lấy trung bình theo xác suất nên có thể cho điểm nằm giữa hai mức.
+7:115–132|Tích vô hướng giữa hai vectơ ẩn dự đoán điểm người dùng sẽ chấm. Sai số dương cho biết mô hình dự đoán thấp hơn điểm thật.|Hàm mất mát cộng sai số bình phương trên các ô đã biết. Gradient chỉ ra cách sai số thay đổi khi chỉnh vectơ người dùng.
+7:133–141|Điểm dự đoán gồm mức trung bình chung, xu hướng chấm của người dùng, độ lệch riêng của mục và mức phù hợp giữa hai bên.|Hàm mục tiêu cân bằng việc dự đoán sát điểm thật với việc giữ các tham số ở độ lớn vừa phải.|Vectơ người dùng được điều chỉnh theo sai số và đặc trưng của mục, đồng thời được kéo nhẹ về 0 để hạn chế quá khớp.|Vectơ mục và các độ lệch được cập nhật để sửa dự đoán. Khi dự đoán thấp, thành phần sai số sẽ đẩy các độ lệch lên.
+7:143–159|Cosine đo độ phù hợp giữa hồ sơ sở thích và nội dung mục. Điểm lai dùng trọng số w để cân bằng gợi ý cộng tác với gợi ý theo nội dung.
+7:161–182|Độ phủ cho biết bao nhiêu phần danh mục từng được gợi ý. CTR cho biết bao nhiêu phần trăm lượt hiển thị dẫn đến lượt nhấp.
+7:183–188|MAE cho biết trung bình dự đoán lệch bao nhiêu điểm. RMSE nhạy hơn với những lần dự đoán sai nhiều. Cả hai càng nhỏ càng tốt.|Chia sai số cho độ rộng thang điểm giúp so sánh sai số tương đối giữa các hệ thống dùng thang điểm khác nhau.
+7:189–192|Spearman so sánh thứ hạng của từng mục. Kendall so sánh thứ tự của từng cặp mục. Hệ số gần 1 cho biết thứ tự dự đoán rất sát thứ tự thật.
+7:193–199|Một gợi ý có ích khi điểm thật vượt mức trung tính. Cùng một mục, cứ lùi α vị trí thì giá trị đóng góp giảm một nửa.|Cộng giá trị các mục trong k vị trí đầu để đo lợi ích cho từng người, sau đó cộng qua người dùng để đánh giá toàn hệ thống.|Precision tại k đo tỷ lệ mục phù hợp trong k gợi ý đầu. Recall tại k đo tỷ lệ mục phù hợp đã tìm được trên tổng số mục phù hợp.
+`.trim().split('\n').map(row=>{
+  const [key,...lines]=row.split('|')
+  return [key,lines]
+}))
+
 function formulaText(key){
   const guide=guides.get(key)
   if(!guide)return ''
-  return [guide.context,...guide.items,guide.question,guide.answer].join(' ').replace(/~[^~]+~/g,' ')
+  return [...formulaMeanings.get(key),guide.context,...guide.items,guide.question,guide.answer].join(' ').replace(/~[^~]+~/g,' ')
 }
 
-function displayFormula(tex){
-  return '<div class="formula">'+katex.renderToString(tex,{displayMode:true,throwOnError:false})+'</div>'
+function displayFormula(tex,meaning){
+  return '<div class="formula">'+katex.renderToString(tex,{displayMode:true,throwOnError:false})+'</div>'+
+    (meaning?'<p class="meaning"><strong>Ý nghĩa</strong> '+inlineMath(meaning)+'</p>':'')
 }
 
 function formulaLesson(key,formula){
   const parts=formula.split('~')
   const guide=guides.get(key)
-  if(!guide)return parts.map(displayFormula).join('')
+  if(!guide)return parts.map(f=>displayFormula(f)).join('')
   const bayes=key==='3:4–23'
   const heading=bayes?'1. Công thức Bayes':'Công thức và cách áp dụng'
   const equations=bayes?[parts[0].split(',\\quad')[0]]:parts
+  const meanings=formulaMeanings.get(key)
   const definitions=guide.items.map(item=>{
     const i=item.indexOf(':')
     return '<li><strong>'+inlineMath(item.slice(0,i))+'</strong> — '+inlineMath(item.slice(i+1))+'</li>'
   }).join('')
   return '<section class="formulaGuide"><h3>'+heading+'</h3>'+
-    equations.map(displayFormula).join('')+'<p>'+inlineMath(guide.context)+'</p>'+
+    equations.map((f,i)=>displayFormula(f,meanings[i])).join('')+'<p>'+inlineMath(guide.context)+'</p>'+
     '<ul>'+definitions+'</ul><h4>'+inlineMath(guide.question)+'</h4><p>'+inlineMath(guide.answer)+'</p>'+
     (bayes?bayesDetails(parts):'')+'</section>'
 }
@@ -88,23 +149,23 @@ function formulaLesson(key,formula){
 function bayesDetails([,score,laplace,gaussian]){
   const p=text=>'<p>'+inlineMath(text)+'</p>'
   return [
-    displayFormula('s_{\\mathrm{Spam}}=0{,}3\\times\\frac{20}{30}=0{,}20'),
-    displayFormula('s_{\\mathrm{Ham}}=0{,}7\\times\\frac{5}{70}=0{,}05'),
+    displayFormula('s_{\\mathrm{Spam}}=0{,}3\\times\\frac{20}{30}=0{,}20','Trong toàn bộ hộp thư, 20% số thư vừa là thư rác vừa chứa cụm “miễn phí”.'),
+    displayFormula('s_{\\mathrm{Ham}}=0{,}7\\times\\frac{5}{70}=0{,}05','Trong toàn bộ hộp thư, 5% số thư vừa là thư thường vừa chứa cụm “miễn phí”.'),
     p('Vì ~0{,}20>0{,}05~, ta chọn lớp thư rác nếu hai loại sai lầm có chi phí bằng nhau. Để biết xác suất cụ thể, chia mỗi điểm cho tổng ~0{,}20+0{,}05=0{,}25~.'),
-    displayFormula('P(\\mathrm{Spam}\\mid x)=\\frac{0{,}20}{0{,}25}=80\\%'),
-    displayFormula('P(\\mathrm{Ham}\\mid x)=\\frac{0{,}05}{0{,}25}=20\\%'),
+    displayFormula('P(\\mathrm{Spam}\\mid x)=\\frac{0{,}20}{0{,}25}=80\\%','Trong 25 thư có cụm “miễn phí”, 20 thư là thư rác.'),
+    displayFormula('P(\\mathrm{Ham}\\mid x)=\\frac{0{,}05}{0{,}25}=20\\%','Trong cùng 25 thư có cụm “miễn phí”, 5 thư là thư thường.'),
     '<h3>2. Vì sao gọi là “Naive” và khi nào nên cộng log?</h3>',
     p('“Naive” (ngây thơ) chỉ giả định các đặc trưng ~x_j~ độc lập với nhau khi đã biết lớp ~c~. Ta nhân các xác suất có điều kiện rồi chọn lớp ~\\hat c~ có điểm cao nhất.'),
-    displayFormula(score),
+    displayFormula(score,'Điểm mỗi lớp kết hợp tỷ lệ ban đầu của lớp với bằng chứng từ từng đặc trưng. Lớp có điểm cao nhất là dự đoán của mô hình.'),
     p('Giả sử thư còn chứa liên kết và 60% thư rác có liên kết. Theo giả định trên, điểm thư rác trở thành ~0{,}20\\times0{,}6=0{,}12~. Muốn phân lớp lại, ta cũng phải cập nhật điểm thư thường.'),
-    displayFormula('\\log s_c=\\log P(c)+\\sum_j\\log P(x_j\\mid c)'),
-    p('Nhân nhiều số nhỏ có thể khiến máy tính làm tròn tích về 0. Logarit tự nhiên tăng trên các số dương nên cộng log vẫn chọn được cùng lớp. Nếu một xác suất bằng 0, cần xử lý trước khi lấy log.'),
+    displayFormula('\\log s_c=\\log P(c)+\\sum_j\\log P(x_j\\mid c)','Cộng log thay cho nhân các xác suất rất nhỏ giúp giữ nguyên thứ tự các lớp và hạn chế lỗi làm tròn về 0.'),
+    p('Nếu một xác suất bằng 0, ta không thể lấy log trực tiếp. Với thuộc tính phân loại, có thể xử lý bằng cách làm trơn như sau.'),
     '<h3>3. Làm trơn khi chưa gặp một giá trị</h3>',
-    displayFormula(laplace),
+    displayFormula(laplace,'Làm trơn với α dương dành một phần xác suất cho cả giá trị chưa từng xuất hiện trong lớp, tránh làm điểm của cả lớp bằng 0.'),
     p('Trong ~n_c~ thư thuộc lớp ~c~, có ~n_{jvc}~ thư mà thuộc tính ~X_j~ nhận giá trị ~v~. Nếu có ~K~ giá trị khả dĩ, ta cộng ~\\alpha~ vào từng số đếm, nên tổng tăng ~K\\alpha~.'),
     p('Ví dụ, một loại tệp đính kèm chưa từng xuất hiện trong 10 thư rác. Với 4 loại tệp và làm trơn Laplace (~\\alpha=1~), xác suất ước lượng là ~\\frac{0+1}{10+4}=\\frac{1}{14}~.'),
     '<h3>4. Xử lý đặc trưng liên tục bằng phân phối chuẩn</h3>',
-    displayFormula(gaussian),
+    displayFormula(gaussian,'Mật độ cho biết các giá trị tập trung đến mức nào quanh x trong lớp c. Mật độ đạt đỉnh tại trung bình của lớp.'),
     p('Ở đây ~x~ là một số đo, chẳng hạn dung lượng thư. Trong mỗi lớp, ~\\mu_c~ là trung bình và ~\\sigma_c>0~ là độ lệch chuẩn. Hàm ~f~ cho mật độ tại giá trị đang xét.'),
     p('Nếu thư rác có dung lượng trung bình 50 kilobyte và độ lệch chuẩn 10 kilobyte, tại ~x=50~ số mũ bằng 0. Mật độ là ~1/(10\\sqrt{2\\pi})\\approx0{,}0399~ trên mỗi kilobyte. Muốn tính xác suất cho một khoảng, ta lấy diện tích dưới đường cong trên khoảng đó.')
   ].join('')
