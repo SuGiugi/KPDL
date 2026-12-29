@@ -164,12 +164,22 @@ function submit(){
   const n=active.ids.length-done(active)
   ask('Nộp bài?',`<p>Đã trả lời đủ ${done(active)}/${active.ids.length} câu. ${n?'Còn '+n+' câu chưa chọn đủ phương án. Các câu này sẽ không được tính điểm.':'Bạn có thể xem điểm và lời giải sau khi nộp.'}</p>`,'Nộp bài',()=>finish())
 }
+function workedSolution(steps){
+  const format=step=>step.split('~').map((part,i)=>i%2
+    ? katex.renderToString(part,{throwOnError:false})
+    : part.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  ).join('')
+  return `<h3>Lời giải từng bước</h3>
+    <ol class="steps">${steps.map((step,i)=>`<li><b>Bước ${i+1}</b><p>${format(step)}</p></li>`).join('')}</ol>`
+}
 function test(){
   const s=review||active
   if(!s)return go('home')
   const p=review?idx:s.pos,id=s.ids[p],q=bank[id],picked=chosen(s,id),k=q.answer.length
   const show=review||s.checked[id],flag=s.marked[id],last=p===s.ids.length-1
-  const terms=findTerms([q.stem,...q.items,show?q.why:''].join(' '))
+  const steps=show?solutions.get(id):null
+  const explanation=steps?steps.join(' ').replace(/~[^~]+~/g,' '):q.why
+  const terms=findTerms([q.stem,...q.items,show?explanation:''].join(' '))
   const expanded=!!$('.question[data-id="'+id+'"] .termBox[open]')
   main.innerHTML=`
   <div class="row pagehead"><a class="text" href="${review?'#result/'+s.finished:'#home'}">${icon('left')} ${review?'Kết quả':'Luyện thi'}</a><b>${s.title}</b>${review?'<b>'+score(s)+'/10</b>':s.end?'<div class="timer">'+icon('clock')+'<span data-time></span></div>':'<small>Không giới hạn thời gian</small>'}</div>
@@ -182,7 +192,12 @@ function test(){
     const a='ABCD'[j],yes=picked.includes(a),right=q.answer.includes(a)
     return `<button data-pick="${a}" class="option ${yes?'chosen':''} ${show?(right?'good':yes?'bad':''):''}" aria-pressed="${yes}" ${show?'disabled':''}><b>${a}</b><span>${opt}</span>${show&&right?icon('check'):show&&yes?icon('close'):''}</button>`
   }).join('')}
-  ${show?`<div class="solution"><b>${correct(s,id)?'Chính xác':picked?'Chưa chính xác':'Bỏ trống'} · Đáp án ${q.answer.split('').join(', ')}</b><small>Bạn chọn ${picked.split('').join(', ')||'—'}</small><p>${q.why}</p><a class="text" href="#study/${q.topic}">Ôn lại ${code(q.topic)} ${icon('right',16)}</a></div>`:''}
+  ${show?`<div class="solution">
+    <b>${correct(s,id)?'Chính xác':picked?'Chưa chính xác':'Bỏ trống'} · Đáp án ${q.answer.split('').join(', ')}</b>
+    <small>Bạn chọn ${picked.split('').join(', ')||'—'}</small>
+    ${steps?workedSolution(steps):`<p>${q.why}</p>`}
+    <a class="text" href="#study/${q.topic}">Ôn lại ${code(q.topic)} ${icon('right',16)}</a>
+  </div>`:''}
   ${termBox(terms,expanded)}
   <div class="row controls"><button class="btn alt" data-at="${p-1}" ${!p?'disabled':''}>${icon('left',18)} Trước</button>
   ${!show&&!s.end?`<button class="text" data-do="check" ${picked.length!==k?'disabled':''}>Kiểm tra</button>`:''}
@@ -341,6 +356,7 @@ document.addEventListener('click',async e=>{
     if(act==='flag')active.marked[id]=!active.marked[id]
     else active.checked[id]=true
     persist();test()
+    if(act==='check')$('.solution')?.scrollIntoView({block:'nearest'})
   }
   if(act==='moon'||act==='sun'){dark=!dark;save('dark',dark);tools()}
   if(act==='expand'||act==='shrink'){

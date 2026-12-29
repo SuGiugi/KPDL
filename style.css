@@ -124,6 +124,19 @@ progress{width:100%;height:9px;accent-color:var(--accent);margin:15px 0 23px;dis
 .wide{width:100%;margin-top:16px}
 .solution,.worked{margin-top:22px;background:var(--bg);border-radius:14px;padding:19px}
 .solution>b,.worked>b,article small a{color:var(--accent)}
+.solution{scroll-margin:16px}
+.solution h3{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.steps{list-style:none;margin:12px 0 16px;padding:0}
+.steps li{display:flex;align-items:flex-start;gap:14px;margin:12px 0}
+.steps b{flex:none;color:var(--accent);background:var(--soft);padding:3px 9px;border-radius:7px;font-size:12px}
+.solution .steps p{margin:0;min-width:0;color:var(--ink)}
+.steps .katex{font-size:1.12em}
+.steps .katex:has(.mfrac){display:inline-block;margin:5px 0}
+@media(max-width:600px){
+  .solution{padding:14px}
+  .steps li{display:block}
+  .steps b{display:inline-block;margin-bottom:5px}
+}
 .empty{text-align:center;padding:50px 0}
 .empty h2{margin-top:12px}
 .empty .btn{display:inline-flex}
