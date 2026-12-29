@@ -122,21 +122,10 @@ progress{width:100%;height:9px;accent-color:var(--accent);margin:15px 0 23px;dis
 .navigator small{margin-top:21px}
 .controls{margin-top:26px}
 .wide{width:100%;margin-top:16px}
-.solution,.worked{margin-top:22px;background:var(--bg);border-radius:14px;padding:19px}
-.solution>b,.worked>b,article small a{color:var(--accent)}
+.solution{margin-top:22px;background:var(--bg);border-radius:14px;padding:19px}
+.solution>b,article small a{color:var(--accent)}
 .solution{scroll-margin:16px}
-.solution h3{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
-.steps{list-style:none;margin:12px 0 16px;padding:0}
-.steps li{display:flex;align-items:flex-start;gap:14px;margin:12px 0}
-.steps b{flex:none;color:var(--accent);background:var(--soft);padding:3px 9px;border-radius:7px;font-size:12px}
-.solution .steps p{margin:0;min-width:0;color:var(--ink)}
-.steps .katex{font-size:1.12em}
-.steps .katex:has(.mfrac){display:inline-block;margin:5px 0}
-@media(max-width:600px){
-  .solution{padding:14px}
-  .steps li{display:block}
-  .steps b{display:inline-block;margin-bottom:5px}
-}
+@media(max-width:600px){.solution{padding:14px}}
 .empty{text-align:center;padding:50px 0}
 .empty h2{margin-top:12px}
 .empty .btn{display:inline-flex}
@@ -155,22 +144,47 @@ article h2{margin:8px 0 14px}
 mark{background:linear-gradient(transparent 45%,#f9d25170 45%);color:inherit;font-weight:600;line-height:1.8}
 .formula{overflow-x:auto;padding:0 8px;color:var(--accent);font-size:16px}
 .katex-display{width:fit-content;min-width:100%}
-.brief{margin:14px 0;font-size:15px}
-.brief summary{color:var(--accent);cursor:pointer;font-weight:600}
-.worked{margin:14px 0 4px;padding:22px 24px;border:1px solid var(--line)}
-.worked>b{font-size:13px}
-.worked h3{font-size:19px;line-height:1.45;margin:4px 0 10px}
-.worked p{font-size:15px;margin:0}
-.solveToggle{display:flex;align-items:center;justify-content:space-between;width:100%;font-weight:600;border-top:1px solid var(--line);margin-top:16px;padding:14px 0 2px;color:var(--accent)}
+.worked{margin:1.7rem 0 .6rem;color:var(--ink);font-size:15px;line-height:1.72}
+.worked+.worked{border-top:1px solid var(--line);padding-top:24px}
+.worked>small{color:var(--accent);font-weight:600}
+.worked h3{font-size:20px;line-height:1.45;margin:3px 0 18px}
+.worked p{margin:8px 0}
+.solveToggle{display:flex;align-items:center;justify-content:space-between;width:100%;font-weight:600;border-top:1px solid var(--line);margin-top:18px;padding:13px 0;color:var(--accent)}
 .solveToggle[aria-expanded=true] svg{transform:rotate(90deg)}
 @media screen{.solveToggle[aria-expanded=false]+.reasoning{display:none}}
-.worked .conclusion{border-left:3px solid var(--accent);padding:12px 16px;background:var(--card);border-radius:0 9px 9px 0}
-.problem strong{display:block;font-size:14px;margin-bottom:3px}
-.conclusion strong{display:block;color:var(--accent)}
+.steps{list-style:none;margin:0;padding:0}
+.steps>li{margin:25px 0}
+.reasoning .steps>li:first-child{margin-top:6px}
+.steps h4,.problem h4{font-size:1.07em;font-weight:600;line-height:1.6;margin:0 0 9px}
+.problem ul,.steps ul{list-style:square;margin:8px 0 10px;padding-left:1.55em}
+.problem ul>li,.steps ul>li{margin:7px 0;padding-left:.3em;line-height:1.75}
+.steps ul>li::marker,.problem ul>li::marker{font-size:.8em;color:var(--muted)}
+.worked .katex,.solution .katex{font-size:1.13em}
+.worked .katex:has(.mfrac),.solution .katex:has(.mfrac){margin:4px 0}
+.equation,.tableScroll{overflow-x:auto;max-width:100%;padding:2px 0;scrollbar-width:thin}
+.equation .katex-display{margin:.45em 0}
+.equation .katex{font-size:1.19em}
+.tableScroll{margin:16px 0}
+.tableScroll table{width:100%;font-size:.96em;border-collapse:collapse;text-align:right;line-height:1.6;font-variant-numeric:tabular-nums}
+.tableScroll caption{font-size:1.04em;font-weight:600;text-align:left;padding-bottom:8px}
+.tableScroll th,.tableScroll td{border-bottom:1px solid var(--line);padding:10px 12px;font-weight:400;overflow-wrap:normal}
+.tableScroll th:first-child{padding-left:0;text-align:left}
+.tableScroll thead{background:transparent}
+.tableScroll tr>*:last-child{padding-right:2px}
+.tableScroll thead th,.tableScroll .total>*{font-weight:600}
+.tableScroll thead th{border-bottom:1.5px solid var(--muted)}
+.tableScroll .total>*{border-bottom:0}
+.conclusion{padding:12px 0 0;border-top:1px solid var(--line);line-height:1.75}
+.conclusion>strong{color:var(--accent);margin-right:5px}
+.conclusion ul{list-style:none;padding:0;margin:3px 0 12px}
 @media(max-width:600px){
-  .worked{padding:15px}
-  .worked h3{font-size:17px}
-  .worked .conclusion{padding:10px 12px}
+  .worked h3{font-size:18px}
+  .problem ul,.steps ul{padding-left:1.2em}
+  .tableScroll th,.tableScroll td{padding:8px 5px}
+  .tableScroll table{font-size:13px}
+  .equation .katex{font-size:1.09em}
+  .equation .katex-display>.katex{white-space:normal}
+  .equation .katex-display{min-width:0;width:auto}
 }
 @media(max-width:1100px){
 .dashboard{grid-template-columns:1.65fr 1fr}
@@ -291,10 +305,13 @@ header,.pagehead,.card.chapters,.content .row,#toast{display:none}
 body,.dark{background:white;color:black;--bg:#eee;--card:white;--ink:black;--muted:#444;--accent:#075640;color-scheme:light}
 .reading,.card,.wrap{display:block;width:100%;border:0;box-shadow:none;padding:0}
 .formula{overflow:visible;font-size:12px}
-.formula,.worked li,.conclusion{break-inside:avoid}
-.worked h3,.worked .problem,.solveToggle,.worked .steps,.worked li:last-child{break-after:avoid}
-.worked p{font-size:10pt;line-height:1.55}
-.solveToggle svg,.brief:not([open]){display:none}
+.equation,.tableScroll,.formula,.worked ul li,.conclusion{break-inside:avoid}
+.worked h3,.worked h4,.worked>small,.worked .problem,.worked .steps>li:last-child{break-after:avoid}
+.worked{font-size:10.5pt;line-height:1.5}
+.steps>li{margin:16px 0}
+.tableScroll,.equation{overflow:visible}
+.tableScroll th,.tableScroll td{padding:5px}
+.solveToggle{display:none}
 h2,article small{break-after:avoid}
 }
 .toc,.lab{border:1px solid var(--line);border-radius:13px;font-size:14px;padding:16px 18px;margin:20px 0}

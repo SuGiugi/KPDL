@@ -9,7 +9,7 @@ Web ôn tập tiếng Việt chạy trên trình duyệt điện thoại và má
 - Bài thi thử kéo dài 70 phút. Mỗi câu có bốn phương án. Chọn đúng toàn bộ đáp án của một câu để được 0,2 điểm. Đây là quy ước chấm của trang luyện thi.
 - Đồng hồ chạy cả khi rời trang. Khi đóng trình duyệt quá hạn, trang chấm theo thời điểm hết giờ ngay khi mở lại. Bài đang làm và 60 kết quả gần nhất lưu riêng trên từng trình duyệt, không đồng bộ qua tài khoản.
 - Có thể dùng phím A–D để chọn hoặc bỏ chọn, phím mũi tên trái và phải để chuyển câu. Xem lời giải sau khi nộp, luyện lại câu sai hoặc bỏ trống.
-- 166 câu tính toán và vận dụng có **Lời giải từng bước**. Khi luyện đề mẫu, luyện theo chương hoặc làm lại câu sai, chọn đủ phương án rồi bấm **Kiểm tra**. Khi thi thử có đồng hồ, bấm **Xem lời giải** sau khi nộp bài.
+- Cả 220 câu có lời giải theo từng bước và kết luận kèm nội dung các phương án đúng. Khi luyện đề mẫu, luyện theo chương hoặc làm lại câu sai, chọn đủ phương án rồi bấm **Kiểm tra**. Khi thi thử có đồng hồ, bấm **Xem lời giải** sau khi nộp bài.
 - Đề mẫu gồm 20 câu theo tài liệu của lớp. Một số cách diễn đạt và ký hiệu được làm rõ, đặc biệt câu 18 về thứ tự giảm dần của support khi dựng FP-Tree. Đáp án và lời giải tự biên soạn để tham khảo.
 - Ngân hàng có 220 câu gồm 20 câu mẫu và 200 câu biên soạn thêm. Thi thử và luyện theo chủ đề rút ngẫu nhiên trong từng nhóm. Hai câu L05 dạng 3-choice của đề mẫu chỉ xuất hiện trong phần đề mẫu và khi ôn lại các câu này.
 - [Hai đề thi bổ sung](https://sugiugi.github.io/KPDL/#extra) gồm 100 câu mới trong ngân hàng. Đề 01 và Đề 02 không trùng câu với nhau. Mỗi đề gồm 50 câu cố định, thời gian 70 phút và có phân bố như sau.
@@ -28,7 +28,9 @@ Web ôn tập tiếng Việt chạy trên trình duyệt điện thoại và má
 
 ## Sổ tay
 
-Mỗi mục trong 8 chương có một bài toán với đề bài, lời giải từng bước và kết luận. Có thể bấm **Lời giải từng bước** để ẩn đáp án khi tự làm, rồi bấm lại để đối chiếu. Bản in luôn có lời giải đầy đủ. Các ví dụ ban đầu nằm trong phần **Ví dụ ngắn**.
+Mỗi mục trong 8 chương có hai bài, tổng cộng 122 bài. Các bài có đề, dữ kiện, từng bước giải và kết luận. Các bài tính có công thức và phép thay số, kèm bảng khi cần đối chiếu dữ liệu. Xem [bài kiểm định độc lập với 800 sinh viên](https://sugiugi.github.io/KPDL/#study/1/6).
+
+Mỗi mục mở sẵn lời giải bài đầu. Bấm **Lời giải từng bước** để mở hoặc thu gọn từng bài. Khi tìm kiếm hoặc in chương, trang hiện cả hai lời giải.
 
 Sổ tay giữ 9 hình trong bài đọc. Thư viện [Hình minh họa](https://sugiugi.github.io/KPDL/#study/figures) lưu đủ 36 sơ đồ và biểu đồ trong 8 chương. Chọn hình để phóng to, dùng các nút trên hình để đổi bước nếu có, rồi chọn **Đọc bài** để xem phần lý thuyết tương ứng. Khi in, hình giữ bước đang hiển thị.
 
@@ -40,9 +42,10 @@ Sổ tay tổng hợp nội dung chuyên môn của tám bộ slide môn Data An
 
 - `app.js` quản lý giao diện, tạo đề, đồng hồ và chấm bài.
 - `questions.js` lưu ngân hàng câu hỏi. Mỗi dòng có mã chương ghép với đáp án, câu hỏi, bốn phương án và lời giải, phân cách bằng dấu gạch đứng. Giữ thứ tự ID hiện tại để kết quả đã lưu vẫn trỏ đúng câu.
-- `solutions.js` lưu các bước giải theo số thứ tự gốc trong ngân hàng, tính từ 1. Mỗi dấu `|` mở đầu một bước, cặp `~` đánh dấu biểu thức KaTeX. Câu chưa có các bước riêng dùng lời giải ngắn trong `questions.js`.
-- `notes.js` lưu từng mục gồm trang slide, tiêu đề, ý chính, lý thuyết, công thức và ví dụ.
-- `examples.js` lưu 61 bài toán theo khóa chương và trang slide. Mỗi dòng có khóa, tiêu đề, đề bài, các bước giải và kết luận, ngăn cách bằng dấu `|`.
+- `solutions.js` lưu lời giải theo số thứ tự gốc trong ngân hàng, tính từ 1. Phần kết luận lấy trực tiếp các đáp án đúng từ ngân hàng.
+- `notes.js` lưu từng mục gồm trang slide, tiêu đề, ý chính, lý thuyết và công thức.
+- `examples.js` lưu bài tập theo khóa chương và trang slide. Hai bài trong cùng mục dùng chung khóa.
+- `work.js` đọc và trình bày cả hai nhóm bài. Mỗi khối cách nhau bằng dòng trống. Dòng `#` ghi khóa và tiêu đề, `?` ghi đề bài, `:` mở bước giải, `-` ghi ý giải thích, `=` ghi công thức KaTeX, `@` ghi tên bảng, `|` phân cách các ô và `!` ghi kết luận. Cặp `~` đánh dấu toán trong dòng.
 - `glossary.js` lưu tên đầy đủ và nghĩa theo ngữ cảnh của các từ viết tắt.
 - `figures.js` vẽ hình SVG theo dữ liệu và ví dụ của từng mục.
 - `labs.js` chứa minh họa tương tác. `landscape.js` vẽ phong cảnh bằng Canvas.
