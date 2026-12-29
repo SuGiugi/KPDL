@@ -345,11 +345,7 @@ document.addEventListener('click',async e=>{
     active.pos=+d.at;persist();test();window.scrollTo(0,0)
   }
   if(act==='matrix')matrix()
-  if(act==='explain'){
-    const panel=document.getElementById(btn.getAttribute('aria-controls'))
-    panel.hidden=!panel.hidden
-    btn.setAttribute('aria-expanded',String(!panel.hidden))
-  }
+  if(act==='explain')setExampleExpanded(btn,btn.getAttribute('aria-expanded')!=='true')
   if(act==='close')modal.close()
   if(act==='print')window.print()
   if(act==='clear')ask('Xóa lịch sử?','<p>Xóa tất cả kết quả đã nộp trên trình duyệt này. Thao tác này không thể hoàn tác.</p>','Xóa',()=>{past=[];save('history',past);render()})

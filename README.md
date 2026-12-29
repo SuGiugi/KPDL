@@ -30,7 +30,7 @@ Web ôn tập tiếng Việt chạy trên trình duyệt điện thoại và má
 
 Mỗi mục trong 8 chương có hai bài, tổng cộng 122 bài. Các bài có đề, dữ kiện, từng bước giải và kết luận. Các bài tính có công thức và phép thay số, kèm bảng khi cần đối chiếu dữ liệu. Xem [bài kiểm định độc lập với 800 sinh viên](https://sugiugi.github.io/KPDL/#study/1/6).
 
-Các bài mẫu mặc định thu gọn. Bấm tên bài để mở cả đề và lời giải, bấm lại để thu gọn. Có thể ẩn riêng **Lời giải từng bước** để tự làm. Khi tìm kiếm, bài chứa từ khóa được đánh dấu. Bản in vẫn hiện đầy đủ đề và lời giải.
+Các bài mẫu và lời giải đều mặc định thu gọn. Bấm tên bài để đọc đề, sau đó bấm **Lời giải từng bước** khi muốn xem đáp án. Đóng bài rồi mở lại sẽ chỉ hiện đề. Khi tìm kiếm, bài chứa từ khóa được đánh dấu. Bản in vẫn hiện đầy đủ đề và lời giải.
 
 Sổ tay giữ 9 hình trong bài đọc. Thư viện [Hình minh họa](https://sugiugi.github.io/KPDL/#study/figures) lưu đủ 36 sơ đồ và biểu đồ trong 8 chương. Chọn hình để phóng to, dùng các nút trên hình để đổi bước nếu có, rồi chọn **Đọc bài** để xem phần lý thuyết tương ứng. Khi in, hình giữ bước đang hiển thị.
 

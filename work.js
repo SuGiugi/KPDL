@@ -73,12 +73,21 @@ function workedExample({key,title,problem,steps,answer},index,matched){
     </button></h3>
     <div id="${id}" class="exampleBody" hidden>
       <div class="problem"><h4>Đề bài</h4>${workParts(problem)}</div>
-      <button class="solveToggle" aria-expanded="true" aria-controls="${id}-answer" data-do="explain">Lời giải từng bước ${icon('chev',18)}</button>
-      <div class="reasoning" id="${id}-answer">${stepList(steps)}
+      <button class="solveToggle" aria-expanded="false" aria-controls="${id}-answer" data-do="explain">Lời giải từng bước ${icon('chev',18)}</button>
+      <div class="reasoning" id="${id}-answer" hidden>${stepList(steps)}
         <p class="conclusion"><strong>Kết luận</strong> ${inlineMath(answer)}</p>
       </div>
     </div>
   </section>`
+}
+function setExampleExpanded(button,expanded){
+  const panel=document.getElementById(button.getAttribute('aria-controls'))
+  panel.hidden=!expanded
+  button.setAttribute('aria-expanded',String(expanded))
+  if(!expanded){
+    const answer=panel.querySelector('.solveToggle[aria-expanded="true"]')
+    if(answer)setExampleExpanded(answer,false)
+  }
 }
 function quizExplanation(q,work){
   const choices=q.answer.split('').map(c=>`<li><strong>${c}.</strong> ${inlineMath(q.items['ABCD'.indexOf(c)])}</li>`).join('')
