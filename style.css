@@ -440,5 +440,7 @@ dialog .zoomed .drawing{width:175%;min-width:630px}
 .stepTree .cut{stroke:var(--warn);stroke-width:2.5;stroke-dasharray:7 5}
 .stepTree figcaption{font-size:.93em;line-height:1.55;margin:9px auto 0;max-width:48ch;color:var(--ink)}
 @media print{.stepTree svg{max-height:180px}}
-.formulaGuide .meaning{margin:0 0 1.25em;padding:.55em .9em;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 7px 7px 0;break-before:avoid;break-inside:avoid}
+.formulaGuide .meaning{margin:0;padding:.55em .9em;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 7px 0 0;break-after:avoid;break-before:avoid;break-inside:avoid}
 .formulaGuide .formula{break-after:avoid}
+.formulaGuide .formulaRange{margin:0 0 1.25em;padding:.55em .9em .7em;border-left:3px solid var(--accent);border-radius:0 0 7px 0;background:var(--soft);break-inside:avoid}
+.formulaRange b{display:block;color:var(--accent);padding-top:.5em;border-top:1px solid color-mix(in srgb,var(--accent) 22%,transparent);line-height:1.55;margin-bottom:.25em}

@@ -117,15 +117,189 @@ const formulaMeanings=new Map(`
   return [key,lines]
 }))
 
+// Một dòng cho mỗi khối công thức, theo thứ tự hiển thị trong từng bài.
+const formulaRanges=new Map(String.raw`
+#1:50–58
+[x nhỏ nhất, x lớn nhất]|Hai trung bình đều nằm giữa hai cực trị nếu trọng số không âm và tổng trọng số dương. Trọng số bằng 0 loại ảnh hưởng của điểm đó.
+[x nhỏ nhất, x lớn nhất]|Midrange cách đều hai cực trị. Nếu chúng trùng nhau, mọi giá trị đều bằng midrange.
+#1:60–75, 100
+IQR ≥ 0 · L ≤ U|IQR bằng 0 khi hai tứ phân vị trùng nhau. Điểm bằng đúng L hoặc U vẫn nằm trong hàng rào.
+σ² ≥ 0|Bằng 0 khi mọi giá trị giống nhau. Không có cận trên chung nếu chưa giới hạn thang đo.
+s², s ≥ 0|Cần ít nhất 2 quan sát. s bằng 0 khi mẫu không biến thiên. s tăng gấp đôi thì phương sai tăng gấp bốn.
+#1:78–85, 98, 101–103
+cov ∈ ℝ · r ∈ [−1, 1]|Âm là ngược chiều, dương là cùng chiều. r bằng 0 chỉ cho biết không có tương quan tuyến tính. Nếu một biến là hằng số thì r không xác định.
+−1 ≤ r ≤ 1|−1 và 1 biểu thị quan hệ tuyến tính hoàn hảo. Ví dụ, r = −0,9 cho thấy liên hệ tuyến tính mạnh hơn r = 0,3 nhưng ngược chiều. Ngưỡng yếu, vừa, mạnh tùy lĩnh vực. Các phần tử đường chéo của S không âm, các phần tử khác có thể âm hoặc dương.
+#1:87–88
+−1 ≤ ρₛ ≤ 1|−1 là thứ tự đảo ngược, 0 là không tương quan hạng, 1 là cùng thứ tự. Cả hai dãy hạng phải có biến thiên.
+−1 ≤ ρₛ ≤ 1|Chênh lệch hạng đều bằng 0 cho hệ số 1. Có đồng hạng thì chuyển sang tính Pearson trên hạng trung bình.
+#1:90–96, 104
+0 ≤ Eᵢⱼ ≤ N · χ² ≥ 0|χ² bằng 0 khi mọi ô khớp kỳ vọng. Chỉ tính trên các ô có kỳ vọng dương. Với mức ý nghĩa α đã chọn, bác bỏ giả thuyết độc lập khi p ≤ α.
+df ≥ 1 với r, c ≥ 2|Bảng 2 × 2 có 1 bậc tự do. Ở mức 5%, ngưỡng χ² xấp xỉ 3,841 khi df = 1 và 5,991 khi df = 2.
+#2:38–51, 60
+w ≥ 0 · a ≤ tᵢ ≤ b|Với k khoảng, mốc đầu là a và mốc cuối là b. Khi a = b, các mốc trùng nhau.
+0 < a ≤ tᵢ ≤ b|Tỷ số giữa hai mốc liên tiếp bằng 1 khi a = b và lớn hơn 1 khi b > a. Không dùng mốc đầu bằng 0.
+TF-IDF ≥ 0|Với công thức này, từ xuất hiện ở mọi tài liệu hoặc vắng trong tài liệu đang xét có điểm 0. Cận trên phụ thuộc cách tính TF và kích thước kho.
+#2:52–59
+a ≤ x̂ ≤ b|Nếu m ≤ x ≤ M và m < M, hai cực trị lần lượt thành a và b. Dữ liệu mới ngoài khoảng gốc có thể vượt thang này.
+z ∈ ℝ · −1 < x′ < 1|Khi s > 0, z = 0 là đúng trung bình, z = −2 là thấp hơn 2 độ lệch chuẩn, z = 2 là cao hơn 2 độ lệch chuẩn.
+#2:62–75
+λᵢ ≥ 0|Trị riêng 0 nghĩa là không có biến thiên theo hướng đó. Trị riêng lớn nhất ứng với trục chính thứ nhất.
+Z có tọa độ thực · EVR ∈ [0, 1]|Khi tổng phương sai dương, 0,9 là giữ 90% và bỏ 10% phương sai. Mức 1 là giữ toàn bộ phương sai.
+#2:77–100
+0 ≤ nₕ ≤ Nₕ · k ≥ 1|Khi lấy n mẫu không hoàn lại từ N phần tử, tổng phân bổ sau làm tròn phải là n. Với k = 1, chọn các phần tử liên tiếp.
+#3:4–23
+~0 \le P(c\mid x) \le 1~|Cần ~P(x)>0~. Mức 0 loại trừ lớp theo mô hình, mức 1 là chắc chắn. Với hai lớp và chi phí sai bằng nhau, 0,5 là điểm hòa.
+0 ≤ ~s_{\mathrm{Spam}}~ ≤ 0,3|Trong ví dụ, 0,3 là tỷ lệ toàn bộ thư rác. Điểm đạt 0,3 nếu mọi thư rác đều chứa cụm từ.
+0 ≤ ~s_{\mathrm{Ham}}~ ≤ 0,7|Điểm 0 nghĩa là không có thư thường chứa cụm từ. Điểm 0,7 nghĩa là mọi thư thường đều chứa cụm từ.
+0% đến 100%|80% vượt mốc 50% nên chọn thư rác khi hai loại sai có cùng chi phí.
+0% đến 100%|20% là phần xác suất còn lại sau khi trừ 80% từ 100% vì chỉ có hai lớp.
+0 ≤ ~s_c~ ≤ P(c) với dữ liệu rời rạc|Một thừa số bằng 0 làm điểm bằng 0. Điểm dùng mật độ liên tục có thể vượt 1. Muốn có xác suất, chia cho tổng điểm dương.
+log s ≤ 0 khi 0 < s ≤ 1|Điểm 1 cho log bằng 0. Điểm tiến về 0 thì log tiến về −∞. Khi so sánh, −2 cao hơn −5.
+0 < P < 1 nếu K ≥ 2 và α > 0|Khi chưa có mẫu nào trong lớp, các mức đều nhận 1/K. Khi α rất lớn, xác suất tiến gần 1/K.
+~0 < f \le 1/(\sigma_c\sqrt{2\pi})~|Đạt cực đại tại trung bình và tiến về 0 ở hai đuôi. Mật độ có thể vượt 1, còn diện tích dưới cả đường cong luôn bằng 1.
+#3:25–51
+0 ≤ H ≤ log₂ C · 0 ≤ wⱼ ≤ 1|Với C lớp, entropy lớn nhất khi các lớp đều nhau. Với hai lớp, 0 bit là thuần và 1 bit là chia đều 50/50. Tổng trọng số bằng 1.
+0 ≤ Gain ≤ H(D)|0 nghĩa là phép tách không giảm bất định. Gain bằng entropy cha khi mọi nhánh con đều thuần.
+#3:52–61
+0 ≤ SplitInfo ≤ log₂ m · GR ∈ [0, 1]|Với m nhánh, chia đều cho SplitInfo lớn nhất. Khi SplitInfo bằng 0, GR không xác định. GR bằng 1 khi nhãn xác định hoàn toàn nhánh đi.
+0 ≤ ΔG ≤ G ≤ 1 − 1/C|Với hai lớp, Gini bằng 0 ở nút thuần và 0,5 ở nút cân bằng. ΔG bằng 0 khi độ thuần không cải thiện.
+#3:63–80
+Độ phủ và độ chính xác ∈ [0, 1]|Độ phủ 1 nghĩa là luật áp dụng cho mọi mẫu. Độ chính xác 1 nghĩa là mọi dự đoán của luật đều đúng. Khi độ phủ bằng 0, độ chính xác không xác định.
+#3:82–85
+0 đến k phiếu nếu bầu đều|Với trọng số không âm, mỗi lớp nhận từ 0 đến tổng trọng số. Nếu hai lớp cùng cao nhất, cần quy tắc phá hòa. Kết quả cuối là nhãn lớp.
+#3:87–96
+z ∈ ℝ · 0 < p < 1|z âm cho p dưới 0,5 và z dương cho p trên 0,5. Nếu đề cho ngưỡng khác 0,5, hãy so sánh p với ngưỡng đó.
+ℓ ≤ 0|Cận trên 0 ứng với xác suất 1 cho mọi nhãn đúng. Nếu xác suất của một nhãn đúng tiến về 0 thì ℓ tiến về −∞.
+θⱼ ∈ ℝ · α > 0 · λ ≥ 0|Với các biến khác cố định, hệ số dương làm xác suất tăng khi đặc trưng tăng, hệ số âm làm giảm. λ bằng 0 bỏ phần phạt.
+#3:97–105
+0 < ~p_{ic}~ < 1 · ℓ ≤ 0|Với C ≥ 2 lớp và điểm hữu hạn, xác suất cộng lại bằng 1. Khi điểm các lớp bằng nhau, mỗi lớp nhận 1/C.
+Mỗi thành phần gradient ∈ ℝ|Dấu dương gợi ý tăng hệ số khi tối đa hóa ℓ, dấu âm gợi ý giảm. Gradient bằng 0 là điểm dừng.
+#3:107–123
+Acc, Err ∈ [0, 1]|Hai tỷ lệ có tổng bằng 1. Acc = 1 là đúng hết, Acc = 0 là sai hết. Acc = 0,5 nghĩa là đúng một nửa.
+P, R ∈ [0, 1]|P = 1 khi không có dương giả, R = 1 khi không bỏ sót dương thật, nếu mẫu số dương. Mẫu số bằng 0 cần quy ước xử lý riêng.
+0 ≤ Fβ ≤ 1 với β > 0|Điểm 1 đòi hỏi cả P và R bằng 1. Khi không có dương đúng nhưng có dương giả hoặc âm giả, F₁ bằng 0.
+Macro, micro ∈ [0, 1]|Nếu micro cao hơn macro, các lớp có nhiều dự đoán dương đang kéo kết quả chung lên. Hai giá trị bằng nhau chưa chứng minh mọi lớp tốt như nhau.
+#3:124–131
+0 ≤ FPR ≤ 1|Khi có mẫu âm, 0 nghĩa là không báo nhầm mẫu âm nào, 1 nghĩa là báo nhầm tất cả. Trên ROC, ưu tiên FPR thấp khi TPR như nhau.
+0 ≤ AUC ≤ 1|1 là xếp hạng hoàn hảo, 0,5 ngang mức ngẫu nhiên, dưới 0,5 là kém hơn mức đó. Mức 0 là đảo ngược hoàn toàn.
+#3:132–140
+0 ≤ P(out) < 1/e|Với n = 1, xác suất bằng 0. Khi n tăng, tỷ lệ bị bỏ ngoài tiến tới 36,8% và tỷ lệ xuất hiện ít nhất một lần tiến tới 63,2%.
+#3:141–151
+χ² ≥ 0 · df = 1|Với b + c > 0 và đủ nhiều cặp bất đồng, ở mức 5% ngưỡng xấp xỉ 3,841. Giá trị 5,04 vượt ngưỡng nên bác bỏ giả thuyết hai tỷ lệ lỗi bằng nhau.
+t ∈ ℝ khi ~s_d~ > 0|Dấu t theo thứ tự lấy hiệu. Với df = 4, kiểm định hai phía ở mức 5% có ngưỡng ±2,776. Giá trị −3,35 nằm ngoài khoảng này nên bác bỏ giả thuyết hiệu trung bình bằng 0.
+#3:152–156
+−1 ≤ ~\bar p_i~ ≤ 1 · 0 ≤ sᵢ² ≤ 2|Khi so hiệu hai tỷ lệ lỗi, trung bình 0 là hai hiệu triệt tiêu nhau, còn sᵢ² = 0 nghĩa là hai lượt có cùng hiệu.
+t ∈ ℝ nếu mẫu số dương|Với 5 bậc tự do, kiểm định hai phía ở mức 5% có ngưỡng ±2,571. Giá trị 2 chưa đủ để bác bỏ giả thuyết hai mô hình có cùng tỷ lệ lỗi.
+#4:4–11
+dₚ ≥ 0 · 0 ≤ ~d_H~ ≤ m|Với p ≥ 1, khoảng cách 0 nghĩa là hai vectơ trùng nhau. Hamming bằng m khi cả m vị trí đều khác nhau.
+cos ∈ [−1, 1] · ~d_{\cos}~ ∈ [0, 2]|Với hai vectơ khác 0, cosine bằng 1 khi cùng hướng, 0 khi vuông góc và −1 khi ngược hướng. Khoảng cách tương ứng là 0, 1 và 2.
+#4:13–16
+KL ≥ 0|Bằng 0 khi hai phân phối trùng nhau. Nếu P gán xác suất dương cho biến cố mà Q gán 0, phân kỳ bằng +∞.
+Tổng qua M ∈ [0, 2] bit · Trung bình hai chiều ≥ 0|Với log₂, tổng ở công thức đầu bằng 2 khi hai phân phối có miền hỗ trợ rời nhau. Trung bình ở công thức sau có thể vô hạn. Cả hai bằng 0 khi P = Q.
+#4:18–24
+0 ≤ ~d_{\mathrm{nom}}~, z ≤ 1|Khoảng cách 0 là khớp hết, 1 là khác hết. Khi có ít nhất hai hạng, hạng thấp nhất thành 0 và cao nhất thành 1.
+0 ≤ ~d_{\mathrm{mix}}~ ≤ 1 nếu từng độ lệch thuộc [0, 1]|0 là giống nhau trên mọi thuộc tính được xét, 1 là khác tối đa. Nếu không có thuộc tính nào so sánh được, mẫu số bằng 0.
+#4:26–30
+0 ≤ ~d_J~ ≤ 1|Khi hợp khác rỗng, 0 là hai tập giống nhau, 1 là hai tập rời nhau. Hai tập đều rỗng cần quy ước riêng.
+~\lvert i-j\rvert~ ≤ Dᵢⱼ ≤ max(i, j)|Khoảng cách là số nguyên. 0 là hai tiền tố trùng nhau. Nếu một tiền tố rỗng, cần đúng số phép bằng độ dài tiền tố kia.
+#5:4–19, 21–31
+0 ≤ H ≤ log₂ m · 0 ≤ ~H_N~ ≤ 1|Với m > 1 ô, tập trung toàn bộ vào một ô cho 0. Phân bố đều cho 1 sau chuẩn hóa. Mức 0,5 là một nửa entropy tối đa.
+#5:32–36
+aᵢ, bᵢ ≥ 0|aᵢ bằng 0 nếu có điểm khác trùng tọa độ. bᵢ bằng 0 nếu điểm giả trùng điểm thật. Cận trên phụ thuộc miền dữ liệu.
+0 ≤ H ≤ 1 nếu mẫu số dương|Mốc 0,5 tương ứng hai tổng khoảng cách bằng nhau. Giá trị 0,714 trong ví dụ nghiêng về xu hướng có cụm. Cần lặp lấy mẫu trước khi kết luận.
+#5:38–51
+Khoảng cách nhỏ nhất ≤ D ≤ khoảng cách lớn nhất|Average linkage nằm giữa single và complete linkage của cùng cặp cụm. Khoảng cách bằng 0 nếu mọi cặp chéo đều có khoảng cách 0.
+D mới nằm giữa hai khoảng cách cũ|Hai cụm có cùng số điểm cho trung bình cộng. Cụm lớn hơn kéo kết quả về gần khoảng cách của nó.
+r ≥ 0 · Δ ≥ 0|Cụm một điểm có cả hai bằng 0. Với khoảng cách thỏa bất đẳng thức tam giác, đường kính không vượt quá hai lần bán kính.
+#5:53–66
+J ≥ 0|J bằng 0 khi mọi điểm trùng tâm của mình. Tăng số cụm có thể làm J giảm nên chỉ số này một mình chưa đủ để chọn k.
+1 ≤ cᵢ ≤ k · μⱼ là vectơ thực|Chỉ số cụm chỉ là nhãn. Mỗi tọa độ tâm nằm giữa cực tiểu và cực đại tương ứng trong cụm. Cụm rỗng cần gán lại tâm.
+#5:67–71
+J ≥ 0 · 1 ≤ k ≤ n|Giá trị 0 nghĩa là mỗi điểm cách đại diện gần nhất bằng 0. Chọn toàn bộ n điểm làm đại diện luôn đạt mức này.
+J ≥ 0|0 nghĩa là mọi điểm trùng trung vị của cụm mình. Với số điểm chẵn, nhiều vị trí giữa hai giá trị giữa có thể cùng cho chi phí nhỏ nhất.
+#5:73–85
+0 ≤ πⱼ ≤ 1 · p(x) > 0|Trọng số 0 loại đóng góp của thành phần, 1 cho toàn bộ trọng số vào thành phần đó. Mật độ Gaussian có thể lớn hơn 1.
+ℓ ∈ ℝ · 0 ≤ γᵢⱼ ≤ 1|Tổng γ của mỗi điểm bằng 1. Gần 1 là gần như thuộc hẳn một cụm. Hai cụm cùng 0,5 là phân vân ngang nhau. Log mật độ có thể dương.
+#5:86–102
+Mật độ dương khi Σ xác định dương|Mật độ lớn nhất ở tâm và tiến về 0 khi ra xa. Nếu ma trận suy biến thì không thể dùng trực tiếp công thức nghịch đảo này.
+0 ≤ Nⱼ ≤ n · 0 ≤ πⱼ ≤ 1|Nⱼ có thể là số không nguyên. Khi Nⱼ dương, tâm nằm trong bao lồi của dữ liệu. Nếu Nⱼ bằng 0, công thức cập nhật tâm không xác định.
+Trị riêng của Σⱼ ≥ 0|Đường chéo là phương sai không âm. Phần tử ngoài đường chéo có thể âm. Có trị riêng bằng 0 nghĩa là cụm không trải rộng theo hướng tương ứng.
+#5:104–112
+1 đến n điểm với ε ≥ 0 và x thuộc tập dữ liệu|Ở ε = 0 chỉ các điểm trùng vị trí được tính. Tăng ε chỉ có thể giữ nguyên hoặc tăng số láng giềng.
+Điểm lõi hoặc không phải điểm lõi|Đúng bằng MinPts đã đủ là lõi. Dưới ngưỡng, điểm vẫn có thể là điểm biên nếu nằm trong lân cận của một điểm lõi.
+#5:114–132
+aᵢ, bᵢ ≥ 0|aᵢ nhỏ hơn bᵢ là gần cụm hiện tại hơn. Bằng nhau là ở thế cân bằng. Cần ít nhất hai cụm để xác định bᵢ.
+−1 ≤ sᵢ, s̄ ≤ 1|Gần 1 là tách tốt, gần 0 là cụm chồng lấn, gần −1 là có thể gán sai cụm. Điểm nằm một mình trong cụm thường được quy ước có điểm số 0.
+#6:3–23
+0 ≤ n(X) ≤ N · 0 ≤ s(X) ≤ 1|Support 0 nghĩa là không có giỏ nào chứa đủ X, 1 nghĩa là mọi giỏ đều chứa X. Mức 0,3 tương ứng 30% số giỏ.
+0 ≤ support ≤ confidence ≤ 1|Nếu X xuất hiện, confidence 1 nghĩa là mọi giỏ chứa X đều có Y. Mức 0 nghĩa là không có lần nào đi cùng. Nếu X chưa từng xuất hiện thì confidence không xác định.
+#6:25–41
+0 ≤ s(Y) ≤ s(X) ≤ 1|Số đếm tối thiểu từ 0 đến N với ngưỡng từ 0 đến 1. Đạt đúng ngưỡng vẫn là phổ biến. Ví dụ 30% của 7 giỏ cần ít nhất 3 giỏ.
+#6:43–48
+0 ≤ c ≤ 1 khi n(A) > 0|Bằng 1 nếu mọi giỏ có A đều chứa đủ F. Bằng 0 nếu không giỏ nào chứa đủ F. Luật đạt yêu cầu khi c bằng hoặc vượt ngưỡng đề cho.
+Số luật là số nguyên không âm|Ít hơn 2 mục thì không tạo được luật có hai vế khác rỗng. Một tập 3 mục sinh 6 luật, còn toàn bộ kho 3 mục có thể tạo 12 luật.
+#6:68–85
+Lift ≥ 0 · −0,25 ≤ leverage ≤ 0,25|Khi a, b dương, lift bằng 1 và leverage bằng 0 ứng với độc lập. Lift trên 1 đi cùng leverage dương, dưới 1 đi cùng leverage âm. Lift bằng 2 nghĩa là cùng xuất hiện gấp đôi kỳ vọng.
+0 ≤ J ≤ 1 · conviction ≥ 0|J bằng 0 khi không giao nhau và bằng 1 khi hai nhóm trùng nhau, nếu hợp khác rỗng. Với b < 1, conviction bằng 1 khi độc lập, lớn hơn 1 khi luật ít bị vi phạm hơn kỳ vọng và tiến tới +∞ khi c tiến tới 1.
+#7:4–30
+0 đến k mục|Đủ k mục nếu còn ít nhất k ứng viên. Với k = 1, chỉ giữ mục có điểm cao nhất. Nếu nhiều mục bằng điểm ở ranh giới thì cần quy tắc phá hòa.
+#7:32–41
+Mật độ và độ thưa ∈ [0, 1]|Hai tỷ lệ có tổng bằng 1. Độ thưa 0 là đã chấm hết, 1 là chưa có đánh giá nào. Độ thưa 0,95 nghĩa là chỉ 5% số ô có điểm.
+#7:42–54
+Điểm nhỏ nhất − μᵤ ≤ aᵤⱼ ≤ điểm lớn nhất − μᵤ|Âm là dưới mức thường chấm, 0 là đúng mức, dương là cao hơn. Số mục chung có thể bằng 0, khi đó không đủ dữ liệu để tính tương đồng trực tiếp.
+−1 ≤ sᵤᵥ, wᵤᵥ ≤ 1|−1 là trái chiều, 0 là vuông góc, 1 là cùng chiều khi hai vectơ đều khác 0. Đủ β mục chung thì trọng số bằng độ tương đồng ban đầu.
+Dự đoán có thể vượt thang điểm|Mức điều chỉnh bằng 0 cho dự đoán đúng bằng trung bình cá nhân. Nếu mọi trọng số bằng 0, cần dùng một dự đoán thay thế.
+Dự đoán chuẩn hóa có thể vượt thang điểm|Độ lệch chuẩn hóa bằng 1 đưa dự đoán lên một độ lệch chuẩn của người dùng so với trung bình. Không chia cho độ lệch chuẩn bằng 0.
+#7:55–65
+−1 ≤ sᵢⱼ ≤ 1|1 là hai vectơ đã hiệu chỉnh cùng hướng, −1 là ngược hướng, 0 là vuông góc. Nếu một vectơ có độ dài 0 thì hệ số không xác định.
+Trong thang gốc nếu trọng số không âm và tổng dương|Với điểm từ 1 đến 5, trọng số dương cho kết quả từ 1 đến 5. Trọng số âm có thể kéo dự đoán ra ngoài thang. Tổng trị tuyệt đối bằng 0 thì không tính được.
+#7:67–81
+σⱼ ≥ 0 · 1 ≤ d ≤ min(m, n)|Giá trị kỳ dị 0 không đóng góp vào phép tái tạo. Giữ đủ số thành phần khác 0 sẽ khôi phục chính xác ma trận.
+m × d và n × d|d = 1 cho một tọa độ mỗi đối tượng. d càng nhỏ thì biểu diễn càng gọn, nhưng có thể mất thông tin.
+Mỗi tọa độ ∈ ℝ|0 là không có thành phần theo trục đó. Hai dấu trái nhau biểu thị hai hướng đối nhau theo cùng trục. Dấu riêng lẻ không cho biết thích hay ghét.
+Sai số bình phương ≥ 0|0 là tái tạo chính xác. Tăng d thêm 1 làm sai số giảm đúng bằng bình phương giá trị kỳ dị tiếp theo.
+#7:83–91
+Kᵢⱼ ≥ 0 với trọng số cạnh không âm|Khi β dương và chuỗi hội tụ, 0 nghĩa là không có đường đi trọng số dương từ i đến j. Điểm Katz có thể lớn hơn 1.
+β > 0, βρ(A) < 1 · 0 ≤ Pᵢⱼ ≤ 1|Với trọng số không âm và tổng đi ra dương, mỗi hàng xác suất cộng lại bằng 1. Mức 0 là không thể chuyển trực tiếp, 1 là chắc chắn chuyển đến nút đó.
+#7:93–113
+0 ≤ sᵥ ≤ P(rᵤᵢ = v)|Điểm 0 xảy ra khi một thừa số bằng 0. Tổng điểm chưa chắc bằng 1. Nếu mọi điểm đều bằng 0 thì cần làm trơn hoặc dùng cách dự đoán khác.
+MAP thuộc tập mức điểm · Kỳ vọng nằm giữa hai cực trị|Trên thang 1 đến 5 với tổng điểm dương, MAP chọn một trong năm mức. Kỳ vọng có thể bằng 3,6 nhưng không thể lớn hơn 5.
+#7:115–132
+Điểm dự đoán và sai số ∈ ℝ|Sai số 0 là khớp hoàn toàn. Sai số −1 là dự đoán cao hơn thực tế 1 điểm. Tích vô hướng có thể vượt giới hạn thang điểm.
+J ≥ 0 · Các thành phần gradient ∈ ℝ|J bằng 0 khi mọi ô quan sát đều được dự đoán đúng. Gradient bằng 0 chỉ cho biết đang ở điểm dừng.
+#7:133–141
+Điểm dự đoán ∈ ℝ|Nếu mọi độ lệch và tích vô hướng đều bằng 0 thì dự đoán bằng trung bình chung. Kết quả có thể vượt thang đánh giá.
+Jᵤᵢ ≥ 0 khi λ ≥ 0|λ bằng 0 chỉ xét sai số. Khi λ dương, dự đoán đúng vẫn có thể cho chi phí dương do phần phạt tham số.
+Tọa độ mới ∈ ℝ · α > 0|Khi sai số bằng 0, tọa độ cũ được nhân với 1 − αλ. Nếu 0 < αλ < 1, độ lớn giảm mà dấu giữ nguyên.
+Tọa độ và độ lệch mới ∈ ℝ|Khi e = λb, độ lệch b giữ nguyên. Nếu e lớn hơn λb thì b tăng, nếu nhỏ hơn thì b giảm với bước học dương.
+#7:143–159
+−1 ≤ cosine ≤ 1 · 0 ≤ w ≤ 1|Với hai vectơ khác 0, cosine càng gần 1 thì hướng càng giống nhau. w = 0 chỉ dùng nội dung, 0,5 chia đều, 1 chỉ dùng cộng tác. Điểm lai nằm giữa hai điểm thành phần.
+#7:161–182
+0% đến 100%|Độ phủ 100% nghĩa là mỗi mục được gợi ý ít nhất một lần. Nếu mỗi lượt hiển thị ghi nhận tối đa một lượt nhấp, CTR 5% là 5 lượt nhấp trên 100 lượt hiển thị.
+#7:183–188
+0 ≤ MAE ≤ RMSE|0 là dự đoán đúng hết. Nếu cả điểm thật và dự đoán cùng thuộc thang 1 đến 5, hai sai số tối đa là 4. Nếu dự đoán không bị giới hạn thì không có cận trên chung.
+0 ≤ NMAE ≤ NRMSE|Khi điểm thật và dự đoán cùng nằm trong thang gốc có độ rộng dương, hai chỉ số tối đa là 1. Mức 0,25 tương ứng 25% độ rộng thang. Dự đoán vượt thang có thể làm chỉ số vượt 1.
+#7:189–192
+−1 ≤ ρ, τ ≤ 1|Với thứ hạng không trùng, 1 là trùng khớp hoàn toàn, −1 là đảo ngược, 0 là không có tương quan theo thước đo đang xét. Khi đồng hạng cần chọn cách xử lý phù hợp.
+#7:193–199
+0 ≤ F ≤ max(điểm cao nhất − Cᵤ, 0)|Với α dương, mục dưới hoặc bằng mức trung tính nhận 0. Hạng 1 giữ toàn bộ phần vượt mốc. Hạng 1 + α giữ một nửa.
+Rᵤ và R ≥ 0|0 nghĩa là không có mục nào trong phần được xét vượt mức trung tính. Tổng có thể lớn hơn 1 và phụ thuộc số người, số mục và thang điểm.
+0 ≤ P@k, Recall@k ≤ 1|Với k dương và tập liên quan khác rỗng, precision bằng 1 khi cả k mục đều phù hợp. Recall bằng 1 khi tìm đủ mọi mục phù hợp. Cả hai bằng 0 khi không có mục đúng.
+`.trim().slice(1).split('\n#').map(section=>{
+  const [key,...rows]=section.split('\n')
+  return [key,rows.map(row=>row.split('|'))]
+}))
+
 function formulaText(key){
   const guide=guides.get(key)
   if(!guide)return ''
-  return [...formulaMeanings.get(key),guide.context,...guide.items,guide.question,guide.answer].join(' ').replace(/~[^~]+~/g,' ')
+  return [...formulaMeanings.get(key),...formulaRanges.get(key).flat(),guide.context,...guide.items,guide.question,guide.answer].join(' ').replace(/~[^~]+~/g,' ')
 }
 
-function displayFormula(tex,meaning){
+function displayFormula(tex,meaning,range){
   return '<div class="formula">'+katex.renderToString(tex,{displayMode:true,throwOnError:false})+'</div>'+
-    (meaning?'<p class="meaning">'+inlineMath(meaning)+'</p>':'')
+    (meaning?'<p class="meaning">'+inlineMath(meaning)+'</p>':'')+
+    (range?'<p class="formulaRange"><b>'+inlineMath(range[0])+'</b>'+inlineMath(range[1])+'</p>':'')
 }
 
 function formulaLesson(key,formula){
@@ -136,36 +310,37 @@ function formulaLesson(key,formula){
   const heading=bayes?'1. Công thức Bayes':'Công thức và cách áp dụng'
   const equations=bayes?[parts[0].split(',\\quad')[0]]:parts
   const meanings=formulaMeanings.get(key)
+  const ranges=formulaRanges.get(key)
   const definitions=guide.items.map(item=>{
     const i=item.indexOf(':')
     return '<li><strong>'+inlineMath(item.slice(0,i))+'</strong> — '+inlineMath(item.slice(i+1))+'</li>'
   }).join('')
   return '<section class="formulaGuide"><h3>'+heading+'</h3>'+
-    equations.map((f,i)=>displayFormula(f,meanings[i])).join('')+'<p>'+inlineMath(guide.context)+'</p>'+
+    equations.map((f,i)=>displayFormula(f,meanings[i],ranges[i])).join('')+'<p>'+inlineMath(guide.context)+'</p>'+
     '<ul>'+definitions+'</ul><h4>'+inlineMath(guide.question)+'</h4><p>'+inlineMath(guide.answer)+'</p>'+
-    (bayes?bayesDetails(parts):'')+'</section>'
+    (bayes?bayesDetails(parts,ranges):'')+'</section>'
 }
 
-function bayesDetails([,score,laplace,gaussian]){
+function bayesDetails([,score,laplace,gaussian],ranges){
   const p=text=>'<p>'+inlineMath(text)+'</p>'
   return [
-    displayFormula('s_{\\mathrm{Spam}}=0{,}3\\times\\frac{20}{30}=0{,}20','Trong toàn bộ hộp thư, 20% số thư vừa là thư rác vừa chứa cụm “miễn phí”.'),
-    displayFormula('s_{\\mathrm{Ham}}=0{,}7\\times\\frac{5}{70}=0{,}05','Trong toàn bộ hộp thư, 5% số thư vừa là thư thường vừa chứa cụm “miễn phí”.'),
+    displayFormula('s_{\\mathrm{Spam}}=0{,}3\\times\\frac{20}{30}=0{,}20','Trong toàn bộ hộp thư, 20% số thư vừa là thư rác vừa chứa cụm “miễn phí”.',ranges[1]),
+    displayFormula('s_{\\mathrm{Ham}}=0{,}7\\times\\frac{5}{70}=0{,}05','Trong toàn bộ hộp thư, 5% số thư vừa là thư thường vừa chứa cụm “miễn phí”.',ranges[2]),
     p('Vì ~0{,}20>0{,}05~, ta chọn lớp thư rác nếu hai loại sai lầm có chi phí bằng nhau. Để biết xác suất cụ thể, chia mỗi điểm cho tổng ~0{,}20+0{,}05=0{,}25~.'),
-    displayFormula('P(\\mathrm{Spam}\\mid x)=\\frac{0{,}20}{0{,}25}=80\\%','Trong 25 thư có cụm “miễn phí”, 20 thư là thư rác.'),
-    displayFormula('P(\\mathrm{Ham}\\mid x)=\\frac{0{,}05}{0{,}25}=20\\%','Trong cùng 25 thư có cụm “miễn phí”, 5 thư là thư thường.'),
+    displayFormula('P(\\mathrm{Spam}\\mid x)=\\frac{0{,}20}{0{,}25}=80\\%','Trong 25 thư có cụm “miễn phí”, 20 thư là thư rác.',ranges[3]),
+    displayFormula('P(\\mathrm{Ham}\\mid x)=\\frac{0{,}05}{0{,}25}=20\\%','Trong cùng 25 thư có cụm “miễn phí”, 5 thư là thư thường.',ranges[4]),
     '<h3>2. Vì sao gọi là “Naive” và khi nào nên cộng log?</h3>',
     p('“Naive” (ngây thơ) chỉ giả định các đặc trưng ~x_j~ độc lập với nhau khi đã biết lớp ~c~. Ta nhân các xác suất có điều kiện rồi chọn lớp ~\\hat c~ có điểm cao nhất.'),
-    displayFormula(score,'Điểm mỗi lớp kết hợp tỷ lệ ban đầu của lớp với bằng chứng từ từng đặc trưng. Lớp có điểm cao nhất là dự đoán của mô hình.'),
+    displayFormula(score,'Điểm mỗi lớp kết hợp tỷ lệ ban đầu của lớp với bằng chứng từ từng đặc trưng. Lớp có điểm cao nhất là dự đoán của mô hình.',ranges[5]),
     p('Giả sử thư còn chứa liên kết và 60% thư rác có liên kết. Theo giả định trên, điểm thư rác trở thành ~0{,}20\\times0{,}6=0{,}12~. Muốn phân lớp lại, ta cũng phải cập nhật điểm thư thường.'),
-    displayFormula('\\log s_c=\\log P(c)+\\sum_j\\log P(x_j\\mid c)','Cộng log thay cho nhân các xác suất rất nhỏ giúp giữ nguyên thứ tự các lớp và hạn chế lỗi làm tròn về 0.'),
+    displayFormula('\\log s_c=\\log P(c)+\\sum_j\\log P(x_j\\mid c)','Cộng log thay cho nhân các xác suất rất nhỏ giúp giữ nguyên thứ tự các lớp và hạn chế lỗi làm tròn về 0.',ranges[6]),
     p('Nếu một xác suất bằng 0, ta không thể lấy log trực tiếp. Với thuộc tính phân loại, có thể xử lý bằng cách làm trơn như sau.'),
     '<h3>3. Làm trơn khi chưa gặp một giá trị</h3>',
-    displayFormula(laplace,'Làm trơn với α dương dành một phần xác suất cho cả giá trị chưa từng xuất hiện trong lớp, tránh làm điểm của cả lớp bằng 0.'),
+    displayFormula(laplace,'Làm trơn với α dương dành một phần xác suất cho cả giá trị chưa từng xuất hiện trong lớp, tránh làm điểm của cả lớp bằng 0.',ranges[7]),
     p('Trong ~n_c~ thư thuộc lớp ~c~, có ~n_{jvc}~ thư mà thuộc tính ~X_j~ nhận giá trị ~v~. Nếu có ~K~ giá trị khả dĩ, ta cộng ~\\alpha~ vào từng số đếm, nên tổng tăng ~K\\alpha~.'),
     p('Ví dụ, một loại tệp đính kèm chưa từng xuất hiện trong 10 thư rác. Với 4 loại tệp và làm trơn Laplace (~\\alpha=1~), xác suất ước lượng là ~\\frac{0+1}{10+4}=\\frac{1}{14}~.'),
     '<h3>4. Xử lý đặc trưng liên tục bằng phân phối chuẩn</h3>',
-    displayFormula(gaussian,'Mật độ cho biết các giá trị tập trung đến mức nào quanh x trong lớp c. Mật độ đạt đỉnh tại trung bình của lớp.'),
+    displayFormula(gaussian,'Mật độ cho biết các giá trị tập trung đến mức nào quanh x trong lớp c. Mật độ đạt đỉnh tại trung bình của lớp.',ranges[8]),
     p('Ở đây ~x~ là một số đo, chẳng hạn dung lượng thư. Trong mỗi lớp, ~\\mu_c~ là trung bình và ~\\sigma_c>0~ là độ lệch chuẩn. Hàm ~f~ cho mật độ tại giá trị đang xét.'),
     p('Nếu thư rác có dung lượng trung bình 50 kilobyte và độ lệch chuẩn 10 kilobyte, tại ~x=50~ số mũ bằng 0. Mật độ là ~1/(10\\sqrt{2\\pi})\\approx0{,}0399~ trên mỗi kilobyte. Muốn tính xác suất cho một khoảng, ta lấy diện tích dưới đường cong trên khoảng đó.')
   ].join('')
