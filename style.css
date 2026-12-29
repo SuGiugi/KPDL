@@ -144,14 +144,18 @@ article h2{margin:8px 0 14px}
 mark{background:linear-gradient(transparent 45%,#f9d25170 45%);color:inherit;font-weight:600;line-height:1.8}
 .formula{overflow-x:auto;padding:0 8px;color:var(--accent);font-size:16px}
 .katex-display{width:fit-content;min-width:100%}
-.worked{margin:1.7rem 0 .6rem;color:var(--ink);font-size:15px;line-height:1.72}
-.worked+.worked{border-top:1px solid var(--line);padding-top:24px}
-.worked>small{color:var(--accent);font-weight:600}
-.worked h3{font-size:20px;line-height:1.45;margin:3px 0 18px}
+.worked{margin-top:18px;color:var(--ink);font-size:15px;line-height:1.72}
+.worked+.worked{margin-top:8px}
+.worked h3{font-size:15px;line-height:1.5}
+.exampleToggle{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:var(--bg);padding:12px 14px;border-radius:11px}
+.exampleToggle:hover,.exampleToggle[aria-expanded=true]{background:var(--soft)}
+.exampleLabel,.exampleTitle small,.exampleToggle svg{color:var(--accent)}
+.exampleLabel{flex:none;font-size:13px}
+.exampleTitle{flex:1;min-width:0}
+.exampleBody{padding:16px 0 8px}
 .worked p{margin:8px 0}
 .solveToggle{display:flex;align-items:center;justify-content:space-between;width:100%;font-weight:600;border-top:1px solid var(--line);margin-top:18px;padding:13px 0;color:var(--accent)}
-.solveToggle[aria-expanded=true] svg{transform:rotate(90deg)}
-@media screen{.solveToggle[aria-expanded=false]+.reasoning{display:none}}
+.worked button[aria-expanded=true] svg{transform:rotate(90deg)}
 .steps{list-style:none;margin:0;padding:0}
 .steps>li{margin:25px 0}
 .reasoning .steps>li:first-child{margin-top:6px}
@@ -178,7 +182,8 @@ mark{background:linear-gradient(transparent 45%,#f9d25170 45%);color:inherit;fon
 .conclusion>strong{color:var(--accent);margin-right:5px}
 .conclusion ul{list-style:none;padding:0;margin:3px 0 12px}
 @media(max-width:600px){
-  .worked h3{font-size:18px}
+  .exampleToggle{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:10px 12px}
+  .exampleToggle svg{grid-column:2;grid-row:1/3}
   .problem ul,.steps ul{padding-left:1.2em}
   .tableScroll th,.tableScroll td{padding:8px 5px}
   .tableScroll table{font-size:13px}
@@ -306,8 +311,11 @@ body,.dark{background:white;color:black;--bg:#eee;--card:white;--ink:black;--mut
 .reading,.card,.wrap{display:block;width:100%;border:0;box-shadow:none;padding:0}
 .formula{overflow:visible;font-size:12px}
 .equation,.tableScroll,.formula,.worked ul li,.conclusion{break-inside:avoid}
-.worked h3,.worked h4,.worked>small,.worked .problem,.worked .steps>li:last-child{break-after:avoid}
+.worked h3,.worked h4,.worked .problem,.worked .steps>li:last-child{break-after:avoid}
 .worked{font-size:10.5pt;line-height:1.5}
+.worked [hidden]{display:block}
+.exampleToggle{padding:0;background:none}
+.exampleToggle svg,.exampleTitle small{display:none}
 .steps>li{margin:16px 0}
 .tableScroll,.equation{overflow:visible}
 .tableScroll th,.tableScroll td{padding:5px}

@@ -298,7 +298,7 @@ function study(i,section){
     ${termBox(keys,true)}
     ${body.split('~').map(t=>'<p>'+t+'</p>').join('')}
     ${formula?formula.split('~').map(f=>'<div class="formula">'+katex.renderToString(f,{displayMode:true,throwOnError:false})+'</div>').join(''):''}
-    ${exercises.map((x,k)=>workedExample(x,k,!!term)).join('')}${lab(j,pages)}</article>`).join('')+
+    ${exercises.map((x,k)=>workedExample(x,k,term&&clean(x.text).includes(term))).join('')}${lab(j,pages)}</article>`).join('')+
     (term?'':`<div class="row"><button class="btn" data-start="${i}">Luyện chủ đề</button><a class="text" href="#study/${(i+1)%8}">Sang ${code((i+1)%8)} ${icon('right',17)}</a></div>`)
   }
   $('.search input').oninput=show
@@ -345,7 +345,11 @@ document.addEventListener('click',async e=>{
     active.pos=+d.at;persist();test();window.scrollTo(0,0)
   }
   if(act==='matrix')matrix()
-  if(act==='explain')btn.setAttribute('aria-expanded',String(btn.getAttribute('aria-expanded')!=='true'))
+  if(act==='explain'){
+    const panel=document.getElementById(btn.getAttribute('aria-controls'))
+    panel.hidden=!panel.hidden
+    btn.setAttribute('aria-expanded',String(!panel.hidden))
+  }
   if(act==='close')modal.close()
   if(act==='print')window.print()
   if(act==='clear')ask('Xóa lịch sử?','<p>Xóa tất cả kết quả đã nộp trên trình duyệt này. Thao tác này không thể hoàn tác.</p>','Xóa',()=>{past=[];save('history',past);render()})

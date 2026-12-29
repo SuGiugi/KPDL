@@ -63,14 +63,20 @@ function stepList(steps){
     <h4>Bước ${i+1} · ${inlineMath(heading)}</h4>${workParts(parts)}
   </li>`).join('')}</ol>`
 }
-function workedExample({title,problem,steps,answer},index,search){
+function workedExample({key,title,problem,steps,answer},index,matched){
+  const id='example-'+key.replace(/\D+/g,'-')+'-'+index
   return `<section class="worked">
-    <small>Bài ${index+1}</small>
-    <h3>${inlineMath(title)}</h3>
-    <div class="problem"><h4>Đề bài</h4>${workParts(problem)}</div>
-    <button class="solveToggle" aria-expanded="${index===0||search}" data-do="explain">Lời giải từng bước ${icon('chev',18)}</button>
-    <div class="reasoning">${stepList(steps)}
-      <p class="conclusion"><strong>Kết luận</strong> ${inlineMath(answer)}</p>
+    <h3><button class="exampleToggle" aria-expanded="false" aria-controls="${id}" data-do="explain">
+      <span class="exampleLabel">Bài mẫu ${index+1}</span>
+      <span class="exampleTitle">${inlineMath(title)}${matched?'<small>Khớp từ khóa</small>':''}</span>
+      ${icon('chev',18)}
+    </button></h3>
+    <div id="${id}" class="exampleBody" hidden>
+      <div class="problem"><h4>Đề bài</h4>${workParts(problem)}</div>
+      <button class="solveToggle" aria-expanded="true" aria-controls="${id}-answer" data-do="explain">Lời giải từng bước ${icon('chev',18)}</button>
+      <div class="reasoning" id="${id}-answer">${stepList(steps)}
+        <p class="conclusion"><strong>Kết luận</strong> ${inlineMath(answer)}</p>
+      </div>
     </div>
   </section>`
 }
