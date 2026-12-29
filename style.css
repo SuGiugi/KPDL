@@ -258,7 +258,7 @@ nav a{font-size:12px}
 .promo img{width:27%}
 }
 @media print{
-header,.pagehead,.chapters,.content .row,#toast{display:none}
+header,.pagehead,.card.chapters,.content .row,#toast{display:none}
 body,.dark{background:white;color:black;--bg:#eee;--card:white;--ink:black;--muted:#444;--accent:#075640;color-scheme:light}
 .reading,.card,.wrap{display:block;width:100%;border:0;box-shadow:none;padding:0}
 .formula{overflow:visible;font-size:12px}
@@ -304,3 +304,52 @@ article{scroll-margin-top:20px}
 .extra .btn{flex:1;padding:0 8px;color:var(--accent)}
 .extra:target{border-color:var(--accent)}
 @media(min-width:601px) and (max-width:760px){.extra{grid-row:2;grid-column:1/-1}}
+
+/* Hình trong bài học và trang tra cứu */
+.glossLink small{margin-left:auto}
+.illustration{
+  --amber:#b45412;--blue:#3d63b0;--grid:#d5e2de;
+  margin:20px 0;padding:16px 18px;background:var(--card);
+  border:1px solid var(--line);border-radius:16px;break-inside:avoid
+}
+.dark .illustration{--amber:#ffc174;--blue:#94bcff;--grid:#425c55}
+.figTitle,.viewSteps{display:flex;align-items:center;gap:10px}
+.figTitle{justify-content:space-between;font-size:16px;line-height:1.45}
+.figTitle b{flex:1}
+.figTitle .ico{width:34px;height:34px;border-radius:10px;color:var(--accent)}
+.plotArea{margin:14px 0;overflow:auto}
+.drawing{display:block;width:100%;max-width:540px;margin:auto}
+.drawing text{font-family:'Be Vietnam Pro',sans-serif}
+.drawing .clusters circle:nth-of-type(-n+2){fill-opacity:.1;stroke-dasharray:4 3}
+.viewSteps{justify-content:center;flex-wrap:wrap;gap:5px;margin:12px 0 4px}
+.viewSteps button{background:var(--bg);color:var(--muted);padding:8px 13px;border-radius:9px;font-size:13px;font-weight:600}
+.viewSteps button[aria-pressed=true]{background:#087359;color:white}
+.viewSteps button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.illustration figcaption{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:14px;line-height:1.7}
+.figGroup{margin-top:28px}
+.figureLink{margin:18px 0 28px}
+.figureLink figure{margin:0 0 8px}
+.figureLink a{display:inline-block;font-size:14px;color:var(--accent);font-weight:600}
+.figureLink a:hover{text-decoration:underline}
+dialog:has(.illustration){width:min(920px,96vw);padding:0;border:0;max-height:94dvh}
+dialog .illustration{margin:0;padding:20px 26px}
+dialog .drawing{max-width:none}
+main .plotArea{cursor:zoom-in}
+dialog .plotArea{cursor:zoom-in;max-height:66dvh}
+dialog .zoomed{cursor:zoom-out}
+dialog .zoomed .drawing{width:175%;min-width:630px}
+@media(max-width:600px){
+.illustration,dialog .illustration{padding:12px}
+.illustration .plotArea{margin:12px -7px}
+.illustration .figTitle{font-size:15px}
+.viewSteps button{padding:9px 8px;font-size:12px}
+.illustration figcaption{font-size:13px}
+.chapters .glossLink{display:inline-flex;font-size:12px;gap:5px;padding:8px 5px}
+.glossLink small{display:none}
+}
+@media print{
+.illustration,.dark .illustration{--amber:#ad4c10;--blue:#30549e;--grid:#cadad6;print-color-adjust:exact}
+.figTitle .ico,.viewSteps [aria-pressed=false],.figureLink a{display:none}
+.illustration .drawing{max-width:420px}
+.illustration figcaption{color:#333}
+}

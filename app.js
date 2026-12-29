@@ -5,6 +5,7 @@ const sum=a=>a.reduce((x,y)=>x+y,0)
 const counts=quotas.map(sum)
 const topicIcon=['cap','db','sliders','tree','ruler','cluster','link','star']
 const paths={
+  image:'M3 3h18v18H3zM3 17l5-5 4 4 5-6 4 5M8 8h.1',
   grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   book:'M12 6Q8 3 2 5v15q5-2 10 1 5-3 10-1V5q-6-2-10 1v15',
   history:'M3 11a9 9 0 1 1 2 7M3 4v7h6M12 7v5l3 2',
@@ -230,15 +231,22 @@ function clean(s){
   return s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
 }
 function contents(i){
-  return `<details class="toc"><summary>Mục lục chương · ${notes[i].length} mục</summary>
-  ${notes[i].map(([pages,title],j)=>`<button data-jump="${j}">${j+1}. ${title}${plots[i+':'+pages]?'<small>Tương tác</small>':''}</button>`).join('')}</details>`
+  const links=notes[i].map(([pages,title],j)=>{
+    const key=i+':'+pages
+    const diagram=diagrams.all.get(key)
+    const badge=plots[key]||diagram?.steps.length?'Tương tác':diagram?'Có hình':''
+    return `<button data-jump="${j}">${j+1}. ${title}${badge?'<small>'+badge+'</small>':''}</button>`
+  })
+  return `<details class="toc"><summary>Mục lục chương · ${links.length} mục</summary>${links.join('')}</details>`
 }
-function study(i){
+function study(i,section){
   const dictionary=i==='glossary'
-  if(!dictionary&&!titles[i])i=0
-  const placeholder=dictionary?'Tìm từ viết tắt hoặc nghĩa':'Tìm trong 8 chủ đề'
+  const gallery=i==='figures'
+  if(!dictionary&&!gallery&&!titles[i])i=0
+  const placeholder=gallery?'Tìm hình trong 8 chủ đề':dictionary?'Tìm từ viết tắt hoặc nghĩa':'Tìm trong 8 chủ đề'
   main.innerHTML=`<div class="row pagehead"><h1>Sổ tay kiến thức</h1>${label('print','In hoặc lưu PDF')}</div>
   <div class="reading"><aside class="card chapters"><label class="search">${icon('search',18)}<input type="search" placeholder="${placeholder}" aria-label="${placeholder}"></label>
+  <a class="glossLink ${gallery?'selected':''}" href="#study/figures">${icon('image',17)} <b>Hình minh họa</b><small>${diagrams.all.size}</small></a>
   <a class="glossLink ${dictionary?'selected':''}" href="#study/glossary">${icon('book',17)} <b>Bảng từ viết tắt</b></a>
   <div class="chapterLinks">${titles.map((t,j)=>`<a href="#study/${j}" class="${i===j?'selected':''}">${code(j)} <b>${t}</b></a>`).join('')}</div></aside>
   <section class="card content"></section></div>`
@@ -251,10 +259,27 @@ function study(i){
       $('.content').innerHTML=`<h1>Bảng từ viết tắt</h1><p class="muted" role="status">${keys.length?'Hiển thị '+keys.length+' mục':'Không tìm thấy từ phù hợp.'}</p>${termList(keys)}`
       return
     }
+    if(gallery){
+      const query=term.replace(/[–-]/g,'')
+      const results=notes.map((chapter,j)=>chapter.map(([pages,title],index)=>{
+        const key=j+':'+pages, entry=diagrams.all.get(key)
+        if(!entry||!clean([code(j),titles[j],english[j],title,entry.title,entry.description].join(' ')).replace(/[–-]/g,'').includes(query))return ''
+        return `<div class="figureLink">${diagrams.figure(key)}<a href="#study/${j}/${index}">Đọc bài · ${title} ${icon('right',15)}</a></div>`
+      }).filter(Boolean))
+      const count=results.flat().length
+      $('.content').innerHTML=`<h1>Hình minh họa</h1><p class="muted" role="status">${count?'Hiển thị '+count+' hình':'Không tìm thấy hình phù hợp.'}</p>`+
+        results.map((items,j)=>items.length?`<section class="figGroup"><h2>${code(j)} · ${titles[j]}</h2>${items.join('')}</section>`:'').join('')
+      return
+    }
     const groups=notes.flatMap((chapter,j)=>!term&&i!==j?[]:chapter.map(part=>[j,part,articleTerms(j,part)]))
-      .filter(([j,part,keys])=>!term||clean([titles[j],english[j],...part,...keys.map(termText)].join(' ')).includes(term))
+      .filter(([j,part,keys])=>{
+        if(!term)return true
+        const diagram=diagrams.all.get(j+':'+part[0])
+        return clean([titles[j],english[j],...part,...keys.map(termText),diagram?.title,diagram?.description].join(' ')).includes(term)
+      })
     $('.content').innerHTML=(term?`<h2>Tìm thấy ${groups.length} mục</h2>`:`<div class="row"><small>${code(i)} · ${english[i]}</small><button class="text" data-start="${i}">Luyện ${counts[i]} câu ${icon('right',16)}</button></div><h1>${titles[i]}</h1>${contents(i)}`)+groups.map(([j,[pages,title,tip,body,formula,example],keys])=>`
     <article><small><a href="#study/${j}">${code(j)}</a> · Slide ${pages}</small><h2>${title}</h2><mark>${tip}</mark>
+    ${diagrams.figure(j+':'+pages)}
     ${termBox(keys,true)}
     ${body.split('~').map(t=>'<p>'+t+'</p>').join('')}
     ${formula?formula.split('~').map(f=>'<div class="formula">'+katex.renderToString(f,{displayMode:true,throwOnError:false})+'</div>').join(''):''}
@@ -263,7 +288,10 @@ function study(i){
   }
   $('.search input').oninput=show
   show()
-  if(!dictionary)$('.chapterLinks').scrollLeft=$('.chapterLinks .selected').offsetLeft-28
+  if(!dictionary&&!gallery){
+    $('.chapterLinks').scrollLeft=$('.chapterLinks .selected').offsetLeft-28
+    return main.querySelectorAll('article')[+section]
+  }
 }
 function render(){
   const [route,a,b]=location.hash.slice(1).split('/')
@@ -273,21 +301,27 @@ function render(){
   document.title=(nav.find(n=>n[0]===tab)[2])+' · Khai phá dữ liệu'
   modal.close()
   const s=past.find(x=>x.finished===+a)
+  let target
   if(route==='test')test()
-  else if(route==='study')study(a==='glossary'?a:+a)
+  else if(route==='study')target=study(['glossary','figures'].includes(a)?a:+a,b)
   else if(route==='history')historyPage()
   else if(route==='result')result(s)
   else if(route==='review'&&s){
     review=s;idx=s.ids[+b]!=null?+b:0;test()
   }else home()
-  if(route==='extra')$('#extra').scrollIntoView({block:'center'})
+  if(target)target.scrollIntoView()
+  else if(route==='extra')$('#extra').scrollIntoView({block:'center'})
   else window.scrollTo(0,0)
   tick()
 }
 document.addEventListener('click',async e=>{
+  const drawing=e.target.closest('main .drawing')
+  if(drawing)return diagrams.enlarge(drawing.closest('figure'))
   const btn=e.target.closest('button')
   if(!btn||btn.disabled)return
   const d=btn.dataset,act=d.do
+  if(d.enlarge!=null)return diagrams.enlarge(btn.closest('figure'))
+  if(d.view!=null)return diagrams.select(btn.closest('figure'),+d.view)
   if(d.jump!=null)return document.querySelectorAll('article')[+d.jump].scrollIntoView()
   if(d.start!=null)return start(d.start)
   if(d.pick)return pick(d.pick)
