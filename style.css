@@ -451,3 +451,8 @@ dialog .zoomed .drawing{width:175%;min-width:630px}
   .formulaItem .formula{margin:.85em 0 .85em -1em}
   .formulaItem .katex-display>.katex{font-size:1.1em}
 }
+.coord{--plotBlue:#295cad;margin:1.2em auto;max-width:460px;break-inside:avoid;text-align:center}
+.dark .coord{--plotBlue:#93bcff}
+.coord svg{display:block;width:100%;height:auto;max-width:420px;margin:auto;font-weight:600;overflow:visible}
+.coord figcaption{font-size:.92em;line-height:1.55;margin:.45em auto;color:var(--ink)}
+@media print{.coord svg{max-height:210px}.dark .coord{--plotBlue:#295cad}}

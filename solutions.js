@@ -38,6 +38,7 @@ const solutions=new Map(readWork(String.raw`
 =\rho_s=\frac{\sum d_Xd_Y}{\sqrt{\sum d_X^2\sum d_Y^2}}
 - Áp dụng Pearson cho hai dãy hạng.
 =\rho_s=\dfrac{4}{\sqrt{5\cdot5}}=\dfrac45=0{,}8
+%order
 
 #4
 :Xác định tính chất của thang khoảng
@@ -118,6 +119,8 @@ const solutions=new Map(readWork(String.raw`
 - Áp dụng sigmoid.
 =p=\dfrac{1}{1+e^{-1}}\approx0{,}7311
 - Xác suất còn lại 1 − p ≈ 0,2689 thuộc lớp âm.
+%features
+%log2
 
 #10
 :Xác định TP, FN và FP
@@ -148,6 +151,7 @@ const solutions=new Map(readWork(String.raw`
 - Trục tung là ~TPR=\dfrac{TP}{TP+FN}~.
 - Thay số được 80/(80 + 20) = 0,8.
 - Điểm ROC theo thứ tự hai trục là (0,1; 0,8).
+%rocPoint
 
 #12
 :Gộp phương sai năm lần chia
@@ -179,6 +183,7 @@ const solutions=new Map(readWork(String.raw`
 :Tính Euclidean
 - Euclidean lấy căn tổng bình phương.
 =d_2=\sqrt{2^2+2^2+0^2+2^2}=\sqrt{12}
+%four
 
 #14
 :Tìm mẫu số cho mỗi hạng
@@ -193,6 +198,7 @@ const solutions=new Map(readWork(String.raw`
 :Tính Euclidean
 - Euclidean = ~\sqrt{1^2+0{,}5^2}=\sqrt{1{,}25}~.
 - Giá trị Manhattan bằng 4 chỉ xuất hiện nếu bỏ qua bước chuẩn hóa.
+%rank
 
 #15
 :Xác định hai nguồn điểm
@@ -363,6 +369,7 @@ const solutions=new Map(readWork(String.raw`
 - Hàm giảm nghiêm ngặt nên thứ tự hạng đảo ngược hoàn toàn.
 - Spearman cũng bằng −1.
 - Với phương sai X dương, hai biến không độc lập.
+%inverse
 
 #32
 :Xác định kích thước bảng
@@ -659,6 +666,7 @@ const solutions=new Map(readWork(String.raw`
 :Phân biệt ROC với đường PR
 - Trên ROC, tung độ là TP/(TP + FN).
 - Precision lại bằng TP/(TP + FP) và được dùng làm tung độ trên đường precision–recall.
+%perfect
 
 #63
 :Xét quy tắc chọn láng giềng
@@ -728,6 +736,7 @@ const solutions=new Map(readWork(String.raw`
 :Đối chiếu khoảng cách
 - Hai độ lệch tuyệt đối là 1 và 2.
 - Euclidean bằng ~\sqrt{1^2+2^2}=\sqrt5~, Manhattan bằng 1 + 2 = 3.
+%parallel
 
 #70
 :Xét thứ tự hai phân phối
@@ -747,6 +756,7 @@ const solutions=new Map(readWork(String.raw`
 =\mu_C=\frac{1}{\lvert C\rvert}\sum_{x\in C} x
 - Tâm mới bằng 15/3 = 5.
 - Giá trị 4 là trung vị.
+%qmean
 
 #72
 :Tính khoảng cách từ 1
@@ -761,6 +771,7 @@ const solutions=new Map(readWork(String.raw`
 :Lấy khoảng cách nhỏ nhất
 - Single linkage lấy nhỏ nhất trong cả bốn khoảng cách.
 =\min(5,9,2,6)=2
+%single
 
 #73
 :Chọn công thức silhouette
@@ -806,6 +817,7 @@ const solutions=new Map(readWork(String.raw`
 :Chọn khoảng cách lớn nhất
 - Complete linkage chọn cặp chéo xa nhất.
 =\max(7,10,3,6)=10
+%complete
 
 #77
 :Đếm cả điểm đang xét
@@ -828,6 +840,7 @@ const solutions=new Map(readWork(String.raw`
 =SSQ=\sum_{x\in C}(x-\mu_C)^2
 - SSQ là tổng các bình phương nên bằng 4 + 0 + 4 = 8.
 - Không chia tiếp cho số điểm.
+%mean
 
 #79
 :Xác định hàm mục tiêu của PAM
@@ -1123,6 +1136,7 @@ const solutions=new Map(readWork(String.raw`
 - Hai tích lần lượt là 1 × 3 = 3 và 2 × 0,5 = 1.
 :Cộng thành dự đoán
 - Cộng lại được rating dự đoán 3 + 1 = 4.
+%factors
 
 #109
 :Xác định nguồn phản hồi
@@ -1264,6 +1278,7 @@ const solutions=new Map(readWork(String.raw`
 :Tính hiệp phương sai mẫu
 - Có 3 cặp nên mẫu số là n − 1 = 2.
 - Hiệp phương sai mẫu bằng 3/2 = 1,5.
+%cov
 
 #125
 :Xử lý đồng hạng
@@ -1396,6 +1411,7 @@ const solutions=new Map(readWork(String.raw`
 :Chọn trọng số lớn nhất
 - Vì 1 > 0,75 nên dự đoán A.
 - Đếm số phiếu đơn thuần sẽ bỏ qua khoảng cách.
+%voteq
 
 #136
 :Tính sai lệch xác suất
@@ -1447,6 +1463,7 @@ const solutions=new Map(readWork(String.raw`
 :Tính AUC và độ đặc hiệu
 - Cộng được AUC = 0,08 + 0,72 = 0,8.
 - Tại điểm gãy, FPR = 0,2 nên độ đặc hiệu bằng 1 − 0,2 = 0,8.
+%roc2
 
 #140
 :Xác định luật khớp
@@ -1530,6 +1547,7 @@ const solutions=new Map(readWork(String.raw`
 =\mu_j=\frac1{n_j}\sum_{x\in C_j}x
 - Cập nhật bằng trung bình từng nhóm.
 - Hai tâm mới là (1 + 2 + 4)/3 = 7/3 và (8 + 12)/2 = 10.
+%qkm
 
 #147
 :Tính tâm A
@@ -1540,6 +1558,7 @@ const solutions=new Map(readWork(String.raw`
 :Đo khoảng cách giữa tâm
 - Trên trục số lấy trị tuyệt đối của hiệu hai tâm.
 - Kết quả là ~\lvert5-5\rvert=0~ dù hai cụm không có điểm chung.
+%qsame
 
 #148
 :Chọn nguyên tắc K-medians
@@ -1553,6 +1572,7 @@ const solutions=new Map(readWork(String.raw`
 :Ghép hai tọa độ
 - Ghép hai trung vị được (2, 2).
 - Đại diện này có thể nằm ngoài tập điểm đầu vào.
+%median
 
 #149
 :Đếm cụm ban đầu
@@ -1580,6 +1600,7 @@ const solutions=new Map(readWork(String.raw`
 |1|3|Lõi
 |0, 2|2|Biên
 |4, 8|1|Nhiễu
+%dbquiz
 
 #151
 :Tính khoảng cách nội cụm
@@ -1602,6 +1623,7 @@ const solutions=new Map(readWork(String.raw`
 =\sigma_j^2=\frac{\sum_i\gamma_{ij}(x_i-\mu_j)^2}{\sum_i\gamma_{ij}}
 - Bình phương độ lệch quanh 4 được 16, 0, 16.
 - Phương sai mới bằng (0,5 × 16 + 1 × 0 + 0,5 × 16)/2 = 8.
+%weighted3
 
 #153
 :Tính xác suất các ô
@@ -1627,6 +1649,7 @@ const solutions=new Map(readWork(String.raw`
 - Tại 2 có 2 + 1 + 7 = 10.
 - Tại 9 có 9 + 8 + 7 = 24.
 - Tổng nhỏ nhất là 10, đạt ở cả 1 và 2.
+%qout
 
 #155
 :Viết điều kiện phổ biến
@@ -1880,6 +1903,7 @@ const solutions=new Map(readWork(String.raw`
 :Diễn giải Pearson
 - Cả hai độ lệch chuẩn đều dương nên Pearson bằng 0 chia cho một số dương, tức 0.
 - Quan hệ bình phương ở đây là phi tuyến.
+%square
 
 #176
 :Kiểm tra độc lập và cùng phân phối
@@ -2092,6 +2116,7 @@ const solutions=new Map(readWork(String.raw`
 - Ta được 2³ + 3³ = 8 + 27 = 35.
 :Lấy căn tương ứng
 - Lấy căn bậc 3 để thu được ~d_3=\sqrt[3]{35}\approx3{,}27~.
+%minkowski
 
 #195
 :Đếm vị trí khác nhau
@@ -2105,6 +2130,7 @@ const solutions=new Map(readWork(String.raw`
 =d_J=1-\frac{\lvert X\cap Y\rvert}{\lvert X\cup Y\rvert}
 - Độ tương tự Jaccard là 1/3.
 - Khoảng cách Jaccard bằng 1 − 1/3 = 2/3.
+%binary
 
 #196
 :Chọn khoảng cách tới tâm gần nhất
@@ -2117,6 +2143,7 @@ const solutions=new Map(readWork(String.raw`
 :Chọn khoảng cách lớn nhất
 - Chọn giá trị lớn nhất trong các khoảng cách vừa tính.
 - max(2, 5, 3) = 5 nên chọn điểm 5.
+%qfar
 
 #197
 :Xác định quy tắc hợp nhất
@@ -2159,6 +2186,7 @@ const solutions=new Map(readWork(String.raw`
 =\Delta=\max_{x,y\in C}\lvert x-y\rvert
 - Đường kính lấy khoảng cách lớn nhất giữa hai điểm trong cụm.
 - Trên trục số, lấy hai đầu mút được 10 − 0 = 10.
+%qfour
 
 #201
 :Lấy mẫu điểm thật
@@ -2183,6 +2211,7 @@ const solutions=new Map(readWork(String.raw`
 :Kiểm tra hội tụ
 - Biên phân chia là (1 + 7)/2 = 4.
 - Hai điểm 0, 2 vẫn bên trái và 6, 8 bên phải nên không điểm nào đổi cụm.
+%qtwo
 
 #203
 :Kiểm tra mật độ
@@ -2207,6 +2236,7 @@ const solutions=new Map(readWork(String.raw`
 :So với SSQ nhỏ nhất
 - Nếu chỉ tìm SSQ thấp nhất, giá trị nhỏ nhất là 105 tại k = 5.
 - Quy tắc khuỷu còn xét mức cải thiện khi tăng k.
+%elbow5
 
 #205
 :Đặt điều kiện đếm
@@ -2328,6 +2358,7 @@ const solutions=new Map(readWork(String.raw`
 =\mathrm{sim}(x,y)=\frac{x^\top y}{\lVert x\rVert\lVert y\rVert}
 - Adjusted cosine bằng tích vô hướng chia tích độ dài, tức −4/4 = −1.
 - Hai vector ngược hướng.
+%opposite
 
 #216
 :Tính CTR mỗi nhóm
@@ -2381,6 +2412,7 @@ const solutions=new Map(readWork(String.raw`
 :Tính Spearman
 - Không có hạng trùng nên dùng ~\rho_s=1-\dfrac{6\sum d_i^2}{n(n^2-1)}~.
 - Thay n = 4 được 1 − (6 × 4)/(4 × 15) = 0,6.
+%twoSwaps
 
 #220
 :Xác định thời điểm chốt dữ liệu

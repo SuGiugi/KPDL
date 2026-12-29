@@ -18,7 +18,7 @@ function readWork(source){
         parts[parts.length-1].items.push(value)
       }else parts.push({type,value})
     }
-    const text=block.replace(/^=.*$/gm,'').replace(/~[^~]+~/g,' ').replace(/[|\n]/g,' ')
+    const text=block.replace(/^[=%].*$/gm,'').replace(/~[^~]+~/g,' ').replace(/[|\n]/g,' ')
     return {key,title,problem,steps,answer,text}
   })
 }
@@ -52,6 +52,7 @@ function workTable({caption,rows}){
 }
 function workParts(parts){
   return parts.map(part=>{
+    if(part.type==='%')return coordinates.get(part.value)
     if(part.type==='^')return stepTree(part.value)
     if(part.type==='@')return workTable(part)
     if(part.type==='=')return '<div class="equation">'+katex.renderToString(part.value,{displayMode:true,throwOnError:false})+'</div>'

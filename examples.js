@@ -296,6 +296,7 @@ const examples=groupExamples(readWork(String.raw`
 - Tính hiệp phương sai mẫu và Pearson.
 - Có thể khẳng định học thêm một giờ làm điểm tăng một lượng cố định không?
 :Tính trung bình và độ lệch của từng cặp
+%pearson
 - Trung bình của X là 10/4 = 2,5 và của Y là 24/4 = 6.
 - Trừ trung bình được dₓ = (−1,5; −0,5; 0,5; 1,5), dᵧ = (−2, 0, −1, 3).
 @Tích độ lệch theo sinh viên
@@ -318,6 +319,7 @@ const examples=groupExamples(readWork(String.raw`
 #1:78–85, 98, 101–103|Kiểm tra tương quan âm hoàn hảo
 ?Với X = (1, 2, 3), Y = (6, 4, 2), tính hiệp phương sai mẫu và Pearson.
 :Định tâm hai cột
+%negative
 - Trung bình là 2 và 4.
 - Hai dãy lệch là (−1, 0, 1) và (2, 0, −2).
 :Tính hiệp phương sai
@@ -332,6 +334,7 @@ const examples=groupExamples(readWork(String.raw`
 ?Bốn người có điểm X = (10, 10, 20, 30) và Y = (1, 3, 2, 4).
 - Xếp hạng tăng dần và tính Spearman, làm tròn ba chữ số thập phân.
 :Gán hạng trung bình cho điểm trùng
+%ties
 - Hai điểm 10 chiếm vị trí 1 và 2 nên cùng nhận hạng 1,5.
 - Vậy Rₓ = (1,5; 1,5; 3; 4) và Rᵧ = (1, 3, 2, 4).
 :Trừ trung bình trên hai dãy hạng
@@ -354,6 +357,7 @@ const examples=groupExamples(readWork(String.raw`
 ?Cho hai dãy hạng (1, 2, 3, 4) và (1, 3, 2, 4).
 - Tính Spearman và nêu cách xử lý nếu có đồng hạng.
 :Tính hiệu hạng
+%order
 - Từng hiệu là 0, −1, 1, 0.
 - Tổng bình phương bằng 0 + 1 + 1 + 0 = 2.
 :Áp dụng công thức rút gọn
@@ -605,8 +609,10 @@ const examples=groupExamples(readWork(String.raw`
 - Chỉ trừ trung bình, dùng hiệp phương sai mẫu.
 - Tìm trục chính thứ nhất có tọa độ đầu dương, tỷ lệ phương sai giữ lại và tọa độ sau chiếu.
 :Định tâm dữ liệu
+%pca
 - Trung bình bằng (2, 2).
 - Ba hàng đã định tâm là (−1, −1), (0, 0), (1, 1).
+%centered
 =X_c=\begin{pmatrix}-1&-1\\0&0\\1&1\end{pmatrix}
 :Lập ma trận hiệp phương sai mẫu
 - Hai cột giống nhau.
@@ -878,6 +884,7 @@ const examples=groupExamples(readWork(String.raw`
 - Dùng k = 3 và khoảng cách Euclidean.
 - Dự đoán theo phiếu đều và theo trọng số 1/d.
 :Tính bốn khoảng cách tới điểm truy vấn
+%knn
 - Trừ Q rồi lấy căn tổng bình phương.
 - Các khoảng cách tới A, B, C, D là √1 = 1, √4 = 2, √9 = 3, √(4² + 3²) = 5.
 =d(Q,P)=\sqrt{(x_P-1)^2+(y_P-1)^2}
@@ -901,6 +908,7 @@ const examples=groupExamples(readWork(String.raw`
 ?Ba điểm gần nhất mang nhãn B, A, A với khoảng cách tương ứng 1, 3, 4.
 - So sánh bỏ phiếu đều và trọng số nghịch đảo khoảng cách.
 :Đếm phiếu đều
+%vote
 - A có 2 phiếu và B có 1.
 - Dự đoán A.
 :Đổi khoảng cách sang trọng số
@@ -936,6 +944,8 @@ const examples=groupExamples(readWork(String.raw`
 :Tính lại xác suất và so với ngưỡng
 - Tính lại z = −0,95 + 0,35 × 2 + 0,55 = 0,30.
 - Xác suất mới là ~p'=\dfrac{1}{1+e^{-0{,}3}}\approx0{,}5744~.
+%boundary
+%log1
 !Sau cập nhật, xác suất tăng từ 0,5 lên khoảng 0,5744. Cả hai lần mô hình vẫn dự đoán âm do chưa đạt ngưỡng 0,6.
 
 #3:87–96|Cập nhật một hệ số logistic
@@ -945,6 +955,8 @@ const examples=groupExamples(readWork(String.raw`
 - z = −2 + 0,5 × 4 + 1 × 1 = 1.
 :Tính sigmoid
 =p=\dfrac1{1+e^{-1}}\approx0{,}7311
+%features
+%log2
 - Sai lệch y − p ≈ 0,2689.
 :Thay vào công thức
 =\theta'_1=\theta_1+\alpha(y-p)x_1
@@ -1050,6 +1062,7 @@ const examples=groupExamples(readWork(String.raw`
 |0,8|1|1|0,5|0,5
 |0,6|2|1|0,5|1
 |0,2|2|2|1|1
+%roc4
 :Cộng diện tích các hình thang
 - Hai đoạn đứng có chiều rộng 0.
 - Hai đoạn ngang cho diện tích 0,5 × 0,5 = 0,25 và 0,5 × 1 = 0,5.
@@ -1058,6 +1071,7 @@ const examples=groupExamples(readWork(String.raw`
 :Đọc precision và recall tại ngưỡng 0,6
 - Ở ngưỡng 0,6 có TP = 2, FP = 1.
 - Recall = 2/2 = 1 và precision = 2/3.
+%pr1
 !AUC bằng 0,75. Điểm trên đường precision–recall theo thứ tự (recall, precision) là (1; 2/3). Cùng ngưỡng đó, điểm ROC là (0,5; 1).
 
 #3:124–131|Từ một ngưỡng đến diện tích ROC
@@ -1070,6 +1084,8 @@ const examples=groupExamples(readWork(String.raw`
 - FPR = 40/400 = 0,1.
 - TPR cũng là recall, bằng 80/100 = 0,8.
 - Precision = 80/120 = 2/3.
+%roc1
+%pr0.8
 :Cộng diện tích
 =S_i=(x_{i+1}-x_i)\frac{y_{i+1}+y_i}{2}
 - Tam giác bên trái có diện tích 0,1 × 0,8/2 = 0,04.
@@ -1208,6 +1224,7 @@ const examples=groupExamples(readWork(String.raw`
 - Tính Manhattan, Euclidean, Hamming và cosine từ x tới mỗi ứng viên.
 - Hãy chọn ứng viên gần nhất theo Euclidean và giống nhất theo cosine.
 :Tìm độ lệch, Manhattan và Hamming
+%distance
 - Hiệu tuyệt đối giữa x và y là (2, 4), giữa x và z là (1, 0).
 - Cộng từng dãy được Manhattan 6 và 1.
 - Đếm vị trí khác nhau được Hamming 2 và 1.
@@ -1220,6 +1237,7 @@ const examples=groupExamples(readWork(String.raw`
 - Tích vô hướng x với y bằng 3 + 12 = 15.
 - Độ dài x là √5, y là √45 nên cosine bằng 15/√225 = 1.
 - Với z, tích bằng 2 + 4 = 6, cosine bằng 6/√40 ≈ 0,949.
+%cosine
 @Đối chiếu các độ đo
 |Độ đo|Ứng viên y|Ứng viên z
 |Manhattan|6|1
@@ -1232,6 +1250,7 @@ const examples=groupExamples(readWork(String.raw`
 ?Cho x = (1, 3, 2, 2) và y = (3, 1, 2, 4).
 - Tính Manhattan, Euclidean, Hamming và cosine.
 :Lấy chênh lệch
+%four
 - Trị tuyệt đối từng hiệu là (2, 2, 0, 2).
 - Có ba vị trí khác nhau nên Hamming = 3.
 :Cộng độ lệch
@@ -1313,6 +1332,7 @@ const examples=groupExamples(readWork(String.raw`
 :Đổi hạng
 - Áp dụng ~z=(r-1)/(K-1)~.
 - Quan sát đầu thành (0; 1), quan sát sau thành (1; 0,5).
+%rank
 :Tính hai khoảng cách
 - Độ lệch là 1 và 0,5.
 - Manhattan bằng 1,5.
@@ -1409,6 +1429,7 @@ const examples=groupExamples(readWork(String.raw`
 - Tìm láng giềng của từng điểm giả trong D.
 - Điểm 4 gần 2 nhất, cách 2.
 - Điểm 6 gần 9 nhất, cách 3.
+%hopkins
 - Tổng B = 2 + 3 = 5.
 :Thay số vào công thức Hopkins
 - Thay vào ~H=\dfrac{B}{A+B}=\dfrac{5}{2+5}~ được khoảng 0,714.
@@ -1439,6 +1460,7 @@ const examples=groupExamples(readWork(String.raw`
 :Chọn cặp bằng single linkage
 - Single linkage lấy nhỏ nhất từng nhóm, lần lượt được 1, 5, 3.
 - Khoảng cách nhỏ nhất là 1 nên ghép A với B.
+%abc
 :Chọn cặp bằng complete linkage
 - Complete linkage lấy lớn nhất từng nhóm, được 6, 9, 4.
 - Giá trị nhỏ nhất trong ba khoảng cách là 4 nên ghép B với C.
@@ -1467,6 +1489,7 @@ const examples=groupExamples(readWork(String.raw`
 - Single lấy min = 2.
 - Complete lấy max = 9.
 - Average lấy (5 + 9 + 2 + 6)/4 = 5,5.
+%single
 :Cập nhật khi hợp
 =D(A\cup B,C)=\frac{n_AD(A,C)+n_BD(B,C)}{n_A+n_B}
 - Hai cụm có số điểm khác nhau.
@@ -1488,20 +1511,24 @@ const examples=groupExamples(readWork(String.raw`
 - Dùng khoảng cách Euclidean, khi hòa giữ cụm cũ.
 - Hãy lặp gán cụm và cập nhật tâm đến khi không điểm nào đổi cụm, sau đó tính SSQ.
 :Gán lần đầu và cập nhật hai tâm
+%init
 - Biên ban đầu là (0 + 2)/2 = 1.
 - Gán {0} vào cụm trái và {2, 3, 9, 10} vào cụm phải.
 - Cập nhật hai tâm thành 0 và (2 + 3 + 9 + 10)/4 = 6.
 =\mu_j=\frac{1}{n_j}\sum_{x\in C_j}x
+%km1
 :Xử lý điểm nằm trên biên
 - Biên mới là 3.
 - Điểm 3 cách đều hai tâm nên giữ cụm cũ theo đề bài.
 - Khi đó hai cụm là {0, 2} và {3, 9, 10}.
 - Tâm mới là 1 và 22/3.
+%km2
 :Gán lại và kiểm tra hội tụ
 - Biên tiếp theo bằng (1 + 22/3)/2 = 25/6.
 - Điểm 3 chuyển sang trái.
 - Hai tâm thành (0 + 2 + 3)/3 = 5/3 và (9 + 10)/2 = 9,5.
 - Biên mới là 67/12, nằm giữa 3 và 9 nên việc gán ổn định.
+%km3
 @Các cụm sau mỗi lượt gán
 |Lượt|Cụm trái|Cụm phải|Tâm mới
 |1|{0}|{2, 3, 9, 10}|0 và 6
@@ -1519,10 +1546,12 @@ const examples=groupExamples(readWork(String.raw`
 :Gán cụm
 - Biên là (1 + 8)/2 = 4,5.
 - Hai cụm là {1, 2} và {8, 11}.
+%centers
 :Cập nhật tâm
 - Tâm trái bằng (1 + 2)/2 = 1,5.
 - Tâm phải bằng (8 + 11)/2 = 9,5.
 - Biên mới bằng 5,5 nên không điểm nào chuyển cụm.
+%centers2
 :Tính SSQ
 =SSQ=\sum_j\sum_{x\in C_j}(x-\mu_j)^2
 - Tổng trong cụm trái bằng 0,5² + 0,5² = 0,5.
@@ -1538,6 +1567,7 @@ const examples=groupExamples(readWork(String.raw`
 - Từng tọa độ có dãy đã sắp là (0, 2, 10) và (0, 2, 8).
 - Lấy trung vị từng chiều được M(2, 2).
 - Khoảng cách từ M tới A, B, C là 4, 6, 8 nên tổng bằng 18.
+%median
 :Tính khoảng cách giữa các cặp dữ liệu
 =d_1(x,y)=\sum_j\lvert x_j-y_j\rvert
 - Medoid phải thuộc dữ liệu.
@@ -1555,6 +1585,7 @@ const examples=groupExamples(readWork(String.raw`
 :Tính trung tâm
 - Trung bình là (1 + 2 + 100)/3 = 103/3 ≈ 34,33.
 - Số giữa là 2.
+%outlier
 :Thử từng điểm
 =m^*=\arg\min_{m\in D}\sum_{x\in D}\lvert x-m\rvert
 - Tại 1, tổng khoảng cách bằng 1 + 99 = 100.
@@ -1612,6 +1643,7 @@ const examples=groupExamples(readWork(String.raw`
 =\mu_j=\frac{\sum_i\gamma_{ij}x_i}{N_j}
 - Hoành độ trung bình bằng (1 × 0 + 0,5 × 2 + 0,5 × 0)/2 = 0,5.
 - Tung độ trung bình cũng bằng 0,5.
+%em
 - Các vector lệch là (−0,5; −0,5), (1,5; −0,5), (−0,5; 1,5).
 @Độ lệch từng chiều
 |Điểm|Trách nhiệm|~d_x~|~d_y~
@@ -1636,6 +1668,7 @@ const examples=groupExamples(readWork(String.raw`
 :Tính trung bình có trọng số
 =\mu_j=\frac{\sum_i\gamma_{ij}x_i}{N_j}
 - (0,75 × 0 + 0,25 × 4)/1 = 1.
+%weighted
 :Tính phương sai quanh tâm mới
 =\sigma_j^2=\frac{\sum_i\gamma_{ij}(x_i-\mu_j)^2}{N_j}
 - Hai độ lệch là −1 và 3.
@@ -1662,6 +1695,7 @@ const examples=groupExamples(readWork(String.raw`
 |0, 3, 7, 9|2|Biên
 |1, 2, 8|3|Lõi
 |15|1|Nhiễu
+%db
 :Kiểm tra liên thông mật độ
 - Từ lõi 1 có thể tới 0 trực tiếp và tới 3 qua lõi 2.
 - Vì cùng đạt được từ 1 nên 0 và 3 liên thông mật độ.
@@ -1677,6 +1711,7 @@ const examples=groupExamples(readWork(String.raw`
 - Chỉ điểm 1 có ít nhất 3 điểm trong lân cận.
 :Mở rộng từ lõi
 - 0 và 2 nằm trong bán kính 1 của lõi nhưng không đủ số điểm để làm lõi.
+%dbsmall
 - Điểm 8 ở ngoài vùng này.
 !Một cụm {0, 1, 2} có lõi 1, biên 0 và 2. Điểm 8 là nhiễu.
 
@@ -1693,6 +1728,7 @@ const examples=groupExamples(readWork(String.raw`
 |2|100|140
 |3|46|54
 |4|42|4
+%elbow
 :Tính khoảng cách trong và ngoài cụm
 - Độ xa trung bình trong cụm của p là a = (4 + 6)/2 = 5.
 - Khoảng cách trung bình đến B là (2 + 4)/2 = 3, đến C là (1 + 9)/2 = 5.
@@ -2105,6 +2141,7 @@ const examples=groupExamples(readWork(String.raw`
 - Tích vô hướng của hai cột là 2 × 1 + (−1) × (−2) = 4.
 - Mỗi cột có độ dài √5.
 - Adjusted cosine bằng 4/(√5 × √5) = 0,8.
+%adjusted
 =s_{ij}=\frac{2\cdot1+(-1)(-2)}{\sqrt5\,\sqrt5}=\frac45
 :Dự đoán bằng trọng số của từng mục
 =\hat r_{ui}=\frac{\sum_j s_{ij}r_{uj}}{\sum_j\lvert s_{ij}\rvert}
@@ -2247,6 +2284,7 @@ const examples=groupExamples(readWork(String.raw`
 - Mô hình không bias, không phạt.
 - Tính ba dự đoán, nửa tổng sai số bình phương trên ô đã biết và gradient theo p.
 :Dự đoán điểm bằng tích vô hướng
+%items
 - Lấy tích vô hướng.
 - A có 1 × 1 + 2 × 1 = 3, B có 1 × 2 + 2 × 0 = 2, C có 1 × 0 + 2 × 1 = 2.
 :Lấy sai số trên các ô có nhãn
@@ -2272,6 +2310,7 @@ const examples=groupExamples(readWork(String.raw`
 - Ô bên cạnh chưa được chấm.
 :Tính tích vô hướng
 =p^\top q=1\times3+2\times0{,}5=4
+%factors
 :Tìm sai số
 - Điểm thật trừ dự đoán bằng 5 − 4 = 1.
 :Đưa vào hàm mục tiêu
@@ -2318,6 +2357,7 @@ const examples=groupExamples(readWork(String.raw`
 :Cập nhật q
 - Tọa độ thứ nhất là 3 + 0,1 × 0,7 = 3,07.
 - Tọa độ sau là 0,5 + 0,1 × 1,95 = 0,695.
+%update
 !Hai vector mới là (1,29; 2,03) và (3,07; 0,695). Cả hai được tính từ cùng bộ tham số ban đầu.
 
 #7:143–159|Xếp hạng hai mục bằng mô hình lai
@@ -2331,6 +2371,7 @@ const examples=groupExamples(readWork(String.raw`
 - Hai vector mục đều có độ dài 1.
 - Tích vô hướng với p lần lượt là 3 và 4.
 :Xếp hạng theo nội dung
+%profile
 =s_{\rm CB}(u,i)=\frac{p^\top x_i}{\lVert p\rVert\lVert x_i\rVert}
 - Điểm nội dung của A bằng 3/(5 × 1) = 0,6, của B bằng 4/(5 × 1) = 0,8.
 - Chỉ dùng nội dung thì B đứng trước.
@@ -2452,6 +2493,7 @@ const examples=groupExamples(readWork(String.raw`
 |C|3|1|2|4
 |D|4|5|−1|1
 |E|5|4|1|1
+%fiveRanks
 :Tính Spearman từ chênh lệch hạng
 - Tổng bình phương độ lệch là 1 + 1 + 4 + 1 + 1 = 8.
 - Spearman bằng 1 − (6 × 8)/(5 × (5² − 1)) = 1 − 48/120 = 0,6.
@@ -2469,6 +2511,7 @@ const examples=groupExamples(readWork(String.raw`
 - Không có đồng hạng.
 - Tính Kendall τ-a và Spearman.
 :Đếm cặp
+%fourRanks
 - Có 4 × 3/2 = 6 cặp.
 - Chỉ B với C đổi thứ tự nên D = 1 và C = 5.
 :Tính Kendall

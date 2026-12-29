@@ -262,7 +262,7 @@ function formulaLesson(key,formula){
   }).join('')
   return '<section class="formulaGuide">'+(bayes?'<h3>1. Công thức Bayes</h3>':'')+
     '<ul class="formulaList">'+equations.map((f,i)=>displayFormula(f,explanations[i])).join('')+'</ul>'+
-    '<p>'+inlineMath(guide.context)+'</p><ul>'+definitions+'</ul>'+
+    '<p>'+inlineMath(guide.context)+'</p>'+coordinates.lesson(key)+'<ul>'+definitions+'</ul>'+
     '<h4>'+inlineMath(guide.question)+'</h4><p>'+inlineMath(guide.answer)+'</p>'+
     (bayes?bayesDetails(parts,explanations):'')+'</section>'
 }
