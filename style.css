@@ -426,3 +426,17 @@ dialog .zoomed .drawing{width:175%;min-width:630px}
   .formulaGuide li{padding-left:.15em}
   .formulaGuide .formula{padding:0}
 }
+
+.stepTree{margin:16px 0 22px;text-align:center;break-inside:avoid}
+.stepTree svg{display:block;width:100%;height:auto;margin:0 auto}
+.stepTree path,.stepTree rect{stroke:var(--muted);stroke-width:1.6;fill:none}
+.stepTree rect{fill:var(--card)}
+.stepTree .changed rect{fill:var(--soft);stroke:var(--accent)}
+.stepTree path.changed{stroke:var(--accent);stroke-width:2.5}
+.stepTree text{font-size:16px;font-weight:650;text-anchor:middle;fill:var(--ink)}
+.stepTree .changed text{fill:var(--accent)}
+.stepTree .counts{font-size:15px;font-weight:500}
+.stepTree .grid{stroke:var(--line);stroke-width:1}
+.stepTree .cut{stroke:var(--warn);stroke-width:2.5;stroke-dasharray:7 5}
+.stepTree figcaption{font-size:.93em;line-height:1.55;margin:9px auto 0;max-width:48ch;color:var(--ink)}
+@media print{.stepTree svg{max-height:180px}}

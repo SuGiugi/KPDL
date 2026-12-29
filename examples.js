@@ -733,6 +733,7 @@ const examples=groupExamples(readWork(String.raw`
 - Thuộc tính A chia thành hai nhánh (3 dương, 1 âm) và (1 dương, 3 âm).
 - B chia thành (2 dương, 0 âm) và (2 dương, 4 âm).
 - ID3 sẽ chọn thuộc tính nào? Dùng log₂.
+- Dựng tiếp cây đến độ sâu 2, với gốc ở độ sâu 0. Trong hai mẫu thuộc B₁, một mẫu thuộc A₁ và một mẫu thuộc A₂. Gán nhãn lá theo đa số.
 @Số mẫu theo phương án tách
 |Nhánh|Dương|Âm|Tổng
 |A₁|3|1|4
@@ -742,21 +743,32 @@ const examples=groupExamples(readWork(String.raw`
 :Tính entropy của nút cha
 =H(D)=-\sum_c p_c\log_2 p_c
 - Nút cha có hai lớp đều nhau nên entropy là −2 × 0,5 × log₂ 0,5 = 1 bit.
+^root|Trước khi tách, dấu + chỉ mẫu dương và dấu − chỉ mẫu âm.
 :Tính gain cho phép tách A
 - Hai nhánh A có cùng entropy do hoán đổi tỷ lệ.
 - Giá trị bằng −0,75 log₂ 0,75 − 0,25 log₂ 0,25 ≈ 0,8113.
 - Trung bình hai nhánh cũng bằng 0,8113 nên gain của A ≈ 0,1887.
 =G_A=1-\left(\frac48+\frac48\right)0{,}8113
+^a|Thử A ở gốc. Cả hai nhánh đều còn lẫn hai lớp.
 :Tính entropy của từng nhánh B
 - Nhánh đầu của B thuần nên entropy bằng 0.
 - Nhánh sau có tỷ lệ 1/3 và 2/3 nên entropy bằng −(1/3) log₂(1/3) − (2/3) log₂(2/3) ≈ 0,9183.
 =H(B_2)=-\frac13\log_2\frac13-\frac23\log_2\frac23
+^b|Thử B trên cùng 8 mẫu ban đầu. B₁ đã thuần dương, B₂ còn 6 mẫu.
 :Tính gain của B và chọn nút gốc
 - Trọng số hai nhánh B là 2/8 và 6/8.
 - Entropy sau tách bằng 0,25 × 0 + 0,75 × 0,9183 ≈ 0,6887.
 - Gain của B ≈ 1 − 0,6887 = 0,3113.
 =G_B=1-\left(\frac28\cdot0+\frac68\cdot0{,}9183\right)
-!Chọn B làm nút gốc vì 0,3113 > 0,1887 bit. Nhánh thuần kết thúc ở lá dương, nhánh còn lại có thể tiếp tục tách.
+- Chọn B vì 0,3113 > 0,1887 bit. Giữ B₁ làm lá dương.
+:Tách tiếp B₂ theo thuộc tính A
+- Trong A₁ có 3 dương, 1 âm. Trừ một mẫu dương đã vào B₁, còn 2 dương, 1 âm.
+- Trong A₂ có 1 dương, 3 âm. Trừ mẫu dương còn lại của B₁, còn 0 dương, 3 âm.
+- Hai nút con có cùng 3 mẫu. Entropy của chúng lần lượt bằng 0,9183 và 0 bit.
+=G(A\mid B_2)\approx0{,}918296-\frac36\cdot0{,}918296-\frac36\cdot0=0{,}459148
+^ba|Lần tách thứ hai chỉ thay đổi nhánh B₂. Phần màu xanh cho thấy nút vừa tách và hai lá mới.
+- Đã đạt độ sâu 2. Nhánh A₁ dự đoán dương theo đa số, còn A₂ thuần âm.
+!Cây chọn B ở gốc và chỉ xét A khi gặp B₂. Cây phân đúng 2 + 2 + 3 = 7 trong 8 mẫu, đạt 87,5% trên tập học.
 
 #3:25–51|Đo information gain của một nút
 ?Nút có 5 dương và 5 âm.
@@ -766,6 +778,7 @@ const examples=groupExamples(readWork(String.raw`
 - Hai xác suất cùng bằng 1/2.
 =H=-2(1/2)\log_2(1/2)=1
 :Tính entropy con
+^ten|Tách 10 mẫu thành hai nhánh. Nhánh trái thuần dương nên chỉ nhánh phải đóng góp vào entropy sau tách.
 - Nhánh thứ nhất thuần nên entropy bằng 0.
 - Nhánh thứ hai cho ~-\frac16\log_2\frac16-\frac56\log_2\frac56\approx0{,}650~.
 :Tính entropy sau tách
@@ -789,6 +802,7 @@ const examples=groupExamples(readWork(String.raw`
 - Gini cha bằng 1 − 0,75² − 0,25² = 0,375.
 =G=1-\sum_c p_c^2
 :Xác định kích thước và độ thuần của hai nhánh
+^eight|Mỗi nhánh nhận 4 mẫu. Nhánh trái thuần dương, nhánh phải có hai lớp bằng nhau.
 - Trái thuần nên cả hai độ đo đều bằng 0.
 - Phải cân bằng nên entropy bằng 1, Gini bằng 1 − 2 × 0,5² = 0,5.
 - Mỗi nhánh có trọng số 4/8 = 0,5.
@@ -809,6 +823,7 @@ const examples=groupExamples(readWork(String.raw`
 - Tính gain ratio và độ giảm Gini.
 :Tính SplitInfo
 - Hai nhánh có tỷ lệ 0,4 và 0,6.
+^ten|Hai nút con có trọng số 4/10 và 6/10. Dấu + và − biểu thị số mẫu dương và âm.
 =-0{,}4\log_2 0{,}4-0{,}6\log_2 0{,}6\approx0{,}971
 :Tính gain ratio
 - Lấy gain chia SplitInfo, được 0,610/0,971 ≈ 0,628.
@@ -1444,6 +1459,7 @@ const examples=groupExamples(readWork(String.raw`
 - Tính ba phép nối.
 - Trong lần hợp khác, hai cụm có 4 và 6 điểm, khoảng cách trung bình tới C bằng 3 và 8.
 - Tìm khoảng cách mới.
+- Cuối cùng, bắt đầu lại từ bốn điểm riêng lẻ 1, 4, 6, 10. Dựng cây single linkage và hạ dần đường cắt qua các mức 3,5, 2,5 và 1,5. Mỗi lần cắt cho những cụm nào?
 :Lập khoảng cách chéo
 - Từ 1 tới 6 và 10 là 5 và 9.
 - Từ 4 tới 6 và 10 là 2 và 6.
@@ -1455,7 +1471,17 @@ const examples=groupExamples(readWork(String.raw`
 =D(A\cup B,C)=\frac{n_AD(A,C)+n_BD(B,C)}{n_A+n_B}
 - Hai cụm có số điểm khác nhau.
 - Tính trung bình có trọng số (4 × 3 + 6 × 8)/(4 + 6) = 60/10.
-!Ba phép nối cho 2, 9 và 5,5. Ở lần hợp khác, khoảng cách tới C bằng 6.
+:Dựng cây và tách lần đầu ở độ cao 3,5
+- Bắt đầu lại từ bốn điểm. Ghép 4 và 6 ở khoảng cách 2. Ghép thêm 1 ở khoảng cách 4 − 1 = 3. Cuối cùng ghép 10 ở khoảng cách 10 − 6 = 4.
+- Hạ đường cắt từ trên đỉnh xuống dưới mức 4. Đếm các nhánh mà đường nét đứt đi qua.
+^cut3.5|Hai cụm {1, 4, 6} và {10}. Điểm 10 vừa tách khỏi nhóm còn lại.
+:Hạ đường cắt xuống 2,5
+- Liên kết ở mức 3 bị cắt. Cặp 4 và 6 vẫn nối với nhau ở mức 2.
+^cut2.5|Ba cụm {1}, {4, 6} và {10}. Điểm 1 vừa tách ra.
+:Hạ đường cắt xuống 1,5
+- Đường cắt đã xuống thấp hơn liên kết cuối cùng ở mức 2.
+^cut1.5|Bốn cụm {1}, {4}, {6} và {10}. Cặp 4 và 6 đã tách rời.
+!Ba phép nối cho 2, 9 và 5,5. Ở lần hợp khác, khoảng cách tới C bằng 6. Ba lần cắt cho lần lượt 2, 3 và 4 cụm.
 
 #5:53–66|Chạy K-means đến khi ổn định
 ?Cho các điểm 0, 2, 3, 9, 10 trên trục số và hai tâm ban đầu 0, 2.
@@ -1817,13 +1843,17 @@ const examples=groupExamples(readWork(String.raw`
 - Ngưỡng số đếm là 2.
 - Sắp mục giảm dần theo tần số và theo thứ tự chữ cái nếu hòa.
 - Dựng FP-Tree, lập cơ sở mẫu điều kiện của C và tìm mọi tập phổ biến chứa C.
-:Sắp mục và chèn hai giao dịch đầu
+:Sắp mục và chèn ABC
 - A, B, C đều có số đếm 4, nên chọn thứ tự A trước B trước C.
-- Chèn ABC rồi AC tạo nhánh gốc → A(2) với hai con B(1) và C(1).
-- Dưới B có C(1).
-:Hoàn thành các nhánh và số đếm
-- Chèn AB và ABC làm A tăng lên 4, B dưới A lên 3 và C dưới AB lên 2.
-- Chèn BC tạo nhánh riêng gốc → B(1) → C(1).
+^fp ABC|Giỏ 1 · Tạo đường ABC. Số bên cạnh mỗi chữ là số giỏ đi qua nút đó. Màu xanh đánh dấu đường vừa cập nhật.
+:Chèn AC
+^fp ABC AC|Giỏ 2 · Tăng A lên 2 rồi tạo C trực tiếp dưới A vì giỏ này không có B.
+:Chèn AB
+^fp ABC AC AB|Giỏ 3 · A tăng lên 3, B tăng lên 2. Dừng tại B nên số đếm của C giữ nguyên.
+:Chèn lại ABC
+^fp ABC AC AB ABC|Giỏ 4 · Cả ba nút trên đường ABC cùng tăng một đơn vị.
+:Chèn BC
+^fp ABC AC AB ABC BC|Giỏ 5 · Giỏ bắt đầu bằng B nên tạo đường BC mới ngay dưới gốc.
 :Truy ngược các nút có hậu tố C
 - Lần theo ba nút C về gốc và bỏ hậu tố C.
 - Các đường tiền tố là AB trọng số 2, A trọng số 1 và B trọng số 1.
@@ -1836,6 +1866,9 @@ const examples=groupExamples(readWork(String.raw`
 :Dựng cây điều kiện và ghép hậu tố
 - Trong cơ sở này A có 2 + 1 = 3, B có 2 + 1 = 3.
 - Cây điều kiện có nhánh A(3) → B(2) và nhánh B(1) từ gốc.
+^fp AB:2|Chèn tiền tố AB với trọng số 2 vào cây điều kiện của C.
+^fp AB:2 A|Thêm tiền tố A với trọng số 1. Chỉ A tăng lên 3.
+^fp AB:2 A B|Thêm tiền tố B với trọng số 1. Hai nút B có tổng số đếm 2 + 1 = 3.
 - Cặp AB cùng xuất hiện trọng số 2.
 !Ghép lại với C được C(4), AC(3), BC(3), ABC(2). Cả bốn đều đạt ngưỡng, kể cả ABC vừa đủ 2 lần.
 
@@ -1843,10 +1876,12 @@ const examples=groupExamples(readWork(String.raw`
 ?Cho các giỏ BEA, BE, BA theo thứ tự B trước E trước A.
 - Minsup là 2 giỏ.
 - Tìm các tập phổ biến chứa A.
-:Dựng ba nhánh
-- Ba giỏ đi qua B nên B có đếm 3.
-- Hai giỏ qua E nên E dưới B có đếm 2.
-- Có một A dưới E và một A trực tiếp dưới B.
+:Chèn giỏ BEA
+^fp BEA|Giỏ 1 · Tạo ba nút B, E, A. Mỗi nút có số đếm 1.
+:Chèn giỏ BE
+^fp BEA BE|Giỏ 2 · Đi theo tiền tố BE có sẵn. B và E tăng lên 2, A giữ nguyên.
+:Chèn giỏ BA
+^fp BEA BE BA|Giỏ 3 · B tăng lên 3. Tạo A trực tiếp dưới B vì giỏ này không đi qua E.
 :Truy vết A
 - Các tiền tố là BE trọng số 1 và B trọng số 1.
 - Tổng hai trọng số bằng 2 nên A phổ biến.
@@ -1854,6 +1889,7 @@ const examples=groupExamples(readWork(String.raw`
 - B xuất hiện trong cả hai tiền tố nên đủ 2.
 - E chỉ có 1 nên bị loại.
 - Cây điều kiện còn một nút B(2).
+^fp B:2|Sau khi lọc E, cả hai tiền tố đều chỉ còn B. Gộp chúng thành một nút có số đếm 2.
 !Các tập phổ biến chứa A là A và BA, cùng có số đếm 2.
 
 #6:68–85|Đo sức liên hệ của hai sản phẩm

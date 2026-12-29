@@ -490,6 +490,7 @@ const solutions=new Map(readWork(String.raw`
 
 #46
 :Tính trọng số nhánh
+^entropy|Hai nhánh có trọng số 30% và 70%. H là entropy tính theo bit.
 - Tổng hai nút là 100 mẫu.
 - Trọng số mỗi nút bằng số mẫu của nó chia tổng, được 0,3 và 0,7.
 :Tính entropy sau tách
@@ -1373,6 +1374,7 @@ const solutions=new Map(readWork(String.raw`
 
 #134
 :Tính tỷ trọng từng nhánh
+^ratio|Tổng số mẫu ở ba nhánh là 4 + 2 + 2 = 8.
 - Tính tỷ lệ theo kích thước nhánh.
 - 4/8 = 1/2, hai nhánh còn lại đều có 2/8 = 1/4.
 :Tính đóng góp từng nhánh
@@ -1407,6 +1409,7 @@ const solutions=new Map(readWork(String.raw`
 
 #137
 :Tính Gini cha
+^ten|Nút trái thuần dương. Nút phải còn 1 mẫu dương và 5 mẫu âm.
 - Dùng ~G=1-\sum_c p_c^2~.
 - Nút cha có Gini bằng 1 − (5/10)² − (5/10)² = 1/2.
 :Tính Gini hai lá
@@ -1652,6 +1655,7 @@ const solutions=new Map(readWork(String.raw`
 
 #157
 :Xác định quy tắc đếm trên một đường
+^fp A:3 AB:2 ABC:3|Đọc từ gốc xuống. Cả 3 giao dịch đến C đều đi qua A và B.
 =n(S)=\min_{v\in S}n(v)
 - Trên một đường duy nhất, số đếm của một tổ hợp bằng số nhỏ nhất trong các nút được chọn vì mọi giao dịch đi đến nút sau đều qua nút trước.
 :Tính support các cặp
@@ -2216,6 +2220,7 @@ const solutions=new Map(readWork(String.raw`
 
 #206
 :Chọn tiền tố
+^fp ABX:3 ACX:2 BX|Hai đường có B dẫn đến các nút X với số đếm 3 và 1.
 - Đã cố định hậu tố X nên để đếm BX cần tìm mọi đường tiền tố có B.
 :Lấy số đếm tại hậu tố
 - Đường AB chứa B và đóng góp 3.

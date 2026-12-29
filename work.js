@@ -52,6 +52,7 @@ function workTable({caption,rows}){
 }
 function workParts(parts){
   return parts.map(part=>{
+    if(part.type==='^')return stepTree(part.value)
     if(part.type==='@')return workTable(part)
     if(part.type==='=')return '<div class="equation">'+katex.renderToString(part.value,{displayMode:true,throwOnError:false})+'</div>'
     if(part.type==='-')return `<ul>${part.items.map(s=>`<li>${inlineMath(s)}</li>`).join('')}</ul>`
