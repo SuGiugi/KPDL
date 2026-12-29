@@ -295,7 +295,7 @@ function study(i,section){
     $('.content').innerHTML=(term?`<h2>Tìm thấy ${groups.length} mục</h2>`:`<div class="row"><small>${code(i)} · ${english[i]}</small><button class="text" data-start="${i}">Luyện ${counts[i]} câu ${icon('right',16)}</button></div><h1>${titles[i]}</h1>${contents(i)}`)+groups.map(({j,part:[pages,title,tip,body,formula],key,keys,exercises})=>`
     <article><small><a href="#study/${j}">${code(j)}</a> · Slide ${pages}</small><h2>${title}</h2><mark>${tip}</mark>
     ${inlineFigures.has(key)?diagrams.figure(key):''}
-    ${termBox(keys,true)}
+    ${termBox(keys)}
     ${body.split('~').map(t=>'<p>'+t+'</p>').join('')}
     ${formula?formulaLesson(key,formula):''}
     ${exercises.map((x,k)=>workedExample(x,k,term&&clean(x.text).includes(term))).join('')}${lab(j,pages)}</article>`).join('')+
