@@ -125,7 +125,7 @@ function formulaText(key){
 
 function displayFormula(tex,meaning){
   return '<div class="formula">'+katex.renderToString(tex,{displayMode:true,throwOnError:false})+'</div>'+
-    (meaning?'<p class="meaning"><strong>Ý nghĩa</strong> '+inlineMath(meaning)+'</p>':'')
+    (meaning?'<p class="meaning">'+inlineMath(meaning)+'</p>':'')
 }
 
 function formulaLesson(key,formula){
