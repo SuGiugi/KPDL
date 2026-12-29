@@ -4,6 +4,8 @@
 
 Web ôn tập tiếng Việt chạy trên trình duyệt điện thoại và máy tính. Có thể tải mã nguồn, giải nén và mở trực tiếp `index.html`. Trang dùng phông chữ và thư viện toán đi kèm, không cần cài đặt hay kết nối máy chủ để làm bài từ bản tải về.
 
+Trong sổ tay, 52 mục có công thức đi kèm tình huống cụ thể, giải thích ký hiệu và câu hỏi vận dụng. Bấm vào từng bài mẫu để mở đề, rồi mở lời giải khi cần.
+
 ## Luyện thi
 
 - Bài thi thử kéo dài 70 phút. Mỗi câu có bốn phương án. Chọn đúng toàn bộ đáp án của một câu để được 0,2 điểm. Đây là quy ước chấm của trang luyện thi.

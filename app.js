@@ -285,7 +285,7 @@ function study(i,section){
     }
     const groups=notes.flatMap((chapter,j)=>!term&&i!==j?[]:chapter.map(part=>{
       const key=j+':'+part[0],exercises=examples.get(key)||[]
-      const text=exercises.map(x=>x.text).join(' ')
+      const text=[formulaText(key),...exercises.map(x=>x.text)].join(' ')
       return {j,part,key,exercises,text,keys:articleTerms(j,part,text)}
     })).filter(({j,part,key,text,keys})=>{
       if(!term)return true
@@ -297,7 +297,7 @@ function study(i,section){
     ${inlineFigures.has(key)?diagrams.figure(key):''}
     ${termBox(keys,true)}
     ${body.split('~').map(t=>'<p>'+t+'</p>').join('')}
-    ${formula?formula.split('~').map(f=>'<div class="formula">'+katex.renderToString(f,{displayMode:true,throwOnError:false})+'</div>').join(''):''}
+    ${formula?formulaLesson(key,formula):''}
     ${exercises.map((x,k)=>workedExample(x,k,term&&clean(x.text).includes(term))).join('')}${lab(j,pages)}</article>`).join('')+
     (term?'':`<div class="row"><button class="btn" data-start="${i}">Luyện chủ đề</button><a class="text" href="#study/${(i+1)%8}">Sang ${code((i+1)%8)} ${icon('right',17)}</a></div>`)
   }

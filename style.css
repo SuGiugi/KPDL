@@ -410,3 +410,19 @@ dialog .zoomed .drawing{width:175%;min-width:630px}
 .illustration .drawing{max-width:420px}
 .illustration figcaption{color:#333}
 }
+
+.formulaGuide{line-height:1.75;margin:1.5em 0;overflow-wrap:anywhere}
+.formulaGuide h3,.formulaGuide h4{margin:1.4em 0 .5em;line-height:1.5;break-after:avoid}
+.formulaGuide h3{font-size:1.1em}
+.formulaGuide p{margin:.55em 0;color:var(--ink)}
+.formulaGuide ul{list-style:circle;padding-left:1.65em;margin:1em 0}
+.formulaGuide li{padding-left:.45em;margin:.7em 0}
+.formulaGuide .formula{color:var(--ink);text-align:center}
+.formulaGuide .katex{font-size:1.1em}
+.formulaGuide .katex-display>.katex{font-size:1.2em;white-space:normal}
+.formulaGuide .katex-display{min-width:0;width:auto}
+@media(max-width:600px){
+  .formulaGuide ul{padding-left:1.15em}
+  .formulaGuide li{padding-left:.15em}
+  .formulaGuide .formula{padding:0}
+}
