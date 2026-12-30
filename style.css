@@ -87,7 +87,14 @@ nav a[aria-current]:after{content:"";position:absolute;bottom:-1px;background:va
 .promo img{position:absolute;right:4%;bottom:14%;width:35%;z-index:-1}
 .promo p{color:var(--muted);margin:9px 0 13px}
 .promo:hover .text{text-decoration:underline}
-.resume{margin-top:22px}
+.resume,.practice{margin-top:22px}
+.practice{background:linear-gradient(110deg,var(--soft),var(--card))}
+.practice:target{border-color:var(--accent)}
+.practice p{margin:5px 0 0}
+.practice .btn{flex:none}
+@media(max-width:600px){
+  .practice{flex-direction:column;align-items:stretch;margin-top:16px}
+}
 dialog{width:min(480px,95%);color:var(--ink);max-width:96%}
 dialog::backdrop{background:#081e1a80;backdrop-filter:blur(3px)}
 dialog p,.solution p{color:var(--muted)}
@@ -99,9 +106,8 @@ thead,tfoot{background:var(--soft)}
 .workspace{grid-template-columns:minmax(0,1fr) 330px}
 .pagehead{margin:0 0 24px}
 .pagehead>b{text-align:center;font-size:17px}
-.tag,.qcount span{background:var(--soft);color:var(--accent);padding:6px 12px;border-radius:9px;font-size:13px;font-weight:600}
+.tag{background:var(--soft);color:var(--accent);padding:6px 12px;border-radius:9px;font-size:13px;font-weight:600}
 .qcount{margin:26px 0 10px;font-weight:600;gap:14px}
-.qcount span{background:var(--bg);color:var(--muted)}
 .question h2{margin-bottom:25px;font-size:20px;line-height:1.6;font-weight:600}
 .timer{font-size:18px;gap:9px;color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
 .question,.content{overflow-wrap:anywhere}
@@ -109,18 +115,20 @@ thead,tfoot{background:var(--soft)}
 .option b{display:grid;place-items:center;border-radius:9px;width:32px;height:32px;flex:none;background:var(--bg)}
 .option span{flex:1}
 @media(hover:hover){.option:not(:disabled):hover,.nums button:hover{border-color:var(--accent)}}
-.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.nums{position:relative;overflow:auto;max-height:440px;padding:4px;margin:-4px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .nums button{position:relative;background:var(--bg);font-weight:500;border:1px solid var(--line);border-radius:9px;height:36px}
-.nums .chosen,.option.chosen,.nums .good,.option.good{background:var(--soft);color:var(--accent);border-color:var(--accent)}
+.option.chosen,.nums .good,.option.good{background:var(--soft);color:var(--accent);border-color:var(--accent)}
 .option.chosen b{background:#087459;color:white}
 .nums .bad,.option.bad{background:var(--error);color:var(--bad);border-color:var(--bad)}
 .option.bad b{background:#b73939;color:white}
-.nums .partial{border-style:dashed;border-color:var(--accent)}
+.nums .chosen{color:var(--accent);border-color:var(--accent);background:var(--card)}
+.checkStats{font-size:13px;color:var(--muted);margin:-10px 0 14px}
 .nums .current{outline:2px solid var(--ink);outline-offset:1px}
 .flagged:after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#ffb52d}
 progress{width:100%;height:9px;accent-color:var(--accent);margin:15px 0 23px;display:block}
 .navigator small{margin-top:21px}
 .controls{margin-top:26px}
+.controls [data-do="check"]{background:var(--soft);padding:0 10px;min-height:44px}
 .wide{width:100%;margin-top:16px}
 .solution{margin-top:22px;background:var(--bg);border-radius:14px;padding:19px}
 .solution>b,article small a{color:var(--accent)}
@@ -275,7 +283,7 @@ h2{font-size:18px}
 .promo p,.footnote{font-size:14px}
 .pagehead>b{display:none}
 .question>.row:first-child{align-items:start;gap:6px}
-.question .text,.question .tag,.qcount span{font-size:12px}
+.question .text,.question .tag{font-size:12px}
 .tag{padding:6px 8px}
 .question .text{flex:none}
 .qcount{margin:17px 0 10px}
@@ -290,6 +298,9 @@ h2{font-size:18px}
 .pagehead h1{font-size:22px}
 }
 @media(max-width:390px){
+.nums{grid-template-columns:repeat(5,1fr)}
+.controls .btn svg{display:none}
+.controls [data-do="check"]{padding:0 5px}
 .intro{padding:21px 13px}.facts{gap:7px;font-size:11px}.facts span+span{padding-left:7px}
 .actions .btn{font-size:12px;gap:5px}
 .topics .text{font-size:11px;gap:1px}
@@ -303,7 +314,6 @@ nav a{font-size:12px}
 .topic{gap:0 6px}
 .topics .row{flex-wrap:wrap}
 .btn{padding:0 9px}
-.controls .btn svg{display:none}
 .promo img{width:27%}
 }
 @media print{

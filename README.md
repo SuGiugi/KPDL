@@ -8,12 +8,14 @@ Trong sổ tay, 52 mục có công thức đi kèm tình huống cụ thể, gi�
 
 ## Luyện thi
 
+- [Luyện tổng hợp](https://sugiugi.github.io/KPDL/#practice) trộn cả 270 câu của 8 chương thành một lượt không giới hạn thời gian. Trình duyệt lưu thứ tự, vị trí, lựa chọn và kết quả đã kiểm tra để bạn tiếp tục sau. Bắt đầu bài khác sẽ thay thế lượt đang làm.
+- Mỗi câu ẩn số đáp án đúng. Chọn tất cả phương án bạn cho là đúng, bấm lại để bỏ chọn. Một câu được tính là đã làm khi có ít nhất một lựa chọn. Chỉ được điểm nếu chọn đúng toàn bộ và không chọn thừa.
 - Bài thi thử kéo dài 70 phút. Mỗi câu có bốn phương án. Chọn đúng toàn bộ đáp án của một câu để được 0,2 điểm. Đây là quy ước chấm của trang luyện thi.
 - Đồng hồ chạy cả khi rời trang. Khi đóng trình duyệt quá hạn, trang chấm theo thời điểm hết giờ ngay khi mở lại. Bài đang làm và 60 kết quả gần nhất lưu riêng trên từng trình duyệt, không đồng bộ qua tài khoản.
 - Có thể dùng phím A–D để chọn hoặc bỏ chọn, phím mũi tên trái và phải để chuyển câu. Xem lời giải sau khi nộp, luyện lại câu sai hoặc bỏ trống.
-- Cả 270 câu có lời giải theo từng bước và kết luận kèm nội dung các phương án đúng. Khi luyện đề mẫu, luyện theo chương hoặc làm lại câu sai, chọn đủ phương án rồi bấm **Kiểm tra**. Khi thi thử có đồng hồ, bấm **Xem lời giải** sau khi nộp bài.
+- Cả 270 câu có lời giải theo từng bước và kết luận kèm nội dung các phương án đúng. Khi luyện không giới hạn thời gian, bạn có thể bấm **Kiểm tra** sau khi chọn để chốt câu trả lời và xem lời giải ngay, hoặc chuyển câu rồi quay lại sau. Khi thi thử có đồng hồ, bấm **Xem lời giải** sau khi nộp bài.
 - Đề mẫu gồm 20 câu theo tài liệu của lớp. Một số cách diễn đạt và ký hiệu được làm rõ, đặc biệt câu 18 về thứ tự giảm dần của support khi dựng FP-Tree. Đáp án và lời giải tự biên soạn để tham khảo.
-- Ngân hàng có 270 câu gồm 20 câu mẫu và 250 câu biên soạn thêm. Thi thử và luyện theo chủ đề rút ngẫu nhiên trong từng nhóm. Hai câu L05 dạng 3-choice của đề mẫu chỉ xuất hiện trong phần đề mẫu và khi ôn lại các câu này.
+- Ngân hàng có 270 câu gồm 20 câu mẫu và 250 câu biên soạn thêm. Thi thử và luyện theo chủ đề rút ngẫu nhiên trong từng nhóm. Hai câu L05 dạng 3-choice của đề mẫu có trong đề mẫu và lượt luyện tổng hợp, được loại khỏi lượt rút ngẫu nhiên theo phân bố đề thi.
 - [Ba đề thi bổ sung](https://sugiugi.github.io/KPDL/#extra) gồm 150 câu trong ngân hàng. Đề 01, Đề 02 và Đề 03 không trùng câu với nhau. Mỗi đề gồm 50 câu cố định, thời gian 70 phút và có phân bố như sau.
 
 | Chương | 1-choice | 2-choice | 3-choice | Tổng |
