@@ -257,8 +257,10 @@ function displayFormula(tex,[title,meaning,note]=[]){
   const equation='<div class="formula">'+terms.map((term,i)=>
     katex.renderToString(term+(i<terms.length-1?',':''),{displayMode:true,throwOnError:false})
   ).join('')+'</div>'
-  if(!title)return equation
-  return '<li class="formulaItem"><strong>'+inlineMath(title)+'</strong>'+equation+
+  const symbols=symbolsByTex.get(tex)
+  const annotated=equation+(symbols?'<p class="symbolNote"><b>Ký hiệu</b> '+inlineMath(symbols)+'</p>':'')
+  if(!title)return annotated
+  return '<li class="formulaItem"><strong>'+inlineMath(title)+'</strong>'+annotated+
     '<p class="meaning">'+inlineMath(meaning)+(note?' <em>('+inlineMath(note)+')</em>':'')+'</p></li>'
 }
 

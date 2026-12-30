@@ -262,7 +262,7 @@ function formulaSummary(term){
       if(!formula)return ''
       hasFormula=true
       const items=namedFormulas(j+':'+pages,formula).filter(([tex,name])=>
-        matchChapter||clean(title+' '+name+' '+tex).includes(term))
+        matchChapter||clean([title,name,tex,symbolsByTex.get(tex)].join(' ')).includes(term))
       if(!items.length)return ''
       count+=items.length
       return `<section class="formulaLesson">

@@ -475,3 +475,7 @@ dialog .zoomed .drawing{width:175%;min-width:630px}
   .formulaChapter h2,.formulaLesson h3,.formulaLesson small{break-after:avoid}
   .formulaLesson .formulaItem{padding:6px 0}
 }
+.formulaItem .symbolNote{margin:10px 0 0;padding:10px 14px;background:var(--bg);border-radius:9px;font-size:14px;line-height:1.75;overflow-wrap:anywhere}
+.symbolNote b{color:var(--accent);margin-right:6px}
+.symbolNote .katex{font-size:1.1em}
+@media print{.formulaItem .symbolNote{font-size:10pt;background:none;padding:0}}
