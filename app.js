@@ -73,7 +73,15 @@ const extraExams=[
   {mode:'extra2',name:'Đề 02',first:170},
   {mode:'extra3',name:'Đề 03',first:220}
 ]
+function formulaPracticeButton(){
+  return `<button class="btn alt" data-start="formulas">${icon('sigma',17)}${active?.mode==='formulas'?'Tiếp tục luyện công thức':'Luyện '+formulaPractice.size+' câu công thức'}</button>`
+}
+// Giữ lượt cũ khi ngân hàng có thêm câu. Có thể tiếp tục lượt đó qua thẻ riêng.
+function currentBankSession(){
+  return active?.mode==='all'&&active.ids.length===bank.length
+}
 function home(){
+  const continuingAll=currentBankSession()
   const continuing=active?.mode==='exam'
   main.innerHTML=`<section class="hero">
     <canvas width="1640" height="640" aria-hidden="true"></canvas>
@@ -84,11 +92,14 @@ function home(){
     <div class="actions"><button class="btn lime" data-start="exam">${continuing?'Tiếp tục thi thử':'Bắt đầu thi thử'} ${icon('right')}</button>
     <button class="btn glass" data-start="sample">${icon('paper',18)}${active?.mode==='sample'?'Tiếp tục đề mẫu':'Luyện đề mẫu'}</button></div>
     </div></section>
-    ${active&&active.mode!=='all'?`<div class="card resume row"><div><b>${active.title}</b><small>Đã làm ${done(active)}/${active.ids.length} câu ${active.end?'· Còn <span data-time></span>':''}</small></div><button class="btn" data-do="resume">Tiếp tục ${icon('right')}</button></div>`:''}
+    ${active&&!continuingAll?`<div class="card resume row"><div><b>${active.title}</b><small>Đã làm ${done(active)}/${active.ids.length} câu ${active.end?'· Còn <span data-time></span>':''}</small></div><button class="btn" data-do="resume">Tiếp tục ${icon('right')}</button></div>`:''}
     <section class="card row practice" id="practice">
       <div><h2>Luyện tổng hợp · ${bank.length} câu</h2>
-      <p class="muted">${active?.mode==='all'?`Đã làm ${done(active)}/${active.ids.length} câu`:'Không giới hạn thời gian'} · Kiểm tra từng câu khi bạn muốn</p></div>
-      <button class="btn" data-start="all">${active?.mode==='all'?'Tiếp tục':'Luyện tất cả'} ${icon('right',18)}</button>
+      <p class="muted">${continuingAll?`Đã làm ${done(active)}/${active.ids.length} câu`:'Không giới hạn thời gian'} · Kiểm tra từng câu khi bạn muốn</p></div>
+      <div class="practiceActions">
+        <button class="btn" data-start="all">${continuingAll?'Tiếp tục':'Luyện tất cả'} ${icon('right',18)}</button>
+        ${formulaPracticeButton()}
+      </div>
     </section>
     <div class="dashboard">
     <section class="card topics">
@@ -125,6 +136,7 @@ function shuffle(arr){
   return a
 }
 function draw(mode){
+  if(mode==='formulas')return shuffle(Array.from(formulaPractice.values(),q=>q.id))
   if(mode==='all')return shuffle(bank.map(q=>q.id))
   const fixed=extraExams.find(e=>e.mode===mode)
   if(fixed)return bank.slice(fixed.first,fixed.first+sum(counts)).map(q=>q.id)
@@ -133,12 +145,27 @@ function draw(mode){
     shuffle(quota.flatMap((n,j)=>shuffle(bank.filter(q=>q.topic===i&&q.answer.length===j+1)).slice(0,n).map(q=>q.id))):[])
 }
 function start(mode,retry){
-  if(active?.mode===mode&&!retry)return go('test')
+  if(active?.mode===mode&&!retry&&(mode!=='all'||currentBankSession()))return go('test')
   const fixed=extraExams.find(e=>e.mode===mode)
   const exam=mode==='exam'||!!fixed,sample=mode==='sample'
-  const title=retry?'Luyện lại câu sai':mode==='all'?'Luyện tổng hợp':fixed?'Thi thử bổ sung · '+fixed.name:exam?'Thi thử cuối kỳ':sample?'Luyện đề mẫu':code(+mode)+' · '+titles[mode]
   const ids=retry||draw(mode)
-  const desc=exam?'Đề gồm 50 câu trong 70 phút. Đồng hồ vẫn chạy khi bạn rời trang. Hết giờ, bài được tự động chấm.':sample?'20 câu theo thứ tự trong PDF, không giới hạn thời gian. Câu 18 được làm rõ theo thứ tự support giảm dần.':mode==='all'?`Toàn bộ ${ids.length} câu từ 8 chương được trộn ngẫu nhiên, không giới hạn thời gian. Bạn có thể dừng và tiếp tục trên trình duyệt này.`:ids.length+' câu luyện tập, không giới hạn thời gian.'
+  let title,desc
+  if(exam){
+    title=fixed?'Thi thử bổ sung · '+fixed.name:'Thi thử cuối kỳ'
+    desc='Đề gồm 50 câu trong 70 phút. Đồng hồ vẫn chạy khi bạn rời trang. Hết giờ, bài được tự động chấm.'
+  }else if(sample){
+    title='Luyện đề mẫu'
+    desc='20 câu theo thứ tự trong PDF, không giới hạn thời gian. Câu 18 được làm rõ theo thứ tự support giảm dần.'
+  }else if(mode==='formulas'){
+    title='Luyện công thức'
+    desc=`${ids.length} câu trộn ngẫu nhiên, mỗi mục công thức có một câu áp dụng. Không giới hạn thời gian.`
+  }else if(mode==='all'){
+    title='Luyện tổng hợp'
+    desc=`Toàn bộ ${ids.length} câu từ 8 chương được trộn ngẫu nhiên, không giới hạn thời gian. Bạn có thể dừng và tiếp tục trên trình duyệt này.`
+  }else{
+    title=retry?'Luyện lại câu sai':code(+mode)+' · '+titles[mode]
+    desc=ids.length+' câu luyện tập, không giới hạn thời gian.'
+  }
   ask(title,`<p>${desc}</p><p>Chọn tất cả phương án đúng. Bấm lại để bỏ chọn. ${exam?'Mỗi câu đúng được 0,2 điểm.':'Bấm <b>Kiểm tra</b> để chốt câu trả lời và xem lời giải, hoặc chuyển sang câu tiếp theo để kiểm tra sau.'}</p>${active?'<p class="warn">Bắt đầu lượt mới sẽ thay thế bài đang làm.</p>':''}`,active?'Thay bài và bắt đầu':'Bắt đầu',()=>{
     active={mode,title,ids,pos:0,picks:{},marked:{},checked:{},start:Date.now(),end:exam?Date.now()+4200000:null}
     persist();go('test')
@@ -171,6 +198,19 @@ function submit(){
   const n=active.ids.length-done(active)
   ask('Nộp bài?',`<p>Đã trả lời ${done(active)}/${active.ids.length} câu. ${n?'Còn '+n+' câu bỏ trống. Các câu này sẽ không được tính điểm.':'Bạn có thể xem điểm và lời giải sau khi nộp.'}</p>`,'Nộp bài',()=>finish())
 }
+function answerPanel(q,picked,show,inLesson=false){
+  return `${q.items.map((opt,j)=>{
+    const a='ABCD'[j],yes=picked.includes(a),right=q.answer.includes(a)
+    return `<button data-pick="${a}" class="option ${yes?'chosen':''} ${show?(right?'good':yes?'bad':''):''}" aria-pressed="${yes}" ${show?'disabled':''}><b>${a}</b><span>${opt}</span>${show&&right?icon('check'):show&&yes?icon('close'):''}</button>`
+  }).join('')}
+  ${show?`<div class="solution">
+    <b>${picked===q.answer?'Chính xác':picked?'Chưa chính xác':'Bỏ trống'} · Đáp án ${q.answer.split('').join(', ')}</b>
+    <small>Bạn chọn ${picked.split('').join(', ')||'—'}</small>
+    ${q.tex&&!inLesson?`<div class="formulaItem"><strong>${inlineMath(q.name)}</strong>${displayFormula(q.tex)}</div>`:''}
+    ${quizExplanation(q,solutions.get(q.id))}
+    ${inLesson?'':`<a class="text" href="#study/${q.topic}">Ôn lại ${code(q.topic)} ${icon('right',16)}</a>`}
+  </div>`:''}`
+}
 function test(){
   const s=review||active
   if(!s)return go('home')
@@ -178,9 +218,8 @@ function test(){
   const stem=q.stem.replace(/, NHỮNG /g,', ').replace(/(?:NHỮNG|Những) (\p{L})/gu,(_,letter)=>letter.toUpperCase())
   const show=review||s.checked[id],flag=s.marked[id],last=p===s.ids.length-1
   const checked=!review&&!s.end?s.ids.filter(x=>s.checked[x]):[]
-  const work=show?solutions.get(id):null
-  const explanation=work?.text||q.why
-  const terms=findTerms([q.stem,...q.items,show?explanation:''].join(' '))
+  const explanation=show?(solutions.get(id)?.text||q.why):''
+  const terms=findTerms([q.stem,...q.items,explanation].join(' '))
   const expanded=!!$('.question[data-id="'+id+'"] .termBox[open]')
   main.innerHTML=`
   <div class="row pagehead"><a class="text" href="${review?'#result/'+s.finished:'#home'}">${icon('left')} ${review?'Kết quả':'Luyện thi'}</a><b>${s.title}</b>${review?'<b>'+score(s)+'/10</b>':s.end?'<div class="timer">'+icon('clock')+'<span data-time></span></div>':'<small>Không giới hạn thời gian</small>'}</div>
@@ -189,16 +228,7 @@ function test(){
   <div class="row"><span class="tag">${code(q.topic)} · ${titles[q.topic]}</span>${review?'':`<button class="text ${flag?'warn':''}" data-do="flag" aria-pressed="${!!flag}">${icon('flag',17)}${flag?'Đã đánh dấu':'Đánh dấu'}</button>`}</div>
   <div class="qcount">Câu ${p+1} / ${s.ids.length}</div>
   <h2>${stem}</h2>
-  ${q.items.map((opt,j)=>{
-    const a='ABCD'[j],yes=picked.includes(a),right=q.answer.includes(a)
-    return `<button data-pick="${a}" class="option ${yes?'chosen':''} ${show?(right?'good':yes?'bad':''):''}" aria-pressed="${yes}" ${show?'disabled':''}><b>${a}</b><span>${opt}</span>${show&&right?icon('check'):show&&yes?icon('close'):''}</button>`
-  }).join('')}
-  ${show?`<div class="solution">
-    <b>${correct(s,id)?'Chính xác':picked?'Chưa chính xác':'Bỏ trống'} · Đáp án ${q.answer.split('').join(', ')}</b>
-    <small>Bạn chọn ${picked.split('').join(', ')||'—'}</small>
-    ${quizExplanation(q,work)}
-    <a class="text" href="#study/${q.topic}">Ôn lại ${code(q.topic)} ${icon('right',16)}</a>
-  </div>`:''}
+  ${answerPanel(q,picked,show)}
   <div class="row controls"><button class="btn alt" data-at="${p-1}" ${!p?'disabled':''}>${icon('left',18)} Trước</button>
   ${!show&&!s.end?`<button class="text" data-do="check" ${!picked?'disabled':''}>Kiểm tra</button>`:''}
   ${last?`<button class="btn" data-do="${review?'result':'submit'}">${review?'Kết quả':'Nộp bài'}</button>`:`<button class="btn" data-at="${p+1}">Tiếp ${icon('right',18)}</button>`}</div>
@@ -214,13 +244,15 @@ function test(){
   if(s.ids.length>50)nums.scrollTop=current.offsetTop-(nums.clientHeight-current.offsetHeight)/2
   tick()
 }
+function toggleChoice(sel,a){
+  return sel.includes(a)?sel.replace(a,''):(sel+a).split('').sort().join('')
+}
 function pick(a){
   if(review||!active)return
   if(active.end&&Date.now()>=active.end)return tick()
   const id=active.ids[active.pos],sel=chosen(active,id)
   if(active.checked[id])return
-  if(sel.includes(a))active.picks[id]=sel.replace(a,'')
-  else active.picks[id]=(sel+a).split('').sort().join('')
+  active.picks[id]=toggleChoice(sel,a)
   persist();test()
   $('[data-pick="'+a+'"]')?.focus({preventScroll:true})
 }
@@ -233,7 +265,7 @@ function result(s){
   if(!s)return go('history')
   const wrong=s.ids.filter(id=>!correct(s,id))
   main.innerHTML=`<div class="row pagehead"><h1>Kết quả làm bài</h1><a class="text" href="#history">Lịch sử ${icon('chev',16)}</a></div>
-  <div class="dashboard"><div class="card"><h2>${s.title}</h2><p>${date(s)}${s.mode==='all'?'':' · '+fmt(s.finished-s.start)} ${s.expired?'· Hết giờ, tự động nộp':''}</p>
+  <div class="dashboard"><div class="card"><h2>${s.title}</h2><p>${date(s)}${['all','formulas'].includes(s.mode)?'':' · '+fmt(s.finished-s.start)} ${s.expired?'· Hết giờ, tự động nộp':''}</p>
   ${titles.map((t,i)=>{
     const group=s.ids.filter(id=>bank[id].topic===i)
     return group.length?`<a class="topic" href="#review/${s.finished}/${s.ids.indexOf(group[0])}">${badge(i)}<b>${t}</b><span>${group.filter(id=>correct(s,id)).length}/${group.length}</span>${icon('chev',16)}</a>`:''
@@ -261,6 +293,37 @@ function contents(i){
   })
   return `<details class="toc"><summary>Mục lục chương · ${links.length} mục</summary>${links.join('')}</details>`
 }
+// Bài ngay dưới công thức có lựa chọn riêng, không thay thế lượt luyện đang lưu.
+function formulaExercise(tex){
+  const q=formulaPractice.get(tex)
+  if(!q)return ''
+  return `<div class="drill" data-drill="${q.id}">
+    <button class="text" data-do="openDrill" aria-expanded="false" aria-controls="drill-${q.id}">${icon('paper',16)} Câu hỏi áp dụng ${icon('chev',16)}</button>
+    <div id="drill-${q.id}" hidden></div></div>`
+}
+function handleDrill(box,btn){
+  const q=bank[+box.dataset.drill],panel=box.lastElementChild
+  const {do:action,pick}=btn.dataset
+  if(action==='openDrill'){
+    panel.hidden=!panel.hidden
+    btn.setAttribute('aria-expanded',String(!panel.hidden))
+    if(panel.hidden||panel.hasChildNodes())return
+  }
+  if(pick){
+    const selected=toggleChoice(box.dataset.picked||'',pick)
+    box.dataset.picked=selected
+    btn.classList.toggle('chosen',selected.includes(pick))
+    btn.setAttribute('aria-pressed',String(selected.includes(pick)))
+    panel.querySelector('[data-do="checkDrill"]').disabled=!selected
+    return
+  }
+  const show=action==='checkDrill'
+  if(!show)box.dataset.picked=''
+  panel.innerHTML=`<h4>${q.stem}</h4>${answerPanel(q,box.dataset.picked,show,true)}
+    ${show?'<button class="text" data-do="resetDrill">Làm lại</button>':'<button class="btn" data-do="checkDrill" disabled>Kiểm tra</button>'}`
+  if(show)panel.querySelector('.solution').scrollIntoView({block:'start'})
+  if(action==='resetDrill')box.scrollIntoView({block:'start'})
+}
 function formulaSummary(term){
   let count=0
   const groups=notes.map((chapter,j)=>{
@@ -277,13 +340,13 @@ function formulaSummary(term){
       return `<section class="formulaLesson">
         <h3><a href="#study/${j}/${index}">${title} ${icon('right',16)}</a></h3>
         <small>Slide ${pages}</small>
-        <dl>${items.map(([tex,name])=>`<div class="formulaItem"><dt>${inlineMath(name)}</dt><dd>${displayFormula(tex)}</dd></div>`).join('')}</dl>
+        <dl>${items.map(([tex,name])=>`<div class="formulaItem"><dt>${inlineMath(name)}</dt><dd>${displayFormula(tex)}${formulaExercise(tex)}</dd></div>`).join('')}</dl>
       </section>`
     }).join('')
     if(!lessons&&(hasFormula||!matchChapter))return ''
     return `<section class="formulaChapter"><h2>${heading}</h2>${lessons||'<p class="muted">Chương này không có công thức riêng.</p>'}</section>`
   }).join('')
-  return `<h1>Tổng hợp công thức</h1><p class="muted" role="status">${groups?count+' mục công thức · Chọn tên bài để xem giải thích và ví dụ.':'Không tìm thấy công thức phù hợp.'}</p>${groups}`
+  return `<div class="formulaHead"><h1>Tổng hợp công thức</h1>${formulaPracticeButton()}</div><p class="muted" role="status">${groups?count+' mục công thức · Chọn tên bài để xem giải thích và ví dụ.':'Không tìm thấy công thức phù hợp.'}</p>${groups}`
 }
 function study(i,section){
   const dictionary=i==='glossary'
@@ -377,6 +440,8 @@ document.addEventListener('click',async e=>{
   const btn=e.target.closest('button')
   if(!btn||btn.disabled)return
   const d=btn.dataset,act=d.do
+  const drill=btn.closest('.drill')
+  if(drill)return handleDrill(drill,btn)
   if(d.enlarge!=null)return diagrams.enlarge(btn.closest('figure'))
   if(d.view!=null)return diagrams.select(btn.closest('figure'),+d.view)
   if(d.jump!=null)return document.querySelectorAll('article')[+d.jump].scrollIntoView()

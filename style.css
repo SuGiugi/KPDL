@@ -491,3 +491,21 @@ dialog .zoomed .drawing{width:175%;min-width:630px}
 .symbolNote b{color:var(--accent);margin-right:6px}
 .symbolNote .katex{font-size:1.1em}
 @media print{.formulaItem .symbolNote{font-size:10pt;background:none;padding:0}}
+
+.practiceActions,.formulaHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.formulaHead{justify-content:space-between;margin-bottom:12px}
+.practiceActions{justify-content:flex-end}
+.practiceActions .btn,.formulaHead .btn{font-size:14px;padding:0 14px}
+.drill{margin-top:10px;scroll-margin:15px}
+.drill [aria-expanded=true] svg:last-child{transform:rotate(90deg)}
+.drill h4{margin:10px 0;font-size:15px;line-height:1.65}
+.drill .option{font-size:14px;padding:10px;gap:10px}
+.drill .solution,.drill .btn{margin:14px 0 6px;font-size:14px}
+.solution .formulaItem{margin-top:16px;border-radius:12px;background:var(--card);padding:14px}
+.solution .formulaItem .formula{margin:10px 0}
+.solution .formulaItem .katex-display>.katex{white-space:normal}
+@media(max-width:600px){
+  .practiceActions{display:grid;grid-template-columns:1fr}
+  .drill .solution{margin-inline:-6px}
+}
+@media print{.practiceActions,.formulaHead .btn,.drill{display:none}}
