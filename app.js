@@ -5,6 +5,7 @@ const sum=a=>a.reduce((x,y)=>x+y,0)
 const counts=quotas.map(sum)
 const topicIcon=['cap','db','sliders','tree','ruler','cluster','link','star']
 const paths={
+  sigma:'M19 7V4H5l8 8-8 8h14v-3',
   image:'M3 3h18v18H3zM3 17l5-5 4 4 5-6 4 5M8 8h.1',
   grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   book:'M12 6Q8 3 2 5v15q5-2 10 1 5-3 10-1V5q-6-2-10 1v15',
@@ -251,19 +252,50 @@ function contents(i){
   })
   return `<details class="toc"><summary>Mục lục chương · ${links.length} mục</summary>${links.join('')}</details>`
 }
+function formulaSummary(term){
+  let count=0
+  const groups=notes.map((chapter,j)=>{
+    const heading=code(j)+' · '+titles[j]
+    const matchChapter=clean(heading+' '+english[j]).includes(term)
+    let hasFormula=false
+    const lessons=chapter.map(([pages,title,,,formula],index)=>{
+      if(!formula)return ''
+      hasFormula=true
+      const items=namedFormulas(j+':'+pages,formula).filter(([tex,name])=>
+        matchChapter||clean(title+' '+name+' '+tex).includes(term))
+      if(!items.length)return ''
+      count+=items.length
+      return `<section class="formulaLesson">
+        <h3><a href="#study/${j}/${index}">${title} ${icon('right',16)}</a></h3>
+        <small>Slide ${pages}</small>
+        <dl>${items.map(([tex,name])=>`<div class="formulaItem"><dt>${inlineMath(name)}</dt><dd>${displayFormula(tex)}</dd></div>`).join('')}</dl>
+      </section>`
+    }).join('')
+    if(!lessons&&(hasFormula||!matchChapter))return ''
+    return `<section class="formulaChapter"><h2>${heading}</h2>${lessons||'<p class="muted">Chương này không có công thức riêng.</p>'}</section>`
+  }).join('')
+  return `<h1>Tổng hợp công thức</h1><p class="muted" role="status">${groups?count+' mục công thức · Chọn tên bài để xem giải thích và ví dụ.':'Không tìm thấy công thức phù hợp.'}</p>${groups}`
+}
 function study(i,section){
   const dictionary=i==='glossary'
   const gallery=i==='figures'
-  if(!dictionary&&!gallery&&!titles[i])i=0
-  const placeholder=gallery?'Tìm hình trong 8 chủ đề':dictionary?'Tìm từ viết tắt hoặc nghĩa':'Tìm trong 8 chủ đề'
+  const summary=i==='formulas'
+  const reading=!dictionary&&!gallery&&!summary
+  if(reading&&!titles[i])i=0
+  const placeholder=summary?'Tìm công thức hoặc chương':gallery?'Tìm hình trong 8 chủ đề':dictionary?'Tìm từ viết tắt hoặc nghĩa':'Tìm trong 8 chủ đề'
   main.innerHTML=`<div class="row pagehead"><h1>Sổ tay kiến thức</h1>${label('print','In hoặc lưu PDF')}</div>
   <div class="reading"><aside class="card chapters"><label class="search">${icon('search',18)}<input type="search" placeholder="${placeholder}" aria-label="${placeholder}"></label>
+  <a class="glossLink ${summary?'selected':''}" href="#study/formulas">${icon('sigma',17)} <b>Tổng hợp công thức</b></a>
   <a class="glossLink ${gallery?'selected':''}" href="#study/figures">${icon('image',17)} <b>Hình minh họa</b><small>${diagrams.all.size}</small></a>
   <a class="glossLink ${dictionary?'selected':''}" href="#study/glossary">${icon('book',17)} <b>Bảng từ viết tắt</b></a>
   <div class="chapterLinks">${titles.map((t,j)=>`<a href="#study/${j}" class="${i===j?'selected':''}">${code(j)} <b>${t}</b></a>`).join('')}</div></aside>
   <section class="card content"></section></div>`
   function show(){
     const term=clean($('.search input').value.trim())
+    if(summary){
+      $('.content').innerHTML=formulaSummary(term)
+      return
+    }
     if(dictionary){
       const compact=s=>clean(s).replace(/[\s-]/g,'')
       const keys=termNames.filter(key=>clean(termText(key)).includes(term)||compact(key).includes(compact(term)))
@@ -303,7 +335,7 @@ function study(i,section){
   }
   $('.search input').oninput=show
   show()
-  if(!dictionary&&!gallery){
+  if(reading){
     $('.chapterLinks').scrollLeft=$('.chapterLinks .selected').offsetLeft-28
     return main.querySelectorAll('article')[+section]
   }
@@ -318,7 +350,7 @@ function render(){
   const s=past.find(x=>x.finished===+a)
   let target
   if(route==='test')test()
-  else if(route==='study')target=study(['glossary','figures'].includes(a)?a:+a,b)
+  else if(route==='study')target=study(['glossary','figures','formulas'].includes(a)?a:+a,b)
   else if(route==='history')historyPage()
   else if(route==='result')result(s)
   else if(route==='review'&&s){

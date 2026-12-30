@@ -238,6 +238,19 @@ function formulaText(key){
     .join(' ').replace(/~[^~]+~/g,' ')
 }
 
+const bayesLog='\\log s_c=\\log P(c)+\\sum_j\\log P(x_j\\mid c)'
+
+// Bốn phép thế số trong ví dụ email không phải công thức tổng quát.
+function namedFormulas(key,formula){
+  const parts=formula.split('~'),labels=formulaNotes.get(key)
+  if(key==='3:4–23'){
+    const [posterior,prior]=parts[0].split(/,\\quad\s*/)
+    return [[posterior,labels[0][0]],[prior,'Ước lượng xác suất tiên nghiệm'],
+      [parts[1],labels[5][0]],[bayesLog,labels[6][0]],[parts[2],labels[7][0]],[parts[3],labels[8][0]]]
+  }
+  return parts.map((tex,i)=>[tex,labels[i][0]])
+}
+
 function displayFormula(tex,[title,meaning,note]=[]){
   // Cho phép xuống dòng giữa các công thức đi cùng nhau trên màn hình hẹp.
   const terms=tex.split(/,\\qq?uad\s*/)
@@ -286,7 +299,7 @@ function bayesDetails([,score,laplace,gaussian],explanations){
     '</ul>',
     p('Giả sử thư còn chứa liên kết và 60% thư rác có liên kết. Theo giả định trên, điểm thư rác trở thành ~0{,}20\\times0{,}6=0{,}12~. Muốn phân lớp lại, ta cũng phải cập nhật điểm thư thường.'),
     '<ul class="formulaList">',
-    displayFormula('\\log s_c=\\log P(c)+\\sum_j\\log P(x_j\\mid c)',explanations[6]),
+    displayFormula(bayesLog,explanations[6]),
     '</ul>',
     p('Nếu một xác suất bằng 0, ta không thể lấy log trực tiếp. Với thuộc tính phân loại, có thể xử lý bằng cách làm trơn như sau.'),
     '<h3>3. Làm trơn khi chưa gặp một giá trị</h3>',

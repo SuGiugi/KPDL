@@ -30,6 +30,8 @@ Trong sổ tay, 52 mục có công thức đi kèm tình huống cụ thể, gi�
 
 ## Sổ tay
 
+Trang [Tổng hợp công thức](https://sugiugi.github.io/KPDL/#study/formulas) xếp tên và biểu thức theo chương, kèm số trang slide. Có thể tìm không dấu, chọn tên bài để xem ví dụ hoặc in kết quả đang hiển thị.
+
 Mỗi mục trong 8 chương có hai bài, tổng cộng 122 bài. Các bài có đề, dữ kiện, từng bước giải và kết luận. Các bài tính có công thức và phép thay số, kèm bảng khi cần đối chiếu dữ liệu. Xem [bài kiểm định độc lập với 800 sinh viên](https://sugiugi.github.io/KPDL/#study/1/6).
 
 Các bài mẫu và lời giải đều mặc định thu gọn. Bấm tên bài để đọc đề, sau đó bấm **Lời giải từng bước** khi muốn xem đáp án. Đóng bài rồi mở lại sẽ chỉ hiện đề. Khi tìm kiếm, bài chứa từ khóa được đánh dấu. Bản in vẫn hiện đầy đủ đề và lời giải.

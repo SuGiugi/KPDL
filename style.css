@@ -456,3 +456,21 @@ dialog .zoomed .drawing{width:175%;min-width:630px}
 .coord svg{display:block;width:100%;height:auto;max-width:420px;margin:auto;font-weight:600;overflow:visible}
 .coord figcaption{font-size:.92em;line-height:1.55;margin:.45em auto;color:var(--ink)}
 @media print{.coord svg{max-height:210px}.dark .coord{--plotBlue:#295cad}}
+
+.formulaChapter h2{background:var(--soft);color:var(--accent);padding:10px 14px;border-radius:10px;margin:28px 0 12px;font-size:19px}
+.formulaLesson h3{margin-top:20px;color:var(--accent)}
+.formulaLesson a:hover{text-decoration:underline}
+.formulaLesson dl{margin:8px 0}
+.formulaLesson .formulaItem{border-top:1px solid var(--line);padding:14px 0;break-inside:avoid}
+.formulaLesson dt{font-weight:600;font-size:.94em}
+.formulaLesson dd{margin:0;min-width:0}
+.formulaLesson .formula{margin:6px 0 0;padding:6px 0;color:var(--ink)}
+.formulaLesson .katex-display>.katex{white-space:normal;font-size:1.1em}
+@media(min-width:1100px){
+  .formulaLesson .formulaItem{display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;gap:16px}
+  .formulaLesson .formula{margin:0}
+}
+@media print{
+  .formulaChapter h2,.formulaLesson h3,.formulaLesson small{break-after:avoid}
+  .formulaLesson .formulaItem{padding:6px 0}
+}
