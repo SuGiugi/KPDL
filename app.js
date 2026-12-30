@@ -70,7 +70,8 @@ const badge=i=>`<span class="badge b${i}">${icon(topicIcon[i],22)}</span>`
 // Mỗi đề cố định dùng một dải ID riêng để luôn mở lại đúng câu đã lưu.
 const extraExams=[
   {mode:'extra1',name:'Đề 01',first:120},
-  {mode:'extra2',name:'Đề 02',first:170}
+  {mode:'extra2',name:'Đề 02',first:170},
+  {mode:'extra3',name:'Đề 03',first:220}
 ]
 function home(){
   const continuing=active?.mode==='exam'
@@ -97,7 +98,7 @@ function home(){
     </section>
     <section class="card extra" id="extra">
       <h2>Đề thi bổ sung</h2>
-      <p class="muted">100 câu mới · 50 câu mỗi đề · 70 phút</p>
+      <p class="muted">${extraExams.length} đề · 50 câu mỗi đề · 70 phút</p>
       <div class="row">${extraExams.map(({mode,name})=>`<button class="btn alt" data-start="${mode}">${name} ${icon('right',16)}</button>`).join('')}</div>
     </section>
     <a class="card promo" href="#study"><img src="./books.svg" alt=""><h2>Sổ tay kiến thức</h2><p>Tóm tắt lý thuyết, công thức<br>và ví dụ cho 8 chủ đề.</p><b class="text">Ôn tập ngay ${icon('right',18)}</b></a>

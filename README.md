@@ -11,10 +11,10 @@ Trong sổ tay, 52 mục có công thức đi kèm tình huống cụ thể, gi�
 - Bài thi thử kéo dài 70 phút. Mỗi câu có bốn phương án. Chọn đúng toàn bộ đáp án của một câu để được 0,2 điểm. Đây là quy ước chấm của trang luyện thi.
 - Đồng hồ chạy cả khi rời trang. Khi đóng trình duyệt quá hạn, trang chấm theo thời điểm hết giờ ngay khi mở lại. Bài đang làm và 60 kết quả gần nhất lưu riêng trên từng trình duyệt, không đồng bộ qua tài khoản.
 - Có thể dùng phím A–D để chọn hoặc bỏ chọn, phím mũi tên trái và phải để chuyển câu. Xem lời giải sau khi nộp, luyện lại câu sai hoặc bỏ trống.
-- Cả 220 câu có lời giải theo từng bước và kết luận kèm nội dung các phương án đúng. Khi luyện đề mẫu, luyện theo chương hoặc làm lại câu sai, chọn đủ phương án rồi bấm **Kiểm tra**. Khi thi thử có đồng hồ, bấm **Xem lời giải** sau khi nộp bài.
+- Cả 270 câu có lời giải theo từng bước và kết luận kèm nội dung các phương án đúng. Khi luyện đề mẫu, luyện theo chương hoặc làm lại câu sai, chọn đủ phương án rồi bấm **Kiểm tra**. Khi thi thử có đồng hồ, bấm **Xem lời giải** sau khi nộp bài.
 - Đề mẫu gồm 20 câu theo tài liệu của lớp. Một số cách diễn đạt và ký hiệu được làm rõ, đặc biệt câu 18 về thứ tự giảm dần của support khi dựng FP-Tree. Đáp án và lời giải tự biên soạn để tham khảo.
-- Ngân hàng có 220 câu gồm 20 câu mẫu và 200 câu biên soạn thêm. Thi thử và luyện theo chủ đề rút ngẫu nhiên trong từng nhóm. Hai câu L05 dạng 3-choice của đề mẫu chỉ xuất hiện trong phần đề mẫu và khi ôn lại các câu này.
-- [Hai đề thi bổ sung](https://sugiugi.github.io/KPDL/#extra) gồm 100 câu mới trong ngân hàng. Đề 01 và Đề 02 không trùng câu với nhau. Mỗi đề gồm 50 câu cố định, thời gian 70 phút và có phân bố như sau.
+- Ngân hàng có 270 câu gồm 20 câu mẫu và 250 câu biên soạn thêm. Thi thử và luyện theo chủ đề rút ngẫu nhiên trong từng nhóm. Hai câu L05 dạng 3-choice của đề mẫu chỉ xuất hiện trong phần đề mẫu và khi ôn lại các câu này.
+- [Ba đề thi bổ sung](https://sugiugi.github.io/KPDL/#extra) gồm 150 câu trong ngân hàng. Đề 01, Đề 02 và Đề 03 không trùng câu với nhau. Mỗi đề gồm 50 câu cố định, thời gian 70 phút và có phân bố như sau.
 
 | Chương | 1-choice | 2-choice | 3-choice | Tổng |
 | --- | ---: | ---: | ---: | ---: |

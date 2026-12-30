@@ -2421,4 +2421,304 @@ const solutions=new Map(readWork(String.raw`
 :Kiểm tra từng nguồn thông tin
 - Dùng giai đoạn trước tháng 12 để chọn tham số, tính đặc trưng tới mốc dự báo và giữ giao dịch tháng 12 để kiểm thử.
 - Hồ sơ tính đến hết tháng 12 sẽ chứa thông tin tương lai.
+
+#221
+:Xác định đơn vị quan sát
+- Một lượt mượn là một giao dịch, mỗi mã sách là một mục.
+:Đối chiếu với mục tiêu
+- Cần tìm các mục thường xuất hiện cùng nhau. Không có nhãn độc giả hay đại lượng tương lai cần dự báo.
+
+#222
+:Làm rõ giá trị kinh doanh
+- Chi phí can thiệp và tiêu chí thành công giúp đánh giá việc dự báo có đáng thực hiện hay không.
+:Phân biệt với thao tác kỹ thuật
+- Mã hóa khu vực thuộc chuẩn bị dữ liệu. Huấn luyện cây thuộc xây dựng mô hình.
+
+#223
+:Khôi phục tổng điểm
+- Hai lớp có tổng điểm lần lượt là 12 × 7 = 84 và 18 × 8,5 = 153.
+:Chia cho tổng số sinh viên
+- Trung bình chung là (84 + 153)/30 = 7,9. Lấy trung bình đều hai lớp sẽ bỏ qua chênh lệch sĩ số.
+
+#224
+:Tính tỷ lệ cột
+- Cột thứ ba chiếm 80/200 = 0,4 tổng số quan sát.
+:Tính phần đóng góp của ô
+- Tần số kỳ vọng là 45 × 0,4 = 18. Đóng góp của ô là (24 − 18)²/18 = 36/18 = 2.
+
+#225
+:Kiểm tra vị trí và tần số
+- Giá trị thứ ba vẫn là 2. Số 2 cũng vẫn là giá trị duy nhất xuất hiện hai lần.
+:Kiểm tra các đại lượng phụ thuộc cực đại
+- Trung bình tăng 50/5 = 10. Khoảng biến thiên tăng từ 9 lên 59.
+
+#226
+:Đọc đường chéo và ngoài đường chéo
+- Hai phương sai là 9 và 4, nên độ lệch chuẩn là 3 và 2. Hai ô ngoài đường chéo cùng bằng −3.
+:Chuẩn hóa hiệp phương sai
+- Hệ số Pearson là −3/(3 × 2) = −0,5.
+
+#227
+:Gán hạng sau khi sắp xếp
+- Số 3 đứng đầu, hai số 8 chia nhau hạng 2 và 3 nên cùng nhận 2,5. Số 12 nhận hạng 4.
+:Trả hạng về đúng vị trí
+- Dãy hạng là (2,5; 1; 2,5; 4), tổng bằng 10. Khi có đồng hạng, tính Spearman bằng Pearson trên các hạng.
+
+#228
+:Tìm tỷ số giữa hai mốc
+- Tỷ số hai đầu là 162/2 = 81. Căn bậc bốn của 81 bằng 3.
+:Đi từ cận dưới
+- Mốc đầu là 2 × 3 = 6. Mốc thứ hai là 6 × 3 = 18.
+
+#229
+:Kiểm tra điều kiện nghiêm ngặt
+- Trị tuyệt đối lớn nhất là 100. Chia cho 100 vẫn cho trị tuyệt đối bằng 1 ở đầu âm.
+:Dùng cùng thang chia cho cả cột
+- Cần j = 3. Khi đó 42/1.000 = 0,042.
+
+#230
+:Chuẩn hóa theo độ lệch chuẩn
+- Z-score là (68 − 40)/8 = 3,5.
+:Đổi thang theo hai cực trị
+- Kết quả là (68 − 20)/(60 − 20) = 1,2. Cắt ngưỡng là một thao tác riêng.
+
+#231
+:Tìm tỷ lệ lấy mẫu
+- Tổng thể có 1.000 người. Tỷ lệ lấy mẫu chung là 60/1.000 = 6%.
+:Phân bổ theo kích thước tầng
+- Nhân từng kích thước với 6% được 9, 15 và 36 người. Tổng bằng 60.
+
+#232
+:Tính tích vô hướng
+- Với điểm (x, y), phép chiếu lên v cho 0 × x + 1 × y = y. Ba giá trị là 4, 1 và −5.
+:Kiểm tra trung bình và kích thước
+- Tổng là 0 nên trung bình bằng 0. Ba điểm trên một trục tạo ma trận 3 × 1.
+
+#233
+:Tính xác suất đồng thời
+- Thư rác chứa T chiếm 0,2 × 0,6 = 0,12. Thư thường chứa T chiếm 0,8 × 0,05 = 0,04.
+:Điều kiện hóa theo T
+- Tổng tỷ lệ có T là 0,16. Trong nhóm đó, tỷ lệ thư rác bằng 0,12/0,16 = 75%.
+
+#234
+:Tính Gini trước và sau tách
+- Gini cha là 1 − 0,6² − 0,4² = 0,48. Nút thuần có Gini bằng 0. Nút còn lại có 40 dương và 40 âm nên Gini bằng 0,5.
+:Áp dụng trọng số kích thước
+- Gini sau tách là 0,2 × 0 + 0,8 × 0,5 = 0,4. Mức giảm bằng 0,48 − 0,4 = 0,08.
+
+#235
+:Tính gradient theo hệ số
+- Đạo hàm cho một mẫu là (y − p)x = (0 − 0,8) × 3 = −2,4.
+:Cập nhật theo chiều tăng
+- Hệ số mới là 0,5 + 0,1 × (−2,4) = 0,26.
+
+#236
+:Tính ba diện tích hình thang
+- Đoạn đầu cho 0,2 × 0,7/2 = 0,07. Đoạn giữa cho 0,4 × 1,6/2 = 0,32. Đoạn cuối cho 0,4 × 1,9/2 = 0,38.
+:Cộng trên toàn miền FPR
+- AUC bằng 0,07 + 0,32 + 0,38 = 0,77.
+
+#237
+:Tính thông tin của phép chia
+- Mỗi nhánh có 20/80 = 0,25 số mẫu. Bốn nhánh đều nhau cho SplitInfo bằng log₂ 4 = 2 bit.
+:Chuẩn hóa gain
+- Gain ratio bằng 0,5/2 = 0,25.
+
+#238
+:Đếm số phiếu
+- B nhận 2 phiếu và A nhận 1 phiếu nên B thắng khi trọng số bằng nhau.
+:Tính lại với trọng số 1/d
+- A nhận 1 điểm. B nhận 1/2 + 1/4 = 0,75 điểm nên A thắng.
+
+#239
+:Xét sự kiện vắng mặt
+- Mỗi lượt bỏ qua quan sát với xác suất 3/4. Cả bốn lượt bỏ qua có xác suất (3/4)⁴ = 81/256.
+:Phân biệt kỳ vọng và xác suất
+- Số lần xuất hiện kỳ vọng là 4 × 1/4 = 1. Xác suất xuất hiện ít nhất một lần chỉ là 175/256.
+
+#240
+:Tính riêng từng lớp
+- Precision của A là 8/10 = 0,8 và của B là 45/90 = 0,5.
+:So sánh hai cách gộp
+- Macro bằng (0,8 + 0,5)/2 = 0,65. Micro bằng (8 + 45)/(10 + 90) = 0,53.
+
+#241
+:Chọn đúng mẫu số
+- Precision bằng 24/30, recall bằng 24/40 và độ đặc hiệu bằng 54/60.
+:Tính trung bình điều hòa
+- F1 bằng 48/(48 + 6 + 16) = 48/70 ≈ 0,686. Giá trị 0,7 là trung bình cộng của precision và recall.
+
+#242
+:Chuẩn hóa ba điểm
+- Lấy mũ được 2, 3, 5 với tổng 10. Ba xác suất là 0,2, 0,3 và 0,5 nên lớp thứ ba thắng.
+:Dùng nhãn thật
+- Log hợp lý lấy log xác suất lớp thứ hai là ln 0,3. Đạo hàm theo logit lớp thật bằng 1 − 0,3 = 0,7.
+
+#243
+:Tính biến thiên lần đầu
+- Trung bình là (0,06 + 0,02)/2 = 0,04. Tổng bình phương hai độ lệch bằng 2 × 0,02² = 0,0008.
+:Lấy căn trước khi chia
+- Mẫu số là căn bậc hai của 0,0045/5, tức 0,03. Do đó t = 0,06/0,03 = 2.
+
+#244
+:Tìm cách biến đổi
+- Chèn y ở đầu để được yabc rồi thay c bằng d. Tổng chi phí là 2.
+:Loại khả năng chỉ cần một bước
+- Độ dài tăng 1 nên nếu chỉ dùng một bước thì phải chèn. Chèn không thể làm mất chữ c, vì vậy cần ít nhất hai bước.
+
+#245
+:Loại thuộc tính không so sánh được
+- Trọng số 0 loại thuộc tính cuối khỏi cả tử và mẫu. Tổng trọng số còn lại bằng 1 + 3 = 4.
+:Tính trung bình có trọng số
+- Tử số bằng 1 × 0,2 + 3 × 0,8 = 2,6. Kết quả là 2,6/4 = 0,65.
+
+#246
+:Đếm trọng số theo số điểm
+- Mỗi điểm trong A và B đều được ghép với cùng số điểm của C. Vì vậy hai khoảng cách có trọng số theo tỷ lệ 2 và 3.
+:Tính khoảng cách sau gộp
+- Kết quả là (2 × 8 + 3 × 3)/(2 + 3) = 25/5 = 5.
+
+#247
+:Lập các lân cận đóng
+- Điểm 0 có hai điểm trong lân cận. Điểm 1 có ba điểm 0, 1, 2. Điểm 2 có hai điểm. Điểm 5 chỉ có chính nó.
+:Áp dụng ngưỡng
+- Chỉ điểm 1 đạt ngưỡng ít nhất ba điểm.
+
+#248
+:Tách khoảng cách trong và ngoài cụm
+- Trong cụm có a = (3 + 5)/2 = 4. Cụm khác gần nhất cho b = min(2, 6) = 2.
+:Chuẩn hóa chênh lệch
+- Silhouette là (b − a)/max(a, b) = (2 − 4)/4 = −0,5.
+
+#249
+:Tính số mẫu hiệu dụng
+- Tổng xác suất hậu nghiệm bằng 0,25 + 0,5 + 0,75 = 1,5.
+:Tính trung bình có trọng số
+- Tử số là 0 × 0,25 + 4 × 0,5 + 8 × 0,75 = 8. Trung bình mới bằng 8/1,5 = 16/3.
+
+#250
+:Tính xác suất từng ô
+- Hai ô có xác suất 0,5 và hai ô có xác suất 0. Ô rỗng đóng góp 0. Hai ô còn lại cùng đóng góp 0,5 bit.
+:Chuẩn hóa theo số ô
+- Entropy là 1 bit. Cực đại bằng log₂ 4 = 2 bit nên entropy chuẩn hóa là 1/2.
+
+#251
+:Tìm cặp xa nhất
+- Ba cạnh có độ dài 3, 4 và 5 theo định lý Pythagore. Đường kính là 5.
+:So sánh ba ứng viên
+- Tổng khoảng cách lần lượt là 7, 8 và 9. Điểm (0, 0) đạt giá trị nhỏ nhất là 7.
+
+#252
+:Chọn các cặp liên cụm
+- Chỉ hai khoảng cách 6 và 5 nối cụm mới với C. Khoảng cách 2 nằm trong cụm mới.
+:Áp dụng từng quy tắc
+- Single lấy nhỏ nhất là 5, complete lấy lớn nhất là 6 và average bằng (6 + 5)/2 = 5,5.
+
+#253
+:Tính tâm và sai số
+- Trung bình hai cụm là 2 và 10. Cụm đầu đóng góp 4 + 0 + 4 = 8, cụm sau đóng góp 0.
+:Kiểm tra bước gán
+- Ranh giới giữa hai tâm là 6. Các điểm 0, 2, 4 đều bên trái và 10 bên phải nên không điểm nào đổi cụm.
+
+#254
+:Dùng tổng xác suất hậu nghiệm trên mỗi mẫu
+- Thành phần thứ hai nhận 0,1, 0,3, 0,7 và 0,9. Ở mẫu thứ ba, 0,7 lớn hơn 0,3.
+:Cộng theo từng thành phần
+- Mỗi thành phần có số mẫu hiệu dụng bằng 2 nên trọng số mới đều bằng 2/4 = 0,5.
+
+#255
+:Đổi tỷ lệ sang số đếm
+- Ngưỡng theo số đếm là 37 × 0,15 = 5,55.
+:Chọn số nguyên thỏa điều kiện
+- Cần làm tròn lên thành 6. Với 5 giao dịch, tỷ lệ chỉ khoảng 13,51%.
+
+#256
+:Đếm luật dùng đúng hai mục
+- Có 3 cách chọn một cặp và 2 hướng cho mỗi cặp, được 6 luật.
+:Đếm luật dùng cả ba mục
+- Chọn một tập con khác rỗng và khác toàn tập làm vế trái có 2³ − 2 = 6 cách. Tổng hai nhóm là 12.
+
+#257
+:Giao các tập mã giao dịch
+- AB xuất hiện ở 2, 4, 6. AC và ABC đều chỉ xuất hiện ở 2, 4 nên không đạt ngưỡng 3.
+:Điều kiện hóa theo AB
+- Trong ba giao dịch chứa AB có hai giao dịch chứa thêm C. Confidence là 2/3 dù ABC chưa phổ biến.
+
+#258
+:Tính các tỷ lệ
+- Trà chiếm 0,4, bánh chiếm 0,25, cả hai chiếm 0,1. Confidence của bánh → trà là 20/50 = 0,4.
+:Đối chiếu với mức độc lập
+- Tích 0,4 × 0,25 bằng 0,1. Lift bằng 0,1/0,1 = 1 và leverage bằng 0,1 − 0,1 = 0.
+
+#259
+:Đếm các tập liên quan
+- ABC và C đều xuất hiện 2 lần. B và AB đều xuất hiện 3 lần.
+:Xét tập cha thực sự
+- ABC phổ biến và không có tập lớn hơn. AB đóng vì thêm C làm giảm số đếm. B không đóng vì thêm A vẫn giữ số đếm 3.
+
+#260
+:Kiểm tra mọi tập con hai mục
+- ABC có AB, AC, BC. ACD có AC, AD, CD. Cả hai qua bước tỉa. ABD thiếu BD nên bị loại.
+:Phân biệt ứng viên với tập phổ biến
+- Các cặp có thể đạt ngưỡng ở những giao dịch khác nhau. Vẫn cần đếm số lần xuất hiện của ABC.
+
+#261
+:Lọc ứng viên trước khi xếp hạng
+- Mục A đã xem nên không tham gia danh sách dù có điểm cao nhất.
+:Sắp xếp phần còn lại
+- Thứ tự là C với 4,8, D với 4,5 rồi B với 4,2. Hai vị trí đầu là C và D.
+
+#262
+:Cộng điểm theo trọng số
+- Tử số là 0,2 × 5 + 0,6 × 2 = 2,2.
+:Chuẩn hóa theo trọng số
+- Tổng trị tuyệt đối trọng số là 0,8. Dự đoán bằng 2,2/0,8 = 2,75.
+
+#263
+:Chuẩn hóa thành xác suất
+- Tổng điểm số là 10 nên xác suất ba mức là 0,2, 0,3 và 0,5.
+:Tính trung bình có trọng số
+- Kỳ vọng bằng 1 × 0,2 + 3 × 0,3 + 5 × 0,5 = 3,6. Chọn mức có xác suất lớn nhất sẽ cho 5.
+
+#264
+:Tính phần điểm vượt ngưỡng
+- Lợi ích trước khi giảm theo hạng là 5 − 2 = 3.
+:Đếm số lần giảm một nửa
+- Từ hạng 1 xuống hạng 5 là 4 bậc, tương ứng hai lần giảm một nửa. Đóng góp là 3/4 = 0,75.
+
+#265
+:Đếm ô thay vì đếm sự kiện
+- Có 40 × 25 = 1.000 ô. Số ô đã biết là 120 − 20 = 100.
+:Tính hai tỷ lệ
+- Mật độ là 100/1.000 = 10%. Còn 900 ô trống nên độ thưa là 90%.
+
+#266
+:Áp dụng giới hạn trên số mục chung
+- Với 4 mục, hệ số là 4/10 = 0,4. Với 20 mục, hệ số bị chặn ở 10/10 = 1.
+:Nhân với độ tương tự
+- Trọng số hiện tại là 0,75 × 0,4 = 0,3. Khi có 20 mục chung và Pearson giữ nguyên, trọng số là 0,75.
+
+#267
+:Chia cho tổng trọng số đi ra
+- Tổng là 10. Xác suất đến B, C và D lần lượt bằng 0,2, 0,3 và 0,5.
+:Gộp hai đích khác nhau
+- Trong một bước chỉ đến một đích. Xác suất đến B hoặc C bằng 0,2 + 0,3 = 0,5.
+
+#268
+:Lấy hợp để tính độ phủ
+- Hai danh sách chứa bốn mục khác nhau A, B, C, D. Độ phủ bằng 4/8 = 50%.
+:Lấy giao để đánh giá cá nhân
+- Người thứ nhất nhận đúng A và C. Chia 2 cho 3 gợi ý được precision, chia 2 cho 4 mục liên quan được recall.
+
+#269
+:Tính hai thành phần
+- Mức nền là 3 + 0,4 − 0,2 = 3,2. Tích vô hướng bằng 1 × 0,5 + 2 × (−0,1) = 0,3.
+:Cộng và đối chiếu điểm thật
+- Dự đoán bằng 3,2 + 0,3 = 3,5. Sai số bằng 4 − 3,5 = 0,5.
+
+#270
+:Tính hai loại sai số
+- Tổng trị tuyệt đối là 4, tổng bình phương là 6. MAE bằng 4/4 = 1 và RMSE bằng √(6/4) = √1,5.
+:Chia cho độ rộng thang đo
+- Độ rộng là 5 − 1 = 4. Hai sai số chuẩn hóa là 1/4 và √1,5 chia cho 4.
 `).map(item=>[Number(item.key)-1,item]))

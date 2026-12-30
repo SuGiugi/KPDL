@@ -359,7 +359,9 @@ article{scroll-margin-top:20px}
 .glossLink{color:var(--accent);font-size:14px;display:flex;align-items:center;gap:9px;padding:12px 11px;border-radius:10px;margin-bottom:5px}
 .glossLink:hover,.glossLink.selected{background:var(--soft)}
 .extra p{margin:6px 0 14px}
-.extra .btn{flex:1;padding:0 8px;color:var(--accent)}
+.extra .row{gap:6px}
+.extra .btn{flex:1;padding:0 4px;gap:4px;color:var(--accent)}
+@media(max-width:390px){.extra .btn svg{display:none}}
 .extra:target{border-color:var(--accent)}
 @media(min-width:601px) and (max-width:760px){.extra{grid-row:2;grid-column:1/-1}}
 
