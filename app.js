@@ -45,7 +45,7 @@ function save(key,value){
   try{localStorage.setItem('kpdl1.'+key,JSON.stringify(value))}catch{toast('Trình duyệt không cho lưu dữ liệu trên thiết bị.')}
 }
 let active=read('active',null),past=read('history',[]),dark=read('dark',false),review,idx,timeout
-const nav=[['home','grid','Luyện thi'],['study','book','Kiến thức'],['history','history','Lịch sử']]
+const nav=[['home','grid','Luyện thi'],['study','book','Kiến thức'],['study/formulas','sigma','Công thức'],['history','history','Lịch sử']]
 function tools(){
   document.documentElement.classList.toggle('dark',dark)
   $('.tools').innerHTML=(document.fullscreenEnabled?label(document.fullscreenElement?'shrink':'expand','Toàn màn hình'):'')+label(dark?'sun':'moon',dark?'Chế độ sáng':'Chế độ tối')
@@ -342,7 +342,8 @@ function study(i,section){
 }
 function render(){
   const [route,a,b]=location.hash.slice(1).split('/')
-  const tab=['review','result'].includes(route)?'history':route==='study'||route==='history'?route:'home'
+  const tab=route==='study'?(a==='formulas'?'study/formulas':'study'):
+    ['history','review','result'].includes(route)?'history':'home'
   $('nav').innerHTML=nav.map(([key,k,t])=>`<a href="#${key}" ${tab===key?'aria-current="page"':''}>${icon(k,18)}${t}</a>`).join('')
   review=null
   document.title=(nav.find(n=>n[0]===tab)[2])+' · Khai phá dữ liệu'
